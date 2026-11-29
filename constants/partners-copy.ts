@@ -19,6 +19,38 @@ const en: PartnersPageCopy = {
     primaryCta: { slug: "founders", label: "View founder portfolio" },
     secondaryCta: { slug: "insights", label: "See current activity" },
   },
+  investors: {
+    eyebrow: "For investors",
+    title: "See what is being built.",
+    description:
+      "Explore the portfolio by sector and market, follow current and upcoming programme activity, and speak with ASIP about relevant founder, investment and ecosystem opportunities.",
+    quality: {
+      title: "Portfolio quality",
+      description: "Featured founders and published company profiles from the ASIP portfolio.",
+      cta: "View founder portfolio",
+    },
+    markets: {
+      title: "Sectors and markets",
+      description: "Where portfolio companies are based. Application reach is wider and is not shown as portfolio presence.",
+      companiesLabel: "Published portfolio companies",
+      marketsLabel: "Portfolio markets",
+      sectorsLabel: "Sectors",
+      cta: "Filter the portfolio",
+    },
+    activity: {
+      title: "Current activity",
+      description: "The 2026 chapter, Building the AI Advantage, alongside current and upcoming programme activity.",
+      aiCta: "Explore the AI Next Cohort",
+      insightsCta: "See current activity",
+    },
+    engage: {
+      title: "How to engage",
+      description: "Tell us your focus and the ASIP team will follow up where there is a relevant fit.",
+      cta: "Register investor interest",
+    },
+    guardrail:
+      "Not every ASIP company is fundraising, and ASIP does not offer direct investment access. Investment conversations are case-specific and subject to founder consent and applicable terms.",
+  },
   types: {
     title: "Partner contribution model",
     description: "",
@@ -65,6 +97,38 @@ const fr: PartnersPageCopy = {
       "Commencez par les entreprises, les secteurs et les marchés. Allez ensuite plus loin avec les résultats vérifiés des fondateurs, l’activité en cours du programme et des mises en relation pertinentes, lorsque le consentement des fondateurs et l’adéquation le permettent.",
     primaryCta: { slug: "founders", label: "Voir le portefeuille des fondateurs" },
     secondaryCta: { slug: "insights", label: "Voir l’activité en cours" },
+  },
+  investors: {
+    eyebrow: "Pour les investisseurs",
+    title: "Voir ce qui se construit.",
+    description:
+      "Explorez le portefeuille par secteur et par marché, suivez l’activité en cours et à venir du programme, et échangez avec ASIP sur les opportunités pertinentes liées aux fondateurs, à l’investissement et à l’écosystème.",
+    quality: {
+      title: "Qualité du portefeuille",
+      description: "Des fondateurs mis en avant et les profils d’entreprises publiés du portefeuille ASIP.",
+      cta: "Voir le portefeuille des fondateurs",
+    },
+    markets: {
+      title: "Secteurs et marchés",
+      description: "Là où sont basées les entreprises du portefeuille. La portée des candidatures est plus large et n’est pas présentée comme une présence du portefeuille.",
+      companiesLabel: "Entreprises publiées du portefeuille",
+      marketsLabel: "Marchés du portefeuille",
+      sectorsLabel: "Secteurs",
+      cta: "Filtrer le portefeuille",
+    },
+    activity: {
+      title: "Activité en cours",
+      description: "Le chapitre 2026, Construire l’avantage IA, ainsi que l’activité en cours et à venir du programme.",
+      aiCta: "Découvrir la cohorte IA",
+      insightsCta: "Voir l’activité en cours",
+    },
+    engage: {
+      title: "Comment s’engager",
+      description: "Indiquez-nous votre focus et l’équipe ASIP reviendra vers vous lorsqu’une adéquation pertinente existe.",
+      cta: "Manifester un intérêt investisseur",
+    },
+    guardrail:
+      "Toutes les entreprises ASIP ne lèvent pas de fonds, et ASIP n’offre pas d’accès direct à l’investissement. Les échanges d’investissement se font au cas par cas, sous réserve du consentement des fondateurs et des conditions applicables.",
   },
   types: {
     title: "Modèle de contribution des partenaires",

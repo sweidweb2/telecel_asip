@@ -41,16 +41,18 @@ export function CountUpStat({
     const rect = el.getBoundingClientRect();
     if (rect.top < window.innerHeight && rect.bottom > 0) return;
 
-    setShown(0);
+    // Keep the final value until the count starts; count from 60%, never 0.
+    const from = Math.round(value * 0.6);
     let frame = 0;
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (!entry?.isIntersecting) return;
         observer.disconnect();
+        setShown(from);
         const start = performance.now();
         const tick = (now: number) => {
           const t = Math.min(1, (now - start) / DURATION_MS);
-          setShown(Math.round(value * easeOutCubic(t)));
+          setShown(Math.round(from + (value - from) * easeOutCubic(t)));
           if (t < 1) frame = requestAnimationFrame(tick);
         };
         frame = requestAnimationFrame(tick);

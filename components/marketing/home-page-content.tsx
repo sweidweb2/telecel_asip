@@ -10,6 +10,7 @@ import {
   HomeEcosystemValueSection,
   HomeFounderStoriesSection,
   HomePathwaysSection,
+  HomeProofStrip,
   type PortfolioStats,
 } from "@/components/marketing/home-v2-sections";
 import { MobilePathwayBar } from "@/components/marketing/mobile-pathway-bar";
@@ -45,7 +46,7 @@ type HomePageContentProps = {
 
 /**
  * Homepage order:
- * hero → impact years (kite + escalator) → 2026 AI Advantage →
+ * hero → impact years (kite + escalator) → 2026 AI Advantage → proof strip →
  * founder / investor pathways → founder stories → footprint map →
  * ecosystem → current activity → closing status CTA.
  */
@@ -88,6 +89,8 @@ export function HomePageContent({
       />
 
       <HomeAiAdvantageSection locale={locale} copy={copy.ai} intake={intake} />
+
+      <HomeProofStrip copy={copy.proof} />
 
       <HomePathwaysSection
         locale={locale}

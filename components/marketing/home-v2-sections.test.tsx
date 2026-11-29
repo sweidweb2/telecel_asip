@@ -72,19 +72,29 @@ describe("HomeAiAdvantageSection status", () => {
 });
 
 describe("HomeProofStrip", () => {
-  it("renders nothing when no metric is cleared", () => {
-    const { container } = render(<HomeProofStrip copy={copy.proof} metrics={[]} />);
+  it("renders the four Text Pack figures as final values, never 0", () => {
+    render(<HomeProofStrip copy={copy.proof} />);
+    for (const value of ["10,000+", "50+", "40+", "70%"]) {
+      expect(screen.getByText(value)).toBeInTheDocument();
+    }
+    expect(screen.getByText("Countries represented through applications")).toBeInTheDocument();
+    expect(screen.queryByText(/^0\D*$/)).not.toBeInTheDocument();
+  });
+
+  it("renders nothing when every metric is removed", () => {
+    const { container } = render(
+      <HomeProofStrip copy={{ ...copy.proof, items: [] }} />,
+    );
     expect(container).toBeEmptyDOMElement();
   });
 
   it("shows at most four metrics", () => {
-    const metrics = Array.from({ length: 6 }, (_, i) => ({
+    const items = Array.from({ length: 6 }, (_, i) => ({
       id: `m${i}`,
-      claim_label: `Metric ${i}`,
-      value: String(i + 1),
-      unit: null,
+      value: `${i + 1}+`,
+      label: `Metric ${i}`,
     }));
-    render(<HomeProofStrip copy={copy.proof} metrics={metrics} />);
+    render(<HomeProofStrip copy={{ ...copy.proof, items }} />);
     expect(screen.getAllByText(/^Metric \d$/)).toHaveLength(4);
   });
 });

@@ -32,7 +32,12 @@ export type HomeV2Copy = {
     signals: { id: string; label: string; detail: string }[];
     panelLabel: string;
   };
-  proof: { label: string };
+  /**
+   * Module 03 proof strip (Text Pack v2 / Telecel ASIP Story 4). Values are
+   * plain strings rendered on the server, so they never show 0. A metric that
+   * is not cleared is removed from this list, never replaced with filler.
+   */
+  proof: { label: string; items: { id: string; value: string; label: string }[] };
   founder: {
     eyebrow: string;
     title: string;
@@ -130,7 +135,15 @@ const en: HomeV2Copy = {
       { id: "advantage", label: "Measurable advantage", detail: "Results a customer or investor recognizes." },
     ],
   },
-  proof: { label: "ASIP in numbers" },
+  proof: {
+    label: "ASIP in numbers",
+    items: [
+      { id: "applications", value: "10,000+", label: "Applications" },
+      { id: "countries", value: "50+", label: "Countries represented through applications" },
+      { id: "startups", value: "40+", label: "Startups supported" },
+      { id: "women-led", value: "70%", label: "Women-led startups" },
+    ],
+  },
   founder: {
     eyebrow: "For founders",
     title: "Build what comes next.",
@@ -144,7 +157,8 @@ const en: HomeV2Copy = {
     title: "See what is being built.",
     description:
       "Explore the portfolio by sector and market, follow current and upcoming programme activity, and speak with ASIP about relevant founder, investment and ecosystem opportunities.",
-    primaryCta: { slug: "founders", label: "Explore the portfolio" },
+    // Investor route lands on the investor part of Partners, not the general directory.
+    primaryCta: { slug: "partners", hash: "investors", label: "Explore the portfolio" },
     secondaryCta: { slug: "insights", label: "View current activity" },
     questions: ["Portfolio quality", "Sectors and markets", "Current activity", "How to engage"],
     statLabels: { companies: "Published portfolio companies", markets: "Portfolio markets", sectors: "Sectors" },
@@ -202,7 +216,7 @@ const en: HomeV2Copy = {
     eyebrow: "Next step",
     title: "Building something that can scale?",
     description: "Choose the route that fits where you are now.",
-    investorCta: { slug: "founders", label: "Explore the portfolio" },
+    investorCta: { slug: "partners", hash: "investors", label: "Explore the portfolio" },
   },
 };
 
@@ -241,7 +255,15 @@ const fr: HomeV2Copy = {
       { id: "advantage", label: "Avantage mesurable", detail: "Des résultats qu’un client ou un investisseur reconnaît" },
     ],
   },
-  proof: { label: "ASIP en chiffres" },
+  proof: {
+    label: "ASIP en chiffres",
+    items: [
+      { id: "applications", value: "10 000+", label: "Candidatures" },
+      { id: "countries", value: "50+", label: "Pays représentés dans les candidatures" },
+      { id: "startups", value: "40+", label: "Startups accompagnées" },
+      { id: "women-led", value: "70 %", label: "Startups dirigées par des femmes" },
+    ],
+  },
   founder: {
     eyebrow: "Pour les fondateurs",
     title: "Construisez la suite.",
@@ -255,7 +277,7 @@ const fr: HomeV2Copy = {
     title: "Voyez ce qui se construit.",
     description:
       "Explorez le portefeuille par secteur et par marché, suivez l’activité en cours et à venir du programme, et échangez avec ASIP sur les opportunités pertinentes.",
-    primaryCta: { slug: "founders", label: "Explorer le portefeuille" },
+    primaryCta: { slug: "partners", hash: "investors", label: "Explorer le portefeuille" },
     secondaryCta: { slug: "insights", label: "Voir l’activité en cours" },
     questions: ["Qualité du portefeuille", "Secteurs et marchés", "Activité en cours", "Comment s’engager"],
     statLabels: { companies: "Entreprises publiées au portefeuille", markets: "Marchés du portefeuille", sectors: "Secteurs" },
@@ -313,7 +335,7 @@ const fr: HomeV2Copy = {
     eyebrow: "Prochaine étape",
     title: "Vous construisez quelque chose qui peut grandir ?",
     description: "Choisissez le parcours qui correspond à votre situation.",
-    investorCta: { slug: "founders", label: "Explorer le portefeuille" },
+    investorCta: { slug: "partners", hash: "investors", label: "Explorer le portefeuille" },
   },
 };
 

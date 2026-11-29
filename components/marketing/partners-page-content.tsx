@@ -3,10 +3,15 @@ import "./partners-motion.css";
 import { partnerLabelsFor } from "@/components/marketing/partner-labels";
 import { PartnersHeroSection } from "@/components/marketing/partners-hero-section";
 import { PartnersByContribution } from "@/components/marketing/partners-by-contribution";
+import {
+  PartnersInvestorSection,
+  type InvestorPortfolioSummary,
+} from "@/components/marketing/partners-investor-section";
 import { PartnersPropositionSection } from "@/components/marketing/partners-proposition-section";
 import { PartnersTypesSection } from "@/components/marketing/partners-types-section";
 import type { Locale } from "@/constants/locales";
 import { partnersCopyFor } from "@/constants/partners-copy";
+import type { IntakeCta } from "@/lib/marketing/intake-cta";
 import type { PartnerPublicItem } from "@/types/partner";
 import { ecosystemPartnersSentence } from "@/lib/partners/curate-public";
 import { cn } from "@/lib/utils";
@@ -15,6 +20,9 @@ type PartnersPageContentProps = {
   locale: Locale;
   active: PartnerPublicItem[];
   historical: PartnerPublicItem[];
+  intake: IntakeCta;
+  /** Live published portfolio for the investor section; null hides its data blocks. */
+  portfolio: InvestorPortfolioSummary | null;
 };
 
 /**
@@ -25,6 +33,8 @@ export function PartnersPageContent({
   locale,
   active,
   historical,
+  intake,
+  portfolio,
 }: PartnersPageContentProps) {
   const copy = partnersCopyFor(locale);
   const labels = partnerLabelsFor(locale);
@@ -39,6 +49,12 @@ export function PartnersPageContent({
       <PartnersHeroSection locale={locale} copy={copy.hero} />
       <PartnersTypesSection copy={copy.types} />
       <PartnersPropositionSection locale={locale} copy={copy.proposition} />
+      <PartnersInvestorSection
+        locale={locale}
+        copy={copy.investors}
+        intake={intake}
+        portfolio={portfolio}
+      />
 
       <section
         id="network"

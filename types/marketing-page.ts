@@ -320,6 +320,24 @@ export type PartnersPageCopy = {
     primaryCta: HomePageLink;
     secondaryCta: HomePageLink;
   };
+  /** Investor experience (Text Pack §10 "Investor pathway" questions), anchored at #investors. */
+  investors: {
+    eyebrow: string;
+    title: string;
+    description: string;
+    quality: { title: string; description: string; cta: string };
+    markets: {
+      title: string;
+      description: string;
+      companiesLabel: string;
+      marketsLabel: string;
+      sectorsLabel: string;
+      cta: string;
+    };
+    activity: { title: string; description: string; aiCta: string; insightsCta: string };
+    engage: { title: string; description: string; cta: string };
+    guardrail: string;
+  };
   types: {
     title: string;
     description: string;

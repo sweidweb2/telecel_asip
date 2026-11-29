@@ -5,7 +5,6 @@ import type { ReactNode } from "react";
 
 import "./home-v2.css";
 
-import { AnimatedMetricValue } from "@/components/marketing/animated-metric-value";
 import { LOGO_SPECTRUM } from "@/components/marketing/brand-accents";
 import {
   CoralCtaLink,
@@ -20,7 +19,6 @@ import { startupCoverFor } from "@/constants/startup-cover-review";
 import { cohortAccent, countryDisplayName } from "@/lib/startup-display";
 import type { IntakeCta } from "@/lib/marketing/intake-cta";
 import { cn } from "@/lib/utils";
-import type { ImpactMetricPublicItem } from "@/types/impact-metric";
 import type { StartupPublicListItem } from "@/types/startup";
 
 type CtaLike = { slug: Parameters<typeof publicPath>[1]; hash?: string };
@@ -153,22 +151,18 @@ export function HomeAiAdvantageSection({
 }
 
 /* -------------------------------------------------------------------------- */
-/* 03 · Proof strip — verified CMS metrics only, max 4, no sentence           */
+/* 03 · Proof strip — pack figures, max 4, no sentence under them             */
 /* -------------------------------------------------------------------------- */
-
-type ProofMetric = Pick<ImpactMetricPublicItem, "id" | "claim_label" | "value" | "unit">;
 
 const PROOF_RULES = ["bg-asip-magenta", "bg-asip-sky", "bg-brand-mid", "bg-asip-sun"] as const;
 
-export function HomeProofStrip({
-  copy,
-  metrics,
-}: {
-  copy: HomeV2Copy["proof"];
-  metrics: ProofMetric[];
-}) {
-  const shown = metrics.slice(0, 4);
-  // Uncleared metrics are removed, never replaced with filler.
+/**
+ * Module 03. Figures are plain server-rendered text (no count-up), so the
+ * strip never shows 0 in a screenshot or before JavaScript runs.
+ */
+export function HomeProofStrip({ copy }: { copy: HomeV2Copy["proof"] }) {
+  const shown = copy.items.slice(0, 4);
+  // Uncleared metrics are removed from the copy, never replaced with filler.
   if (shown.length === 0) return null;
 
   return (
@@ -179,15 +173,14 @@ export function HomeProofStrip({
           shown.length >= 3 ? "lg:grid-cols-4" : "lg:grid-cols-2",
         )}
       >
-        {shown.map((metric, index) => (
-          <div key={metric.id} className="flex flex-col-reverse gap-2">
+        {shown.map((item, index) => (
+          <div key={item.id} className="flex min-w-0 flex-col-reverse justify-end gap-2">
             <dt className="text-sm leading-5 text-muted-foreground sm:text-base">
-              {metric.claim_label}
+              {item.label}
             </dt>
-            <dd className="font-heading text-5xl font-semibold tracking-[-0.04em] text-asip-ink sm:text-6xl lg:text-7xl">
+            <dd className="font-heading text-4xl font-semibold tracking-[-0.04em] text-asip-ink tabular-nums sm:text-6xl lg:text-7xl">
               <span aria-hidden className={cn("mb-4 block h-1.5 w-10 rounded-full", PROOF_RULES[index])} />
-              <AnimatedMetricValue value={metric.value} />
-              {metric.unit ? <span>{metric.unit}</span> : null}
+              {item.value}
             </dd>
           </div>
         ))}
@@ -343,7 +336,8 @@ export function HomePathwaysSection({
                         {item.label}
                       </dt>
                       <dd className="font-heading text-4xl font-semibold tracking-[-0.03em] sm:text-5xl">
-                        <AnimatedMetricValue value={String(item.value)} />
+                        {/* Server-rendered final count: never shows 0 before it scrolls in. */}
+                        {item.value}
                       </dd>
                     </div>
                   ))}

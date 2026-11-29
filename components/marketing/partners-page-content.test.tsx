@@ -2,6 +2,7 @@ import { render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
 import { PartnersPageContent } from "@/components/marketing/partners-page-content";
+import { intakeCtaFor } from "@/lib/marketing/intake-cta";
 import { partnersCopyFor } from "@/constants/partners-copy";
 import type { PartnerPublicItem } from "@/types/partner";
 
@@ -53,6 +54,8 @@ describe("PartnersPageContent", () => {
         locale="en"
         active={[activePartner]}
         historical={[historicalPartner]}
+        intake={intakeCtaFor("en", false)}
+        portfolio={null}
       />,
     );
 

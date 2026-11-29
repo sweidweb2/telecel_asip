@@ -38,11 +38,15 @@ function formatValue(parsed: ParsedValue, current: number) {
 }
 
 const DURATION_MS = 1400;
+/** Count from 60% of the figure, never from 0 (Guy point 3: no zeros in screenshots). */
+export const COUNT_FROM_FRACTION = 0.6;
 
 /**
  * Counts a verified metric up once when it scrolls into view.
  * SSR / no-JS / reduced-motion render the final value unchanged; only values
- * that start below the fold animate, so nothing above the fold flashes.
+ * that start below the fold animate, so nothing above the fold flashes. The
+ * final value stays on screen until the count starts, and the count starts at
+ * 60% of it, so the figure is never shown as 0.
  * Frames write straight to the text node — no React re-render per tick.
  */
 export function AnimatedMetricValue({ value }: { value: string }) {
@@ -62,7 +66,7 @@ export function AnimatedMetricValue({ value }: { value: string }) {
     }
 
     let frame = 0;
-    node.textContent = formatValue(parsed, 0);
+    const from = parsed.number * COUNT_FROM_FRACTION;
 
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -73,7 +77,7 @@ export function AnimatedMetricValue({ value }: { value: string }) {
           const t = Math.min(1, (now - start) / DURATION_MS);
           const eased = 1 - Math.pow(1 - t, 3);
           node.textContent =
-            t < 1 ? formatValue(parsed, parsed.number * eased) : value;
+            t < 1 ? formatValue(parsed, from + (parsed.number - from) * eased) : value;
           if (t < 1) frame = requestAnimationFrame(tick);
         };
         frame = requestAnimationFrame(tick);
