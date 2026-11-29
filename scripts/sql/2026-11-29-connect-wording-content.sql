@@ -8,6 +8,12 @@
 
 begin;
 
+-- Live rows may still use the older "program" spelling in this one passage;
+-- align it first so the exact-phrase rewrite below matches either way.
+update public.blogs
+set body_html = replace(body_html, '<h2>Building program connections</h2><p>The cohort format connected founders with program delivery', '<h2>Building programme connections</h2><p>The cohort format connected founders with programme delivery')
+where body_html like '%<h2>Building program connections</h2>%';
+
 update public.blogs
 set
   title = replace(replace(replace(replace(replace(replace(title, 'The cohort connected founders from', 'The cohort brought together founders from'), 'ASIP Cohort 2: Acceleration and ecosystem connection in Dakar', 'ASIP Cohort 2: Acceleration and ecosystem access in Dakar'), '<h2>Building programme connections</h2><p>The cohort format connected founders with programme delivery', '<h2>Building programme relationships</h2><p>The cohort format brought founders together with programme delivery'), 'a fully virtual accelerator connecting eleven ventures across African markets.', 'a fully virtual accelerator bringing together eleven ventures across African markets.'), 'a repeatable platform for connecting founders to structured acceleration', 'a repeatable platform for giving founders access to structured acceleration'), 'first virtual accelerator connected eleven African ventures with mentors, partners, and program support.', 'first virtual accelerator brought eleven African ventures together with mentors, partners, and programme support.'),

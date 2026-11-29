@@ -9,6 +9,7 @@ import {
   gatePageDataByRole,
 } from "@/lib/admin/admin-list-query";
 import { escapeIlikePattern } from "@/lib/admin/escape-ilike";
+import { toProgrammeSpelling } from "@/lib/marketing/programme-spelling";
 import { createPublicClient } from "@/lib/supabase/public";
 import { createClient } from "@/lib/supabase/server";
 import type {
@@ -273,10 +274,10 @@ function toPublicStory(row: PublicStoryRow): FounderStoryPublic {
     Boolean(row.quote_attribution_name?.trim());
 
   return {
-    the_problem: row.the_problem,
-    what_they_built: row.what_they_built,
-    the_asip_connection: row.the_asip_connection,
-    where_they_are_now: row.where_they_are_now,
+    the_problem: toProgrammeSpelling(row.the_problem),
+    what_they_built: toProgrammeSpelling(row.what_they_built),
+    the_asip_connection: toProgrammeSpelling(row.the_asip_connection),
+    where_they_are_now: toProgrammeSpelling(row.where_they_are_now),
     quote: hasGrantedQuote
       ? {
           text: row.founder_quote_text!.trim(),
@@ -348,7 +349,7 @@ type CaseStartupRow = {
 };
 
 function publicLine(text: string | null | undefined, max = 140): string | null {
-  const trimmed = text?.replace(/\s+/g, " ").trim() ?? "";
+  const trimmed = toProgrammeSpelling(text?.replace(/\s+/g, " ").trim() ?? "");
   if (!trimmed || UNRESOLVED_PLACEHOLDER_RE.test(trimmed)) return null;
 
   const sentence =

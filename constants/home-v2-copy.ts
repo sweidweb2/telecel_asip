@@ -51,7 +51,8 @@ export type HomeV2Copy = {
     description: string;
     primaryCta: Cta;
     secondaryCta: Cta;
-    questions: string[];
+    /** Investor questions; each opens the matching block on Partners #investors. */
+    questions: { label: string; hash: string }[];
     statLabels: { companies: string; markets: string; sectors: string };
   };
   stories: {
@@ -162,7 +163,12 @@ const en: HomeV2Copy = {
     // Investor route lands on the investor part of Partners, not the general directory.
     primaryCta: { slug: "partners", hash: "investors", label: "Explore the portfolio" },
     secondaryCta: { slug: "insights", label: "View current activity" },
-    questions: ["Portfolio quality", "Sectors and markets", "Current activity", "How to engage"],
+    questions: [
+      { label: "Portfolio quality", hash: "investors-quality" },
+      { label: "Sectors and markets", hash: "investors-markets" },
+      { label: "Current activity", hash: "investors-activity" },
+      { label: "How to engage", hash: "investors-engage" },
+    ],
     statLabels: { companies: "Published portfolio companies", markets: "Portfolio markets", sectors: "Sectors" },
   },
   stories: {
@@ -281,7 +287,12 @@ const fr: HomeV2Copy = {
       "Explorez le portefeuille par secteur et par marché, suivez l’activité en cours et à venir du programme, et échangez avec ASIP sur les opportunités pertinentes.",
     primaryCta: { slug: "partners", hash: "investors", label: "Explorer le portefeuille" },
     secondaryCta: { slug: "insights", label: "Voir l’activité en cours" },
-    questions: ["Qualité du portefeuille", "Secteurs et marchés", "Activité en cours", "Comment s’engager"],
+    questions: [
+      { label: "Qualité du portefeuille", hash: "investors-quality" },
+      { label: "Secteurs et marchés", hash: "investors-markets" },
+      { label: "Activité en cours", hash: "investors-activity" },
+      { label: "Comment s’engager", hash: "investors-engage" },
+    ],
     statLabels: { companies: "Entreprises publiées au portefeuille", markets: "Marchés du portefeuille", sectors: "Secteurs" },
   },
   stories: {

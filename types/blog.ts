@@ -3,6 +3,10 @@ import type { Article, ArticleListItem } from "@/types/article";
 import { founderStartupPath, insightPath } from "@/constants/routes";
 import type { Locale } from "@/constants/locales";
 import { format } from "date-fns";
+import {
+  publicSources,
+  toProgrammeSpelling,
+} from "@/lib/marketing/programme-spelling";
 
 export type BlogStatus = "draft" | "published";
 
@@ -88,8 +92,8 @@ function toArticleListFields(
   return {
     id: blog.id,
     slug: blog.slug,
-    title: blog.title,
-    summary: blog.summary,
+    title: toProgrammeSpelling(blog.title),
+    summary: toProgrammeSpelling(blog.summary),
     href: insightPath(locale, blog.slug),
     category: { name: primary, href: "#" },
     thumbnailUrl: blog.thumbnail_url ?? "",
@@ -100,8 +104,9 @@ function toArticleListFields(
       href: "#",
       avatarUrl: blog.author_avatar_url ?? "",
     },
+    // Display names only; `category.name` keeps the stored value for tab matching.
     tags: categories.map((name) => ({
-      name,
+      name: toProgrammeSpelling(name),
       color: "gray",
       href: "#",
     })),
@@ -125,12 +130,12 @@ export function toArticle(
 ): Article {
   return {
     ...toArticleListFields(blog, locale),
-    bodyHtml: blog.body_html,
+    bodyHtml: toProgrammeSpelling(blog.body_html),
     datePublishedIso: blog.published_at,
     dateModifiedIso: blog.updated_at,
-    sources: blog.sources ?? [],
-    metaTitle: blog.meta_title,
-    metaDescription: blog.meta_description,
+    sources: publicSources(blog.sources),
+    metaTitle: toProgrammeSpelling(blog.meta_title),
+    metaDescription: toProgrammeSpelling(blog.meta_description),
     relatedStartup: related.startup
       ? {
           id: related.startup.id,

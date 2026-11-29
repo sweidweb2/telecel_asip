@@ -61,7 +61,20 @@ export function ProgrammePastChaptersSection({
 }: ProgrammePastChaptersSectionProps) {
   const titleId = useId();
   const pastTitle = locale === "fr" ? "Chapitres publiés" : "Past chapters";
-  const note = locale === "fr" ? "Cohortes en direct" : "Live cohorts";
+  // Factual range of the listed chapters (was "Live cohorts", which read as current).
+  const years = cohorts.map((cohort) => cohort.year).filter(Number.isFinite);
+  const first = years.length > 0 ? Math.min(...years) : null;
+  const last = years.length > 0 ? Math.max(...years) : null;
+  const note =
+    first === null || last === null
+      ? ""
+      : first === last
+        ? locale === "fr"
+          ? `Cohorte ${first}`
+          : `Cohort ${first}`
+        : locale === "fr"
+          ? `Cohortes de ${first} à ${last}`
+          : `Cohorts from ${first} to ${last}`;
   const empty =
     locale === "fr"
       ? "Les chapitres publiés apparaîtront ici."
@@ -120,7 +133,9 @@ export function ProgrammePastChaptersSection({
           >
             {pastTitle}
           </h2>
-          <p className="mt-1 text-sm text-asip-ink/70 sm:text-base">{note}</p>
+          {note ? (
+            <p className="mt-1 text-sm text-asip-ink/70 sm:text-base">{note}</p>
+          ) : null}
         </div>
 
         {cohorts.length === 0 ? (

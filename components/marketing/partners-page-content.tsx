@@ -1,5 +1,6 @@
 import "./partners-motion.css";
 
+import { HashAnchorScroll } from "@/components/marketing/hash-anchor-scroll";
 import { partnerLabelsFor } from "@/components/marketing/partner-labels";
 import { PartnersHeroSection } from "@/components/marketing/partners-hero-section";
 import { PartnersByContribution } from "@/components/marketing/partners-by-contribution";
@@ -46,6 +47,8 @@ export function PartnersPageContent({
 
   return (
     <main>
+      {/* Deep links such as /partners#investors-markets from the homepage. */}
+      <HashAnchorScroll />
       <PartnersHeroSection locale={locale} copy={copy.hero} />
       <PartnersTypesSection copy={copy.types} />
       <PartnersPropositionSection locale={locale} copy={copy.proposition} />

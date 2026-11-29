@@ -43,7 +43,7 @@ const en: MarketingCopy = {
         title: "Backing founders, building for Africa.",
         eyebrow: "Our story",
         paragraphs: [
-          "Africa does not lack ideas. The harder gap is often access: to the right expertise, market insight, technology, capital pathways and commercial relationships at the right moment. ASIP was created to narrow that gap. Since 2019, the programme has worked with founders across sectors and markets, helping teams sharpen what they are building, test growth assumptions and move toward stronger businesses.",
+          "Africa does not lack ideas. The harder gap is often access: to the right expertise, market insight, technology, capital pathways and commercial relationships at the right moment. ASIP was created to narrow that gap. Since 2019, the programme has worked with founders across sectors and markets, helping teams sharpen what they are building, test growth assumptions and move towards stronger businesses.",
         ],
         features: [],
         imageCta: { slug: "founders", label: "Explore the portfolio" },

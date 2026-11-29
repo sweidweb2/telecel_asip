@@ -145,7 +145,7 @@ const REGISTER: Record<Locale, Omit<InvestorIntakeLabels, "kindLabels" | "stageL
     emailLabel: "Email",
     phoneLabel: "Phone / WhatsApp",
     phoneHint: "Optional",
-    organizationLabel: "Organization",
+    organizationLabel: "Organisation",
     jobTitleLabel: "Job title",
     jobTitleHint: "Optional",
     linkedinLabel: "LinkedIn",

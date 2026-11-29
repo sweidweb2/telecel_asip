@@ -224,7 +224,8 @@ export function HomePathwaysSection({
     <div
       className={cn(
         "grid",
-        columns > 1 ? "lg:grid-cols-2" : "lg:grid-cols-1",
+        // Two columns: home-v2.css widens the column for the visitor's chosen audience.
+        columns > 1 ? "home-v2-pathways lg:grid-cols-2" : "lg:grid-cols-1",
       )}
     >
       {founder ? (
@@ -348,18 +349,25 @@ export function HomePathwaysSection({
 
               <ul className="grid grid-cols-1 gap-px overflow-hidden rounded-2xl bg-white/15 sm:grid-cols-2">
                 {investor.questions.map((question, index) => (
-                  <li
-                    key={question}
-                    className="flex items-center gap-3 bg-asip-ink px-4 py-4 text-sm font-semibold"
-                  >
-                    <span
-                      aria-hidden
-                      className={cn(
-                        "size-2 shrink-0 rounded-full",
-                        LOGO_SPECTRUM[index + 1],
-                      )}
-                    />
-                    {question}
+                  <li key={question.hash} className="bg-asip-ink">
+                    <Link
+                      href={publicPath(locale, "partners", question.hash)}
+                      data-audience-choice="investor"
+                      className="group flex min-h-12 items-center gap-3 px-4 py-4 text-sm font-semibold outline-none transition-colors hover:bg-white/10 focus-visible:bg-white/10 focus-visible:ring-3 focus-visible:ring-white/40 focus-visible:ring-inset"
+                    >
+                      <span
+                        aria-hidden
+                        className={cn(
+                          "size-2 shrink-0 rounded-full",
+                          LOGO_SPECTRUM[index + 1],
+                        )}
+                      />
+                      <span className="flex-1">{question.label}</span>
+                      <ArrowRight
+                        aria-hidden
+                        className="size-4 shrink-0 text-white/60 transition-transform group-hover:translate-x-0.5"
+                      />
+                    </Link>
                   </li>
                 ))}
               </ul>

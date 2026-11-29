@@ -68,6 +68,19 @@ html[data-audience="investor"] [data-audience-target="founder"] {
   filter: saturate(0.85);
 }
 
+/*
+ * Desktop: the chosen audience gets the wider pathway column (3:2), so the
+ * module stops reading as a neutral 50/50 split. Neutral visitors keep 1:1.
+ */
+@media (min-width: 1024px) {
+  html[data-audience="founder"] .home-v2-pathways {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  }
+  html[data-audience="investor"] .home-v2-pathways {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .home-v2-live,
   .home-v2-trace,

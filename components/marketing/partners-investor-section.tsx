@@ -94,7 +94,7 @@ export function PartnersInvestorSection({
         </div>
 
         {featured.length > 0 ? (
-          <div className="mt-10 sm:mt-12">
+          <div id="investors-quality" className="mt-10 scroll-mt-24 sm:mt-12">
             <h3 className="font-heading text-xl font-semibold text-foreground sm:text-2xl">
               {copy.quality.title}
             </h3>
@@ -118,7 +118,7 @@ export function PartnersInvestorSection({
 
         <div className="mt-12 grid grid-cols-1 gap-10 lg:grid-cols-2 lg:gap-14">
           {stats.length > 0 || countries.length > 0 ? (
-            <div className="min-w-0">
+            <div id="investors-markets" className="min-w-0 scroll-mt-24">
               <h3 className="font-heading text-xl font-semibold text-foreground sm:text-2xl">
                 {copy.markets.title}
               </h3>
@@ -170,7 +170,7 @@ export function PartnersInvestorSection({
           ) : null}
 
           <div className="min-w-0 space-y-10">
-            <div>
+            <div id="investors-activity" className="scroll-mt-24">
               <h3 className="font-heading text-xl font-semibold text-foreground sm:text-2xl">
                 {copy.activity.title}
               </h3>
@@ -187,7 +187,10 @@ export function PartnersInvestorSection({
               </MarketingCtaRow>
             </div>
 
-            <div className="rounded-2xl bg-asip-ink p-6 text-white sm:p-8">
+            <div
+              id="investors-engage"
+              className="scroll-mt-24 rounded-2xl bg-asip-ink p-6 text-white sm:p-8"
+            >
               <h3 className="font-heading text-xl font-semibold sm:text-2xl">
                 {copy.engage.title}
               </h3>

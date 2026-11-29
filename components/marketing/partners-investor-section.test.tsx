@@ -110,6 +110,29 @@ describe("investorSectorChips", () => {
   });
 });
 
+describe("homepage investor question tiles", () => {
+  it("each tile opens a block that exists in the Partners investor section", () => {
+    const { container } = render(
+      <PartnersInvestorSection
+        locale="en"
+        copy={copy}
+        intake={intakeCtaFor("en", false)}
+        portfolio={{
+          featured: [startup(0)],
+          companies: 1,
+          countries: ["SN"],
+          sectors: ["FinTech"],
+        }}
+      />,
+    );
+    for (const locale of ["en", "fr"] as const) {
+      for (const question of homeV2CopyFor(locale).investor.questions) {
+        expect(container.querySelector(`#${question.hash}`), question.hash).not.toBeNull();
+      }
+    }
+  });
+});
+
 describe("homepage investor route", () => {
   it("sends investors to the Partners investor section, not the general directory", () => {
     for (const locale of ["en", "fr"] as const) {
