@@ -8,16 +8,16 @@ type MarketingCopy = Record<MarketingContentSlug, MarketingPageCopy>;
 
 /** FAQ master copy, Text Pack v2 section 13 (final public answers). */
 const FAQ_EN = {
-  what: "ASIP is Telecel Group's Africa Startup Initiative Program, launched in 2019 to help ambitious technology founders build stronger companies through structured development, market access and an ecosystem of mentors, investors and partners.",
-  ai: "It is the 2026 program direction, focused on founders applying AI to practical business challenges and measurable growth. Cohort details are published only when formally confirmed.",
+  what: "ASIP is Telecel Group’s Africa Startup Initiative Program, launched in 2019 to help ambitious technology founders build stronger companies through structured development, market access and an ecosystem of mentors, investors and partners.",
+  ai: "It is the 2026 programme direction, focused on founders applying AI to practical business challenges and measurable growth. Cohort details are published only when formally confirmed.",
   who: "Eligibility varies by cohort. ASIP generally looks for committed founders, a technology-led solution, evidence of a real market need and credible potential to scale in African markets.",
   open: "Not unless the website explicitly shows an open application state. If applications are closed, register your interest to receive confirmed dates, criteria and application details.",
   invest: "No. Participation in ASIP does not guarantee investment. Any investment discussion is subject to separate evaluation, terms and decision-making.",
   format: "Format varies by cohort. The confirmed delivery format, locations and timetable are published with the cohort details.",
   sectors: "ASIP has supported technology ventures across sectors including FinTech, HealthTech, AgriTech, InsurTech, EdTech, CleanTech, eCommerce and related technology-enabled fields. Cohort-specific priorities may vary.",
-  telecel: "Telecel Group provides program backing and access to relevant market context, expertise and relationships. Specific support varies by cohort and by founder need.",
+  telecel: "Telecel Group provides programme backing and access to relevant market context, expertise and relationships. Specific support varies by cohort and by founder need.",
   investors: "Yes. Public founder profiles can be explored on the website. Relevant introductions or non-public information are subject to founder consent, confidentiality and applicable process.",
-  organizations: "Organizations can contribute through technology, expertise, market access, pilots, commercial collaboration, investment dialogue, founder visibility or other relevant ecosystem roles.",
+  organisations: "Organisations can contribute through technology, expertise, market access, pilots, commercial collaboration, investment dialogue, founder visibility or other relevant ecosystem roles.",
   impact: "Material public claims are reviewed against a named source, reporting period and owner before publication. Metrics that cannot be substantiated are not published.",
 } as const;
 
@@ -196,11 +196,11 @@ const en: MarketingCopy = {
       { title: "Who can apply?", description: FAQ_EN.who },
       { title: "Are applications open?", description: FAQ_EN.open },
       { title: "Does ASIP invest in every startup?", description: FAQ_EN.invest },
-      { title: "Is the program virtual or in person?", description: FAQ_EN.format },
+      { title: "Is the programme virtual or in person?", description: FAQ_EN.format },
       { title: "Which sectors does ASIP support?", description: FAQ_EN.sectors },
       { title: "What does Telecel Group contribute?", description: FAQ_EN.telecel },
       { title: "Can investors access the portfolio?", description: FAQ_EN.investors },
-      { title: "How can organizations work with ASIP?", description: FAQ_EN.organizations },
+      { title: "How can organisations work with ASIP?", description: FAQ_EN.organisations },
       { title: "How is impact verified?", description: FAQ_EN.impact },
     ],
     tabsSectionTitle: "Browse by topic",
@@ -212,7 +212,7 @@ const en: MarketingCopy = {
         items: [
           { title: "What is ASIP?", description: FAQ_EN.what },
           { title: "What is “Building the AI Advantage”?", description: FAQ_EN.ai },
-          { title: "Is the program virtual or in person?", description: FAQ_EN.format },
+          { title: "Is the programme virtual or in person?", description: FAQ_EN.format },
           { title: "Which sectors does ASIP support?", description: FAQ_EN.sectors },
           { title: "What does Telecel Group contribute?", description: FAQ_EN.telecel },
           { title: "How is impact verified?", description: FAQ_EN.impact },
@@ -232,7 +232,7 @@ const en: MarketingCopy = {
         label: "Investors & partners",
         items: [
           { title: "Can investors access the portfolio?", description: FAQ_EN.investors },
-          { title: "How can organizations work with ASIP?", description: FAQ_EN.organizations },
+          { title: "How can organisations work with ASIP?", description: FAQ_EN.organisations },
         ],
       },
     ],

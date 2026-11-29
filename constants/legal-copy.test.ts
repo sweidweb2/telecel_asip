@@ -39,4 +39,43 @@ describe("legalCopyFor", () => {
     expect(blob.toLowerCase()).not.toContain("draft");
     expect(blob.toLowerCase()).not.toContain("provisional");
   });
+
+  function allText(locale: "en" | "fr") {
+    return (["terms", "privacy"] as const)
+      .flatMap((slug) => {
+        const copy = legalCopyFor(locale, slug);
+        return [
+          copy.description,
+          ...copy.sections.flatMap((s) => [s.title, ...s.paragraphs]),
+        ];
+      })
+      .join(" ");
+  }
+
+  it("uses British English (Text Pack §03), keeping Program only in the ASIP name", () => {
+    const text = allText("en").replaceAll(
+      "Africa Startup Initiative Program",
+      "",
+    );
+    expect(text).not.toMatch(
+      /\b(program|programs|organization|organizations|authorized|unauthorized|anonymize|inquiry)\b/i,
+    );
+  });
+
+  it("keeps operational / implementation language out of the public pages", () => {
+    for (const locale of ["en", "fr"] as const) {
+      const text = allText(locale);
+      expect(text).not.toMatch(
+        /\btables?\b|redirect|server|CRM|\bUI\b|\bCTAs?\b|admin tools|tableau de bord admin|réglage/i,
+      );
+      // No public accounts any more.
+      expect(text).not.toMatch(/viewer/i);
+    }
+  });
+
+  it("describes the investor forms and the hashed IP rate limit", () => {
+    const text = allText("en");
+    expect(text).toMatch(/Investor forms \(no account needed\)/);
+    expect(text).toMatch(/one-way hash/);
+  });
 });

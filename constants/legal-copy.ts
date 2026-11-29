@@ -10,7 +10,7 @@ const en: LegalCopy = {
     title: "Terms of Service",
     description:
       "How visitors may use the Africa Startup Initiative Program (ASIP) website and its public intake forms.",
-    lastUpdated: "Last updated: 9 September 2026",
+    lastUpdated: "Last updated: 29 November 2026",
     notice: "",
     sections: [
       {
@@ -23,47 +23,47 @@ const en: LegalCopy = {
       {
         title: "2. About ASIP",
         paragraphs: [
-          "ASIP is a Telecel Group Program that helps African technology founders test ideas, work with customers and partners, and grow early-stage ventures. Content on this site describes the program for visitors; it is not a binding offer of funding, admission, partnership, or any other commitment unless Telecel Group confirms that in writing.",
-          "Program capacity, eligibility, and chapter timing can change. Status banners and CTAs (Apply vs Register Interest) reflect the current settings on this site; they do not guarantee that a cohort is open or that your submission will be selected.",
+          "ASIP is a Telecel Group programme that helps African technology founders test ideas, work with customers and partners, and grow early-stage ventures. Content on this site describes the programme for visitors; it is not a binding offer of funding, admission, partnership, or any other commitment unless Telecel Group confirms that in writing.",
+          "Programme capacity, eligibility and cohort timing can change. Whether the site shows Register Interest or Apply reflects the current application status; it does not guarantee that a cohort is open or that your submission will be selected.",
         ],
       },
       {
         title: "3. Accounts",
         paragraphs: [
-          "Visitors do not need an account. Register Interest, Apply, investor forms and Contact are open to everyone without signing in. Only staff designated by Telecel Group have accounts; they sign in to manage program content and platform operations.",
+          "Visitors do not need an account. Register Interest, Apply, investor forms and Contact are open to everyone without signing in. Only staff designated by Telecel Group have accounts; they sign in to manage programme content and the website.",
           "Staff must keep their credentials secure and not share their account. There is no self-serve password reset on this site; staff who cannot sign in should contact the ASIP team using the details in section 8.",
-          "We may refuse, suspend, or remove access where we reasonably believe these terms have been breached, or where security or program rules require it.",
+          "We may refuse, suspend, or remove access where we reasonably believe these terms have been breached, or where security or programme rules require it.",
         ],
       },
       {
         title: "4. Register Interest and Apply",
         paragraphs: [
-          "Register Interest and Apply do not require an account. Only one intake path is live at a time, based on the site Applications setting:",
-          "When applications are closed, Register Interest is available and Apply redirects to Register Interest. Apply submissions are rejected.",
-          "When applications are open, Apply is available and Register Interest redirects to Apply. Interest submissions are rejected.",
-          "Register Interest records a short founder and venture profile for updates when the next chapter opens. Apply is the official program intake and asks for additional product, traction, and program-fit detail. Submitting either form does not create a contractual right to join ASIP, receive investment, or obtain any other benefit.",
-          "Interest registrations and applications are separate tables. Registering interest does not become an application when Apply opens. Submitting again with the same email and company (or organisation) updates your existing entry instead of creating a duplicate.",
-          "You must confirm the consent checkbox before submit. Optional program-update opt-in is separate. We use rate limits and automated spam checks to reduce spam; abuse or automated bulk submit may be blocked.",
+          "Register Interest and Apply do not require an account. Only one of them is available at a time, depending on whether applications are open:",
+          "When applications are closed, Register Interest is available and the Apply page takes you to Register Interest.",
+          "When applications are open, Apply is available and the Register Interest page takes you to Apply.",
+          "Register Interest records a short founder and venture profile for updates when the next chapter opens. Apply is the official programme application and asks for more detail on your product, traction and programme fit. Submitting either form does not create a contractual right to join ASIP, receive investment, or obtain any other benefit.",
+          "Registering interest is not an application and does not become one when applications open. Submitting again with the same email and company (or organisation) updates your existing entry instead of creating a duplicate.",
+          "You must tick the consent box before submitting. Opting in to programme updates is optional and separate. We rate limit submissions and use automated spam checks; abusive or automated bulk submissions may be blocked.",
         ],
       },
       {
         title: "5. Contact and newsletter",
         paragraphs: [
-          "The Contact form lets you send founder, partner, media, or general enquiries without creating an application. Messages are stored for the ASIP team to review; this site does not automatically email a confirmation to you or forward your message to a public mailbox outside the admin tools.",
-          "Public newsletter signup on Insights is not offered in the current phase. The setting stays off and the server rejects new subscriptions until a later phase after privacy, routing, and ownership are confirmed.",
+          "The Contact form lets you send founder, investor or partner, media, or general enquiries without creating an application. Messages are stored securely for the ASIP team to review. The site does not currently send an automatic confirmation email.",
+          "Email updates sign-up is not offered at the moment. It will only open once privacy wording, handling and ownership are confirmed, and these terms will be updated at that point.",
         ],
       },
       {
         title: "6. Acceptable use and intellectual property",
         paragraphs: [
-          "You agree not to misuse the site, including unauthorized access, disrupting services, scraping content at scale without permission, or submitting unlawful, harmful, or misleading material.",
-          "Program materials, branding, founder stories, insights, and other site content remain the property of Telecel Group, its licensors, or named third parties, and may not be reused commercially without prior written consent.",
+          "You agree not to misuse the site, including unauthorised access, disrupting services, scraping content at scale without permission, or submitting unlawful, harmful, or misleading material.",
+          "Programme materials, branding, founder stories, insights, and other site content remain the property of Telecel Group, its licensors, or named third parties, and may not be reused commercially without prior written consent.",
         ],
       },
       {
         title: "7. Disclaimers and limitation of liability",
         paragraphs: [
-          "The site and program information are provided on an “as is” basis. We do not guarantee uninterrupted availability, error-free content, or any particular outcome for applicants, registrants, or partners.",
+          "The site and programme information are provided on an “as is” basis. We do not guarantee uninterrupted availability, error-free content, or any particular outcome for applicants, registrants, or partners.",
           "To the fullest extent permitted by law, Telecel Group and its affiliates are not liable for indirect, incidental, or consequential losses arising from use of the site. Nothing in these terms excludes liability that cannot be limited under applicable law.",
         ],
       },
@@ -79,14 +79,14 @@ const en: LegalCopy = {
     eyebrow: "Legal",
     title: "Privacy Policy",
     description:
-      "How ASIP collects, uses, stores, and protects personal information on this website and related program services.",
-    lastUpdated: "Last updated: 9 September 2026",
+      "How ASIP collects, uses, stores, and protects personal information on this website and related programme services.",
+    lastUpdated: "Last updated: 29 November 2026",
     notice: "",
     sections: [
       {
         title: "1. Who we are",
         paragraphs: [
-          "ASIP (Africa Startup Initiative Program) is operated as part of Telecel Group’s programs. This policy covers the public website, the Register Interest, Apply and investor forms, and Contact. Visitors do not create accounts. Public newsletter signup is not offered in the current phase.",
+          "ASIP (Africa Startup Initiative Program) is operated as part of Telecel Group’s programmes. This policy covers the public website, the Register Interest, Apply and investor forms, and Contact. Visitors do not create accounts. Email updates sign-up is not offered at the moment.",
           `Controller contact for privacy requests: ${CONTACT.email}. Address: ${CONTACT.addressLines.join(" ")}. Phone: ${CONTACT.phone}.`,
         ],
       },
@@ -95,17 +95,18 @@ const en: LegalCopy = {
         paragraphs: [
           "Staff accounts only: name, email, and password for ASIP team members who sign in (passwords are handled by our authentication provider; we do not store them in plain text). There is no public signup.",
           "Register Interest (no account needed, when applications are closed): founder name and role, email, phone, country, optional LinkedIn and website, company name and country, sector, optional short note, required consent, and optional communications opt-in.",
-          "Apply (no account needed, when applications are open): the same profile fields as Register Interest, plus problem and product description, traction, and program fit, with required consent and optional communications opt-in.",
-          "Contact (may be anonymous): inquiry type (founder, partner, media, or general), name, email, phone, subject, and message. No separate consent checkbox is required on Contact beyond these terms and this policy.",
-          "Newsletter: there is no public signup UI in the current phase; forced or future subscriptions would use email and required consent only when that feature is turned on.",
+          "Apply (no account needed, when applications are open): the same profile fields as Register Interest, plus problem and product description, traction and programme fit, with required consent and optional communications opt-in.",
+          "Contact: enquiry type (founder, investor or partner, media, or general), name, email, phone, subject, and message. No separate consent checkbox is required on Contact beyond these terms and this policy.",
+          "Investor forms (no account needed): name, email, optional phone and job title, organisation, optional LinkedIn, investor type and, when applications are open, investment focus such as stages, ticket size, sectors and geographies, with required consent and optional communications opt-in.",
+          "Email updates: sign-up is not offered at the moment. If it opens, it will collect only your email address and your consent.",
           "Security and operations: your IP address is used only to rate limit form submissions over a one-hour window. It is stored as a one-way hash (never as the raw address) and dropped once the window passes. We also keep technical data needed to run the site, such as your language preference and, for staff, the signed-in session.",
         ],
       },
       {
         title: "3. How we use information",
         paragraphs: [
-          "We use personal data to operate the site, secure staff accounts, review Register Interest and Apply submissions in the admin dashboard, respond to Contact enquiries, improve and protect the service, and meet legal or security obligations. Program-update opt-in on intake forms is recorded for later contact when that channel is active.",
-          "Public form submissions are written to our database for ASIP administrators. This site does not currently send automatic confirmation emails to visitors or CRM syncs from those forms. Admins may export inbox data (for example CSV) for program operations.",
+          "We use personal data to operate the site, secure staff accounts, review Register Interest, Apply and investor submissions, respond to Contact enquiries, improve and protect the service, and meet legal or security obligations. If you opt in to programme updates, we record that choice so we can contact you when updates are sent.",
+          "Form submissions are stored securely and are available only to authorised ASIP staff. The site does not currently send automatic confirmation emails or pass submissions to other marketing systems. Authorised staff may export submissions for programme administration.",
           "We do not load third-party marketing or advertising analytics scripts on this site today. If that changes, we will update this policy and, where required, ask for consent.",
         ],
       },
@@ -120,9 +121,9 @@ const en: LegalCopy = {
       {
         title: "5. Sharing, processors, and retention",
         paragraphs: [
-          "We use trusted processors to host and run the product, including our database and authentication provider (Supabase), application hosting, under appropriate agreements. We do not sell your personal data.",
-          "Admin users with authorized access can view and manage intake and contact records inside the dashboard. Visitors have no account and cannot see anyone’s submissions.",
-          "We retain personal data only as long as needed for program administration, security, and legal requirements, then delete or anonymize it where practicable. You can ask us to review retention for your records using the contact details above.",
+          "We use trusted service providers to host and run the website, including our database and authentication provider (Supabase) and application hosting, under appropriate agreements. We do not sell your personal data.",
+          "Only authorised ASIP staff can view and manage submissions and contact messages. Visitors have no account and cannot see anyone’s submissions.",
+          "We retain personal data only as long as needed for programme administration, security and legal requirements, then delete or anonymise it where practicable. You can ask us to review retention for your records using the contact details above.",
         ],
       },
       {
@@ -135,13 +136,13 @@ const en: LegalCopy = {
       {
         title: "7. Children",
         paragraphs: [
-          "ASIP is aimed at founders and professional contacts. The site is not directed at children, and we do not knowingly collect personal data from children for program intake.",
+          "ASIP is aimed at founders and professional contacts. The site is not directed at children, and we do not knowingly collect personal data from children.",
         ],
       },
       {
         title: "8. Changes to this policy",
         paragraphs: [
-          "We may update this Privacy Policy when the product or law changes. The “Last updated” date above will change when a new version is published. Material changes may also be highlighted on the site.",
+          "We may update this Privacy Policy when the website or the law changes. The “Last updated” date above will change when a new version is published. Material changes may also be highlighted on the site.",
         ],
       },
     ],
@@ -154,7 +155,7 @@ const fr: LegalCopy = {
     title: "Conditions d’utilisation",
     description:
       "Comment les visiteurs peuvent utiliser le site du Programme africain d’initiative pour les startups (ASIP) et ses formulaires d’admission publics.",
-    lastUpdated: "Dernière mise à jour : 9 septembre 2026",
+    lastUpdated: "Dernière mise à jour : 29 novembre 2026",
     notice: "",
     sections: [
       {
@@ -168,13 +169,13 @@ const fr: LegalCopy = {
         title: "2. À propos d’ASIP",
         paragraphs: [
           "ASIP est un programme du Groupe Telecel qui aide les fondateurs technologiques africains à tester des idées, rencontrer clients et partenaires, et faire croître des entreprises en phase initiale. Le contenu du site décrit le programme pour les visiteurs ; ce n’est pas une offre engageante de financement, d’admission, de partenariat ou d’autre engagement, sauf confirmation écrite du Groupe Telecel.",
-          "La capacité du programme, l’éligibilité et le calendrier des chapitres peuvent évoluer. Les bannières et CTA (Postuler vs Manifester votre intérêt) reflètent les réglages actuels du site ; ils ne garantissent ni l’ouverture d’une cohorte ni la sélection de votre dossier.",
+          "La capacité du programme, l’éligibilité et le calendrier des cohortes peuvent évoluer. Le fait que le site propose Manifester votre intérêt ou Postuler reflète l’état actuel des candidatures ; cela ne garantit ni l’ouverture d’une cohorte ni la sélection de votre dossier.",
         ],
       },
       {
         title: "3. Comptes",
         paragraphs: [
-          "Les visiteurs n’ont pas besoin de compte. Manifester votre intérêt, Postuler, les formulaires investisseurs et Contact sont ouverts à tous sans connexion. Seule l’équipe désignée par le Groupe Telecel dispose de comptes pour gérer le contenu du programme et les boîtes de réception.",
+          "Les visiteurs n’ont pas besoin de compte. Manifester votre intérêt, Postuler, les formulaires investisseurs et Contact sont ouverts à tous sans connexion. Seule l’équipe désignée par le Groupe Telecel dispose de comptes pour gérer le contenu du programme et le site.",
           "L’équipe doit protéger ses identifiants et ne pas partager son compte. Il n’existe pas de réinitialisation de mot de passe en libre-service sur ce site ; un membre de l’équipe qui ne peut pas se connecter contacte l’équipe ASIP avec les coordonnées de la section 8.",
           "Nous pouvons refuser, suspendre ou retirer l’accès lorsque nous estimons raisonnablement que ces conditions ont été enfreintes, ou lorsque la sécurité ou les règles du programme l’exigent.",
         ],
@@ -182,19 +183,19 @@ const fr: LegalCopy = {
       {
         title: "4. Manifestation d’intérêt et candidature",
         paragraphs: [
-          "Manifester votre intérêt et Postuler ne nécessitent pas de compte. Une seule voie d’admission est active à la fois, selon le réglage Candidatures du site :",
-          "Lorsque les candidatures sont fermées, Manifester votre intérêt est disponible et Postuler redirige vers Manifester votre intérêt. Les envois de candidature sont refusés.",
-          "Lorsque les candidatures sont ouvertes, Postuler est disponible et Manifester votre intérêt redirige vers Postuler. Les manifestations d’intérêt sont refusées.",
+          "Manifester votre intérêt et Postuler ne nécessitent pas de compte. Un seul des deux est disponible à la fois, selon que les candidatures sont ouvertes ou non :",
+          "Lorsque les candidatures sont fermées, Manifester votre intérêt est disponible et la page Postuler vous y conduit.",
+          "Lorsque les candidatures sont ouvertes, Postuler est disponible et la page Manifester votre intérêt vous y conduit.",
           "Manifester votre intérêt enregistre un court profil fondateur et entreprise pour les mises à jour à l’ouverture du prochain chapitre. Postuler est l’admission officielle et demande des détails supplémentaires sur le produit, la traction et l’adéquation au programme. L’envoi d’un formulaire ne crée aucun droit contractuel d’intégrer ASIP, de recevoir un investissement ou d’obtenir un autre avantage.",
-          "Les manifestations d’intérêt et les candidatures sont des tables distinctes. Une manifestation d’intérêt ne devient pas une candidature à l’ouverture de Postuler. Un nouvel envoi avec le même e-mail et la même entreprise (ou organisation) met à jour votre inscription existante au lieu de créer un doublon.",
+          "Une manifestation d’intérêt n’est pas une candidature et n’en devient pas une à l’ouverture des candidatures. Un nouvel envoi avec le même e-mail et la même entreprise (ou organisation) met à jour votre inscription existante au lieu de créer un doublon.",
           "Vous devez cocher la case de consentement avant l’envoi. L’opt-in facultatif aux mises à jour du programme est distinct. Nous utilisons des limites de débit et des contrôles anti-spam automatiques pour réduire le spam ; les abus ou envois automatisés massifs peuvent être bloqués.",
         ],
       },
       {
         title: "5. Contact et newsletter",
         paragraphs: [
-          "Le formulaire Contact permet d’envoyer des demandes fondateur, partenaire, presse ou générales sans créer de candidature. Les messages sont stockés pour examen par l’équipe ASIP ; ce site n’envoie pas automatiquement de confirmation par e-mail ni ne transfère votre message vers une boîte publique hors des outils admin.",
-          "L’inscription newsletter publique sur Insights n’est pas proposée dans la phase actuelle. Le réglage reste désactivé et le serveur refuse les nouveaux abonnements jusqu’à une phase ultérieure, après confirmation de la confidentialité, du routage et de la responsabilité.",
+          "Le formulaire Contact permet d’envoyer des demandes fondateur, investisseur ou partenaire, presse ou générales sans créer de candidature. Les messages sont conservés de façon sécurisée pour examen par l’équipe ASIP. Le site n’envoie pas actuellement d’e-mail de confirmation automatique.",
+          "L’inscription aux mises à jour par e-mail n’est pas proposée pour le moment. Elle ne sera ouverte qu’une fois la confidentialité, le traitement et la responsabilité confirmés, et ces conditions seront alors mises à jour.",
         ],
       },
       {
@@ -224,13 +225,13 @@ const fr: LegalCopy = {
     title: "Politique de confidentialité",
     description:
       "Comment ASIP collecte, utilise, conserve et protège les données personnelles sur ce site et les services associés du programme.",
-    lastUpdated: "Dernière mise à jour : 9 septembre 2026",
+    lastUpdated: "Dernière mise à jour : 29 novembre 2026",
     notice: "",
     sections: [
       {
         title: "1. Qui nous sommes",
         paragraphs: [
-          "ASIP (Programme africain d’initiative pour les startups) est opéré dans le cadre des programmes du Groupe Telecel. Cette politique couvre le site public, les formulaires Manifester votre intérêt, Postuler et investisseurs, et Contact. Les visiteurs ne créent pas de compte. L’inscription newsletter publique n’est pas proposée dans la phase actuelle.",
+          "ASIP (Programme africain d’initiative pour les startups) est opéré dans le cadre des programmes du Groupe Telecel. Cette politique couvre le site public, les formulaires Manifester votre intérêt, Postuler et investisseurs, et Contact. Les visiteurs ne créent pas de compte. L’inscription aux mises à jour par e-mail n’est pas proposée pour le moment.",
           `Contact du responsable pour les demandes de confidentialité : ${CONTACT.email}. Adresse : ${CONTACT.addressLines.join(" ")}. Téléphone : ${CONTACT.phone}.`,
         ],
       },
@@ -240,16 +241,17 @@ const fr: LegalCopy = {
           "Comptes de l’équipe uniquement : nom, e-mail et mot de passe des membres de l’équipe ASIP qui se connectent (les mots de passe sont gérés par notre fournisseur d’authentification ; nous ne les stockons pas en clair). Il n’y a pas d’inscription publique.",
           "Manifester votre intérêt (sans compte, lorsque les candidatures sont fermées) : nom et rôle du fondateur, e-mail, téléphone, pays, LinkedIn et site web facultatifs, nom et pays de l’entreprise, secteur, note courte facultative, consentement obligatoire et opt-in communications facultatif.",
           "Postuler (sans compte, lorsque les candidatures sont ouvertes) : les mêmes champs de profil que Manifester votre intérêt, plus description du problème et du produit, traction et adéquation au programme, avec consentement obligatoire et opt-in communications facultatif.",
-          "Contact (peut être anonyme) : type de demande (fondateur, partenaire, presse ou générale), nom, e-mail, téléphone, objet et message. Aucune case de consentement séparée n’est exigée sur Contact au-delà des présentes conditions et de cette politique.",
-          "Newsletter : il n’y a pas d’interface publique d’inscription dans la phase actuelle ; des abonnements forcés ou futurs utiliseraient e-mail et consentement obligatoire uniquement lorsque cette fonctionnalité sera activée.",
+          "Contact : type de demande (fondateur, investisseur ou partenaire, presse ou générale), nom, e-mail, téléphone, objet et message. Aucune case de consentement séparée n’est exigée sur Contact au-delà des présentes conditions et de cette politique.",
+          "Formulaires investisseurs (sans compte) : nom, e-mail, téléphone et fonction facultatifs, organisation, LinkedIn facultatif, type d’investisseur et, lorsque les candidatures sont ouvertes, axes d’investissement (stades, ticket, secteurs, zones), avec consentement obligatoire et opt-in communications facultatif.",
+          "Mises à jour par e-mail : l’inscription n’est pas proposée pour le moment. Si elle ouvre, elle ne collectera que votre adresse e-mail et votre consentement.",
           "Sécurité et exploitation : votre adresse IP sert uniquement à limiter le nombre d’envois de formulaires sur une heure. Elle est conservée sous forme d’empreinte à sens unique (jamais l’adresse brute) et supprimée à l’issue de cette fenêtre. Nous conservons aussi les données techniques nécessaires au fonctionnement du site, comme votre préférence de langue et, pour l’équipe, la session connectée.",
         ],
       },
       {
         title: "3. Comment nous utilisons les informations",
         paragraphs: [
-          "Nous utilisons les données personnelles pour faire fonctionner le site, sécuriser les comptes de l’équipe, examiner les manifestations d’intérêt et candidatures dans le tableau de bord admin, répondre aux demandes Contact, améliorer et protéger le service, et respecter nos obligations légales ou de sécurité. L’opt-in aux mises à jour du programme sur les formulaires d’admission est enregistré pour un contact ultérieur lorsque ce canal sera actif.",
-          "Les envois de formulaires publics sont enregistrés dans notre base pour les administrateurs ASIP. Ce site n’envoie actuellement pas d’e-mails de confirmation automatiques aux visiteurs ni de synchronisation CRM depuis ces formulaires. Les admins peuvent exporter les données de boîte de réception (par exemple CSV) pour les opérations du programme.",
+          "Nous utilisons les données personnelles pour faire fonctionner le site, sécuriser les comptes de l’équipe, examiner les manifestations d’intérêt, candidatures et demandes investisseurs, répondre aux demandes Contact, améliorer et protéger le service, et respecter nos obligations légales ou de sécurité. Si vous acceptez de recevoir les mises à jour du programme, nous enregistrons ce choix pour vous contacter lors de leur envoi.",
+          "Les envois de formulaires sont conservés de façon sécurisée et accessibles uniquement à l’équipe ASIP autorisée. Le site n’envoie pas actuellement d’e-mails de confirmation automatiques et ne transmet pas les envois à d’autres outils marketing. L’équipe autorisée peut exporter les envois pour l’administration du programme.",
           "Nous ne chargeons aujourd’hui aucun script marketing ou d’analyse publicitaire tiers sur ce site. Si cela change, nous mettrons à jour cette politique et, le cas échéant, demanderons votre consentement.",
         ],
       },
@@ -264,8 +266,8 @@ const fr: LegalCopy = {
       {
         title: "5. Partage, sous-traitants et conservation",
         paragraphs: [
-          "Nous utilisons des prestataires de confiance pour héberger et faire tourner le produit, notamment notre base de données et authentification (Supabase), l’hébergement applicatif, dans le cadre d’accords appropriés. Nous ne vendons pas vos données personnelles.",
-          "Les utilisateurs admin autorisés peuvent consulter et gérer les dossiers d’admission et de contact dans le tableau de bord. Les visiteurs n’ont pas de compte et ne peuvent voir aucun envoi.",
+          "Nous utilisons des prestataires de confiance pour héberger et faire fonctionner le site, notamment notre base de données et notre fournisseur d’authentification (Supabase) ainsi que l’hébergement applicatif, dans le cadre d’accords appropriés. Nous ne vendons pas vos données personnelles.",
+          "Seule l’équipe ASIP autorisée peut consulter et gérer les envois et messages de contact. Les visiteurs n’ont pas de compte et ne peuvent voir aucun envoi.",
           "Nous conservons les données personnelles uniquement aussi longtemps que nécessaire à l’administration du programme, à la sécurité et aux exigences légales, puis les supprimons ou anonymisons lorsque c’est possible. Vous pouvez nous demander d’examiner la conservation de vos dossiers avec les coordonnées ci-dessus.",
         ],
       },
@@ -279,13 +281,13 @@ const fr: LegalCopy = {
       {
         title: "7. Enfants",
         paragraphs: [
-          "ASIP s’adresse aux fondateurs et contacts professionnels. Le site n’est pas destiné aux enfants, et nous ne collectons pas sciemment de données personnelles d’enfants pour l’admission au programme.",
+          "ASIP s’adresse aux fondateurs et contacts professionnels. Le site n’est pas destiné aux enfants, et nous ne collectons pas sciemment de données personnelles d’enfants.",
         ],
       },
       {
         title: "8. Modifications de cette politique",
         paragraphs: [
-          "Nous pouvons mettre à jour cette Politique de confidentialité lorsque le produit ou la loi évolue. La date de « Dernière mise à jour » ci-dessus changera lors de la publication d’une nouvelle version. Les changements importants pourront aussi être signalés sur le site.",
+          "Nous pouvons mettre à jour cette Politique de confidentialité lorsque le site ou la loi évolue. La date de « Dernière mise à jour » ci-dessus changera lors de la publication d’une nouvelle version. Les changements importants pourront aussi être signalés sur le site.",
         ],
       },
     ],
