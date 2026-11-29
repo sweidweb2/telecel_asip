@@ -30,8 +30,8 @@ where what_they_built like '%logistics operations that connect businesses with t
 
 update public.startups
 set
-  description = replace(replace(replace(description, 'Platform connecting women to grants, jobs, loans and peer economic opportunity.', 'Platform linking women to grants, jobs, loans and peer economic opportunity.'), 'Crowdsourced parking marketplace connecting city drivers with available spaces.', 'Crowdsourced parking marketplace matching city drivers with available spaces.'), 'Marketplace connecting African food producers with buyers and reliable demand.', 'Marketplace linking African food producers with buyers and reliable demand.')
-where description like '%Platform connecting women to grants, jobs, loans and peer economic opportunity.%' or description like '%Crowdsourced parking marketplace connecting city drivers with available spaces.%' or description like '%Marketplace connecting African food producers with buyers and reliable demand.%';
+  description = replace(replace(replace(replace(description, 'Platform connecting women to grants, jobs, loans and peer economic opportunity.', 'Platform linking women to grants, jobs, loans and peer economic opportunity.'), 'Crowdsourced parking marketplace connecting city drivers with available spaces.', 'Crowdsourced parking marketplace matching city drivers with available spaces.'), 'Marketplace connecting African food producers with buyers and reliable demand.', 'Marketplace linking African food producers with buyers and reliable demand.'), 'IoT solar pods bringing power and connectivity to underserved communities.', 'IoT solar pods bringing power and internet access to underserved communities.')
+where description like '%Platform connecting women to grants, jobs, loans and peer economic opportunity.%' or description like '%Crowdsourced parking marketplace connecting city drivers with available spaces.%' or description like '%Marketplace connecting African food producers with buyers and reliable demand.%' or description like '%IoT solar pods bringing power and connectivity to underserved communities.%';
 
 commit;
 
