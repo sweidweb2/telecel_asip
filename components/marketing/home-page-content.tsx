@@ -46,8 +46,8 @@ type HomePageContentProps = {
 
 /**
  * Homepage order:
- * hero → impact years (kite + escalator) → 2026 AI Advantage → proof strip →
- * founder / investor pathways → founder stories → footprint map →
+ * Text Pack v2 module order: hero → 2026 AI Advantage → proof strip →
+ * founder / investor pathways → founder stories → impact → footprint map →
  * ecosystem → current activity → closing status CTA.
  */
 export function HomePageContent({
@@ -82,12 +82,6 @@ export function HomePageContent({
 
       <HomeHero copy={copy.hero} continuumAlts={copy.hero.continuumAlts} />
 
-      <HomeImpactYearsSection
-        locale={locale}
-        copy={copy.impact}
-        metrics={metrics}
-      />
-
       <HomeAiAdvantageSection locale={locale} copy={copy.ai} intake={intake} />
 
       <HomeProofStrip copy={copy.proof} />
@@ -103,6 +97,13 @@ export function HomePageContent({
         locale={locale}
         copy={copy.stories}
         startups={featuredStartups}
+      />
+
+      {/* Module 07: Impact sits after the pathways and stories (Text Pack v2). */}
+      <HomeImpactYearsSection
+        locale={locale}
+        copy={copy.impact}
+        metrics={metrics}
       />
 
       <HomeAfricaMap

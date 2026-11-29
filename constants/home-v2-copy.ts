@@ -119,20 +119,22 @@ const en: HomeV2Copy = {
   ai: {
     eyebrow: "2026 next chapter",
     title: "Building the AI Advantage",
-    support: "AI Advantage in Action",
+    // Pack Module 02 has no support line; description is the pack sentence verbatim.
+    support: "",
     description:
-      "The 2026 chapter supports startups using AI to solve existing business challenges and demonstrate measurable gains in revenue, cost efficiency, speed, or market reach.",
+      "The next ASIP chapter focuses on founders applying AI to real business problems, using it to build better products, improve productivity and create measurable advantage in African markets.",
     statusClosed:
       "Applications are not currently open. Register your interest to receive confirmed eligibility, dates and application details when announced.",
     statusOpen:
       "Applications are open. If you are building a technology-led solution for African markets and the published cohort criteria fit your company, we want to hear from you.",
     founderCta: { slug: "programme", label: "Explore the AI Next Cohort" },
     investorCta: { slug: "insights", label: "See 2026 activity" },
-    panelLabel: "Where AI earns its place",
+    // Panel repeats only the pack's own words (Module 02 + Programme title).
+    panelLabel: "AI that earns its place",
     signals: [
-      { id: "products", label: "Better products", detail: "AI inside the product customers use" },
-      { id: "productivity", label: "Productivity", detail: "Faster operations, fewer manual steps" },
-      { id: "advantage", label: "Measurable advantage", detail: "Results a customer or investor recognizes." },
+      { id: "products", label: "Better products", detail: "" },
+      { id: "productivity", label: "Improved productivity", detail: "" },
+      { id: "advantage", label: "Measurable advantage", detail: "" },
     ],
   },
   proof: {
@@ -239,20 +241,20 @@ const fr: HomeV2Copy = {
   ai: {
     eyebrow: "Prochain chapitre 2026",
     title: "Construire l’avantage IA",
-    support: "L’avantage IA en action",
+    support: "",
     description:
-      "Le chapitre 2026 accompagne les startups qui utilisent l’IA pour résoudre des défis business existants et démontrer des gains mesurables en revenu, efficacité des coûts, vitesse ou portée de marché.",
+      "Le prochain chapitre d’ASIP se concentre sur les fondateurs qui appliquent l’IA à de vrais problèmes business, pour créer de meilleurs produits, améliorer la productivité et bâtir un avantage mesurable sur les marchés africains.",
     statusClosed:
       "Les candidatures ne sont pas ouvertes. Manifestez votre intérêt pour recevoir l’éligibilité, les dates et les modalités confirmées dès leur annonce.",
     statusOpen:
       "Les candidatures sont ouvertes. Si vous développez une solution technologique pour les marchés africains et que les critères publiés de la cohorte correspondent à votre entreprise, nous voulons vous entendre.",
     founderCta: { slug: "programme", label: "Découvrir la cohorte IA" },
     investorCta: { slug: "insights", label: "Voir l’activité 2026" },
-    panelLabel: "Là où l’IA fait ses preuves",
+    panelLabel: "Une IA qui fait ses preuves",
     signals: [
-      { id: "products", label: "De meilleurs produits", detail: "L’IA au cœur du produit utilisé par les clients" },
-      { id: "productivity", label: "Productivité", detail: "Des opérations plus rapides, moins d’étapes manuelles" },
-      { id: "advantage", label: "Avantage mesurable", detail: "Des résultats qu’un client ou un investisseur reconnaît" },
+      { id: "products", label: "De meilleurs produits", detail: "" },
+      { id: "productivity", label: "Une productivité améliorée", detail: "" },
+      { id: "advantage", label: "Un avantage mesurable", detail: "" },
     ],
   },
   proof: {

@@ -129,9 +129,11 @@ export function HomeAiAdvantageSection({
                   <li key={signal.id}>
                     <div className="flex items-baseline justify-between gap-4">
                       <span className="font-heading text-base font-semibold">{signal.label}</span>
-                      <span className="hidden text-right text-xs text-white/60 sm:block">
-                        {signal.detail}
-                      </span>
+                      {signal.detail ? (
+                        <span className="hidden text-right text-xs text-white/60 sm:block">
+                          {signal.detail}
+                        </span>
+                      ) : null}
                     </div>
                     <span aria-hidden className="mt-2 block h-1 overflow-hidden rounded-full bg-white/10">
                       <span

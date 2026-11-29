@@ -5,9 +5,14 @@ import "./home-v2.css";
 import { HomeImpactGrowthIllustration } from "@/components/marketing/home-impact-growth-illustration";
 import { AnimatedMetricValue } from "@/components/marketing/animated-metric-value";
 import { LOGO_SPECTRUM } from "@/components/marketing/brand-accents";
-import { SectionEyebrow } from "@/components/marketing/page-elements";
+import {
+  MarketingCtaRow,
+  OutlineCtaLink,
+  SectionEyebrow,
+} from "@/components/marketing/page-elements";
 import type { HomeV2Copy } from "@/constants/home-v2-copy";
 import type { Locale } from "@/constants/locales";
+import { publicPath } from "@/constants/routes";
 import { metricPeriod } from "@/lib/marketing/metric-period";
 import { cn } from "@/lib/utils";
 import type { ImpactMetricPublicItem } from "@/types/impact-metric";
@@ -28,7 +33,7 @@ type HomeImpactYearsSectionProps = {
 };
 
 /**
- * Home Module 02 — Impact years band.
+ * Home Module 07 — Impact band (after pathways and founder stories).
  * Slanted cream plane, kite founder sketch on the left, animated escalator
  * on the bottom-right. Cutaway triangle continues the AI section paper + grid.
  */
@@ -87,6 +92,11 @@ export function HomeImpactYearsSection({
             <p className="mt-4 max-w-xl text-base leading-7 text-muted-foreground sm:mt-5 sm:text-lg sm:leading-8">
               {copy.description}
             </p>
+            <MarketingCtaRow className="mt-6">
+              <OutlineCtaLink href={publicPath(locale, copy.cta.slug, copy.cta.hash)}>
+                {copy.cta.label}
+              </OutlineCtaLink>
+            </MarketingCtaRow>
 
             {metrics.length > 0 ? (
               <ul className="mt-8 grid grid-cols-1 gap-5 sm:mt-10 sm:grid-cols-2 sm:gap-6">
