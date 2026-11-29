@@ -1,5 +1,4 @@
 import { ImpactCaseStudiesSection } from "@/components/marketing/impact-case-studies-section";
-import { ImpactEvidenceRuleSection } from "@/components/marketing/impact-evidence-rule-section";
 import { ImpactHero } from "@/components/marketing/impact-hero";
 import { ImpactLensesSection } from "@/components/marketing/impact-lenses-section";
 import type { Locale } from "@/constants/locales";
@@ -13,8 +12,8 @@ type ImpactPageContentProps = {
 
 /**
  * Impact marketing page — static + dynamic (build spec §4).
- * Case studies pull published founder stories; Evidence Rule states the
- * public publish gate.
+ * Case studies pull published founder stories. The evidence check stays
+ * internal (CMS), so the public page shows no Source/Owner/Permission block.
  */
 export function ImpactPageContent({
   locale,
@@ -26,7 +25,6 @@ export function ImpactPageContent({
     <main>
       <ImpactHero locale={locale} copy={copy.hero} />
 
-
       <ImpactLensesSection lenses={copy.lenses} />
 
       <ImpactCaseStudiesSection
@@ -35,7 +33,6 @@ export function ImpactPageContent({
         stories={caseStudies}
       />
 
-      <ImpactEvidenceRuleSection copy={copy.evidenceRule} />
     </main>
   );
 }

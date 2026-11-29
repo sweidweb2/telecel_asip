@@ -410,12 +410,6 @@ export type ImpactPageCopy = {
       outcome: string;
     };
   };
-  evidenceRule: {
-    eyebrow: string;
-    title: string;
-    description: string;
-    requirements: { id: string; label: string }[];
-  };
   ctaSection: {
     title: string;
     description: string;

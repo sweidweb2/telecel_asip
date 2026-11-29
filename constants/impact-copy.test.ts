@@ -21,11 +21,10 @@ describe("impactCopyFor", () => {
     expect(fr.caseStudy.readStory.length).toBeGreaterThan(0);
     expect(en.caseStudy.steps.barrier).toBe("The problem");
     expect(fr.caseStudy.steps.outcome.length).toBeGreaterThan(0);
-    expect(en.evidenceRule.requirements).toHaveLength(5);
-    expect(en.evidenceRule.requirements.map((item) => item.id)).toEqual(
-      fr.evidenceRule.requirements.map((item) => item.id),
-    );
-    expect(en.evidenceRule.title).toBe("How impact is verified.");
+    // Guy point 4: no internal evidence language on the public page.
+    const serialised = JSON.stringify([en, fr]);
+    expect(serialised).not.toMatch(/Evidence rule|Règle de preuve|Measurement period|Last verified|Permission/);
+    expect(en).not.toHaveProperty("evidenceRule");
     expect(en.ctaSection.slug).toBe("founders");
     expect(en.ctaSection.label).toBe("Explore the portfolio");
     expect(fr.hero.title.length).toBeGreaterThan(0);

@@ -4,9 +4,8 @@ import type { ImpactPageCopy } from "@/types/marketing-page";
 /**
  * Impact public page.
  *
- * Metrics rule: do not publish headline numbers until each has a source,
- * measurement period, owner, last-verified date and permission status.
- * Case studies stay a labelled template until founder-specific facts are verified.
+ * Headline numbers stay off the page until verified (checked internally in the
+ * CMS evidence tracker, never described on the public page). Case studies stay a labelled template until founder-specific facts are verified.
  */
 const en: ImpactPageCopy = {
   hero: {
@@ -57,19 +56,6 @@ const en: ImpactPageCopy = {
       support: "The ASIP role",
       outcome: "Where they are now",
     },
-  },
-  evidenceRule: {
-    eyebrow: "Evidence rule",
-    title: "How impact is verified.",
-    description:
-      "Material public claims are reviewed against a named source, reporting period and owner before publication. Metrics that cannot be substantiated are not published.",
-    requirements: [
-      { id: "source", label: "Source" },
-      { id: "period", label: "Measurement period" },
-      { id: "owner", label: "Owner" },
-      { id: "verified", label: "Last verified" },
-      { id: "permission", label: "Permission" },
-    ],
   },
   ctaSection: {
     title: "Meet the people building what comes next.",
@@ -124,19 +110,6 @@ const fr: ImpactPageCopy = {
       support: "Le rôle d’ASIP",
       outcome: "Où ils en sont",
     },
-  },
-  evidenceRule: {
-    eyebrow: "Règle de preuve",
-    title: "Comment l’impact est vérifié.",
-    description:
-      "Les affirmations publiques importantes sont vérifiées auprès d’une source nommée, d’une période de référence et d’un responsable avant publication. Les indicateurs qui ne peuvent pas être étayés ne sont pas publiés.",
-    requirements: [
-      { id: "source", label: "Source" },
-      { id: "period", label: "Période de mesure" },
-      { id: "owner", label: "Responsable" },
-      { id: "verified", label: "Dernière vérification" },
-      { id: "permission", label: "Autorisation" },
-    ],
   },
   ctaSection: {
     title: "Rencontrez ceux qui construisent la suite.",

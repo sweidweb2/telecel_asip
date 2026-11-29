@@ -184,13 +184,6 @@ export const ADMIN_PUBLIC_REFLECTIONS = {
         shows: "No public evidence API or listing.",
         rule: "Admin-only; linked from impact metrics via evidence_id.",
       },
-      {
-        page: "Impact “evidence rule” copy",
-        path: "/{locale}/impact",
-        reflected: false,
-        shows: "Static marketing copy - not CMS evidence rows.",
-        rule: "Hard-coded section text.",
-      },
     ],
     notes: [
       "Verified metrics still depend on solid evidence records in the CMS.",
