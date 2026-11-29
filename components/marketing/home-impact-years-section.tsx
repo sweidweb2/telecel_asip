@@ -35,7 +35,8 @@ type HomeImpactYearsSectionProps = {
 /**
  * Home Module 07 — Impact band (after pathways and founder stories).
  * Slanted cream plane, kite founder sketch on the left, animated escalator
- * on the bottom-right. Cutaway triangle continues the AI section paper + grid.
+ * on the bottom-right. The cutaway triangle shows the page background so it
+ * matches the section that follows (the Africa map).
  */
 export function HomeImpactYearsSection({
   locale,
@@ -47,7 +48,7 @@ export function HomeImpactYearsSection({
     <section
       id="impact-years"
       aria-labelledby="home-impact-years-heading"
-      className={cn("home-v2-grid relative overflow-hidden bg-[#f7f5f0]", className)}
+      className={cn("relative overflow-hidden bg-background", className)}
     >
       <div
         className={cn(

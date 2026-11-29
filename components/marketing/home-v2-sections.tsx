@@ -106,7 +106,8 @@ export function HomeAiAdvantageSection({
 
         {/* Real founder photo with a restrained system/data layer on top. */}
         <div className="relative lg:col-span-6">
-          <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] sm:aspect-[5/4] lg:aspect-[4/5]">
+          {/* Desktop: landscape and height-capped so the photo never outgrows the copy column. */}
+          <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] sm:aspect-[5/4] lg:aspect-[4/3] lg:max-h-[28rem]">
             <Image
               src="/images/ASIP-110.jpg"
               alt=""
@@ -233,7 +234,7 @@ export function HomePathwaysSection({
           id="founders"
           data-audience-target="founder"
           aria-labelledby="home-founder-title"
-          className="home-v2-pathway scroll-mt-20 bg-asip-sun px-4 py-16 text-asip-ink sm:px-6 sm:py-20 lg:px-12 lg:py-24 xl:pl-[max(3rem,calc((100vw-80rem)/2+2rem))]"
+          className="home-v2-pathway flex scroll-mt-20 flex-col justify-center bg-asip-sun px-4 py-16 text-asip-ink sm:px-6 sm:py-20 lg:px-12 lg:py-24 xl:pl-[max(3rem,calc((100vw-80rem)/2+2rem))]"
         >
           <Eyebrow>{founder.eyebrow}</Eyebrow>
           <h2
@@ -282,7 +283,7 @@ export function HomePathwaysSection({
           id="investors"
           data-audience-target="investor"
           aria-labelledby="home-investor-title"
-          className="home-v2-pathway scroll-mt-20 bg-asip-ink px-4 py-16 text-white sm:px-6 sm:py-20 lg:px-12 lg:py-24 xl:pr-[max(3rem,calc((100vw-80rem)/2+2rem))]"
+          className="home-v2-pathway flex scroll-mt-20 flex-col justify-center bg-asip-ink px-4 py-16 text-white sm:px-6 sm:py-20 lg:px-12 lg:py-24 xl:pr-[max(3rem,calc((100vw-80rem)/2+2rem))]"
         >
           <div
             className={cn(
