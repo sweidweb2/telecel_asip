@@ -5,7 +5,6 @@ import {
   CardContent,
   CardDescription,
   CardHeader,
-  CardTitle,
 } from "@/components/ui/card";
 
 type AuthShellProps = {
@@ -33,7 +32,13 @@ export function AuthShell({ title, description, children }: AuthShellProps) {
       />
       <Card className="relative z-10 w-full max-w-sm border bg-card shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
         <CardHeader>
-          <CardTitle>{title}</CardTitle>
+          {/* The card title is the page's only heading (one H1 per page). */}
+          <h1
+            data-slot="card-title"
+            className="font-heading text-base leading-snug font-medium"
+          >
+            {title}
+          </h1>
           <CardDescription>{description}</CardDescription>
         </CardHeader>
         <CardContent>{children}</CardContent>

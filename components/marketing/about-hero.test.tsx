@@ -22,12 +22,13 @@ describe("AboutHero", () => {
     expect(
       screen.getByRole("heading", {
         level: 1,
-        name: "Supporting the founders who are shaping Africa’s next chapter.",
+        name: "Started in 2019. Still building.",
       }),
     ).toBeInTheDocument();
     expect(screen.getByText("About ASIP")).toBeInTheDocument();
     expect(
-      screen.getByText(/Telecel Group programme supporting African founders/i),
+      // Text Pack §06 About hero, verbatim.
+      screen.getByText(/ASIP launched in Barcelona to give ambitious African technology founders/),
     ).toBeInTheDocument();
     expect(
       screen.getByRole("link", { name: "Explore the founders" }),

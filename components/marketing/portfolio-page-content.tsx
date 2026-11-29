@@ -57,6 +57,8 @@ export function PortfolioPageContent({
           eyebrow: copy.eyebrow,
           title: copy.title,
           description: copy.description,
+          // Text Pack §17: Founders primary action "Explore the portfolio".
+          cta: copy.cta,
         }}
       />
 

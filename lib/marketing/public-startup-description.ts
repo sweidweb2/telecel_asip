@@ -1,3 +1,5 @@
+import { toProgrammeSpelling } from "@/lib/marketing/programme-spelling";
+
 /**
  * Public founder blurbs stop before booklet "Impact Achievements" blocks.
  * Those figures stay unpublished until each has a source, period, owner
@@ -5,5 +7,5 @@
  */
 export function publicStartupDescription(description: string): string {
   const [body] = description.split(/impact achievements/i);
-  return (body ?? description).replace(/\s+/g, " ").trim();
+  return toProgrammeSpelling((body ?? description).replace(/\s+/g, " ").trim());
 }

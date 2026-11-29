@@ -24,9 +24,9 @@ const FAQ_EN = {
 const en: MarketingCopy = {
   about: {
     eyebrow: "About ASIP",
-    title: "Supporting the founders who are shaping Africa’s next chapter.",
+    title: "Started in 2019. Still building.",
     description:
-      "ASIP is a Telecel Group programme supporting African founders with knowledge, capital pathways, markets, and relationships that can accelerate their growth.",
+      "ASIP launched in Barcelona to give ambitious African technology founders stronger access to expertise, markets, investors and commercial opportunity. The model has evolved, but the focus remains the same: help good companies move faster.",
     notice: "",
     sectionTitle: "Origin, purpose and the journey",
     sectionDescription: "",
@@ -70,8 +70,9 @@ const en: MarketingCopy = {
         ],
       },
       timeline: {
-        eyebrow: "Journey",
-        title: "Started in 2019. Still building.",
+        // Pack heads this section "Journey"; the hero carries "Started in 2019".
+        eyebrow: "",
+        title: "Journey",
         milestones: [
           {
             year: "2019",
@@ -134,7 +135,7 @@ const en: MarketingCopy = {
     sectionDescription:
       "The ASIP portfolio spans financial services, health, agriculture, education, insurance, clean technology, commerce, mobility and other technology-enabled sectors. The common thread is simple: founders building from direct market insight.",
     cards: [],
-    cta: { slug: "founders", label: "Explore the portfolio" },
+    cta: { slug: "founders", hash: "founders-results", label: "Explore the portfolio" },
     ctaSection: {
       title: "Proof, not promises.",
       description: "",
@@ -263,9 +264,9 @@ const FAQ_FR = {
 const fr: MarketingCopy = {
   about: {
     eyebrow: "À propos d’ASIP",
-    title: "Au côté des fondateurs qui façonnent le prochain chapitre de l’Afrique.",
+    title: "Lancé en 2019. Toujours en construction.",
     description:
-      "ASIP est un programme du Groupe Telecel qui accompagne les fondateurs africains avec de la connaissance, des voies de capital, des marchés et des relations qui peuvent accélérer leur croissance.",
+      "ASIP a été lancé à Barcelone pour offrir aux fondateurs technologiques africains ambitieux un meilleur accès à l’expertise, aux marchés, aux investisseurs et aux opportunités commerciales. Le modèle a évolué, mais l’objectif reste le même : aider les bonnes entreprises à avancer plus vite.",
     notice: "",
     sectionTitle: "Origine, raison d’être et parcours",
     sectionDescription: "",
@@ -309,8 +310,8 @@ const fr: MarketingCopy = {
         ],
       },
       timeline: {
-        eyebrow: "Parcours",
-        title: "Lancé en 2019. Toujours en construction.",
+        eyebrow: "",
+        title: "Parcours",
         milestones: [
           { year: "2019", description: "ASIP est lancé à Barcelone lors du Mobile World Congress, plaçant des fondateurs africains dans un cadre technologique et d’investissement mondial." },
           { year: "2021", description: "ASIP élargit son vivier panafricain de fondateurs et son accompagnement structuré à l’accélération." },
@@ -345,7 +346,7 @@ const fr: MarketingCopy = {
     sectionDescription:
       "Le portefeuille ASIP couvre les services financiers, la santé, l’agriculture, l’éducation, l’assurance, les technologies propres, le commerce, la mobilité et d’autres secteurs technologiques. Le fil conducteur est simple : des fondateurs qui construisent à partir d’une connaissance directe du marché.",
     cards: [],
-    cta: { slug: "founders", label: "Explorer le portefeuille" },
+    cta: { slug: "founders", hash: "founders-results", label: "Explorer le portefeuille" },
     ctaSection: {
       title: "Des preuves, pas des promesses.",
       description: "",

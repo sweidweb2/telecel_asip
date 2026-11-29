@@ -8,6 +8,7 @@ import {
   gatePageDataByRole,
 } from "@/lib/admin/admin-list-query";
 import { escapeIlikePattern } from "@/lib/admin/escape-ilike";
+import { toProgrammeSpelling } from "@/lib/marketing/programme-spelling";
 import { createPublicClient } from "@/lib/supabase/public";
 import { createClient } from "@/lib/supabase/server";
 import type {
@@ -222,7 +223,11 @@ async function fetchPublishedCohorts(): Promise<CohortPublicListItem[]> {
     .limit(PUBLIC_LIMIT);
 
   if (error) throw error;
-  return (data ?? []) as CohortPublicListItem[];
+  // Stored summaries: British spelling and curly apostrophes on the public site.
+  return ((data ?? []) as CohortPublicListItem[]).map((cohort) => ({
+    ...cohort,
+    summary: toProgrammeSpelling(cohort.summary),
+  }));
 }
 
 /** Narrow id/label list for the blog editor related-cohort select. */

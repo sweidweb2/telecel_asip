@@ -14,7 +14,7 @@ describe("AboutPageContent", () => {
     expect(
       screen.getByRole("heading", {
         level: 1,
-        name: "Supporting the founders who are shaping Africa’s next chapter.",
+        name: "Started in 2019. Still building.",
       }),
     ).toBeInTheDocument();
     expect(

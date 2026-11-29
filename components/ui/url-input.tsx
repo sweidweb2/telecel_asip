@@ -73,7 +73,7 @@ export function UrlInput({
         inputMode="url"
         disabled={disabled}
         onChange={onChange}
-        className={cn("pr-11", className)}
+        className={cn("pr-12 sm:pr-11", className)}
         ref={(node) => {
           inputRef.current = node;
           assignRef(ref, node);
@@ -90,7 +90,7 @@ export function UrlInput({
         }}
         onClick={insertHttpsPrefix}
         className={cn(
-          "absolute top-1/2 right-1.5 flex size-8 -translate-y-1/2 items-center justify-center rounded-md text-muted-foreground transition-colors",
+          "absolute top-1/2 right-0.5 flex size-11 -translate-y-1/2 items-center justify-center rounded-md text-muted-foreground transition-colors sm:right-1.5 sm:size-8",
           "hover:bg-muted hover:text-foreground",
           "disabled:pointer-events-none disabled:opacity-50",
           "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50",

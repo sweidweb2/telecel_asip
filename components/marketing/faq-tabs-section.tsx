@@ -28,7 +28,7 @@ function FaqAccordion({
           value={`${tabId}-${index}`}
           className="overflow-hidden rounded-lg border bg-card px-3"
         >
-          <AccordionTrigger className="min-h-9 py-2.5 text-sm hover:no-underline sm:min-h-10 sm:py-3">
+          <AccordionTrigger className="min-h-11 py-2.5 text-sm hover:no-underline sm:min-h-10 sm:py-3">
             <span className="min-w-0 flex-1 pr-2 text-left font-medium leading-snug">
               {item.title}
             </span>

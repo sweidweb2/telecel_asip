@@ -47,7 +47,7 @@ const en: ProgrammePageCopy = {
         id: "build",
         title: "Build",
         description:
-          "Sharpen product, strategy, operations and leadership around the company's real priorities.",
+          "Sharpen product, strategy, operations and leadership around the company’s real priorities.",
       },
       {
         id: "select",
@@ -76,7 +76,7 @@ const en: ProgrammePageCopy = {
         id: "expertise",
         title: "Practical expertise",
         description:
-          "Specialist input shaped around the company's real growth constraints, not generic classroom theory.",
+          "Specialist input shaped around the company’s real growth constraints, not generic classroom theory.",
       },
       {
         id: "intelligence",

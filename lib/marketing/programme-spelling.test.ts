@@ -19,6 +19,20 @@ describe("toProgrammeSpelling", () => {
     );
   });
 
+  it("uses curly apostrophes inside words only", () => {
+    expect(toProgrammeSpelling("ASIP's fourth cohort and Africa's markets")).toBe(
+      "ASIP’s fourth cohort and Africa’s markets",
+    );
+    expect(toProgrammeSpelling("<a href='/x'>link</a>")).toBe("<a href='/x'>link</a>");
+  });
+
+  it("uses British towards", () => {
+    expect(toProgrammeSpelling("a step toward everyday food buying")).toBe(
+      "a step towards everyday food buying",
+    );
+    expect(toProgrammeSpelling("already towards")).toBe("already towards");
+  });
+
   it("keeps the ASIP name, the Telecel lock-up and existing programme", () => {
     expect(toProgrammeSpelling("Africa Startup Initiative Program")).toBe(
       "Africa Startup Initiative Program",

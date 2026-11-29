@@ -162,7 +162,7 @@ export function PortfolioStartupsGrid({
                 aria-pressed={!filters.cohort}
                 onClick={() => updateParams({ cohort: null })}
                 className={cn(
-                  "min-h-10 rounded-full border px-4 text-sm font-semibold transition-colors",
+                  "min-h-11 rounded-full border px-4 text-sm font-semibold transition-colors sm:min-h-10",
                   !filters.cohort
                     ? "border-foreground bg-foreground text-background"
                     : "border-border bg-background hover:border-foreground/40",
@@ -183,7 +183,7 @@ export function PortfolioStartupsGrid({
                       updateParams({ cohort: active ? null : cohort })
                     }
                     className={cn(
-                      "inline-flex min-h-10 items-center gap-2 rounded-full border px-4 text-sm font-semibold transition-colors",
+                      "inline-flex min-h-11 items-center gap-2 rounded-full border px-4 text-sm font-semibold transition-colors sm:min-h-10",
                       active
                         ? cn("border-transparent", accent.chip)
                         : "border-border bg-background hover:border-foreground/40",

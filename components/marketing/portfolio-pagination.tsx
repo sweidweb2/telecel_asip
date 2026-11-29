@@ -103,6 +103,7 @@ export function PortfolioPagination({
                 text={labels.previous}
                 aria-disabled={currentPage === 1}
                 className={cn(
+                  "min-h-11 min-w-11 sm:min-h-9 sm:min-w-9",
                   currentPage === 1 && "pointer-events-none opacity-50",
                 )}
                 onClick={(event) => {
@@ -148,6 +149,7 @@ export function PortfolioPagination({
                 text={labels.next}
                 aria-disabled={currentPage === totalPages}
                 className={cn(
+                  "min-h-11 min-w-11 sm:min-h-9 sm:min-w-9",
                   currentPage === totalPages &&
                     "pointer-events-none opacity-50",
                 )}

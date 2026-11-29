@@ -24,7 +24,7 @@ export function FoundersHeroSection({
   const primaryCta =
     copy.cta != null
       ? {
-          href: publicPath(locale, copy.cta.slug),
+          href: publicPath(locale, copy.cta.slug, copy.cta.hash),
           label: copy.cta.label,
         }
       : undefined;
