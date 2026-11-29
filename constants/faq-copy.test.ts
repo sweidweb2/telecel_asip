@@ -56,7 +56,7 @@ describe("FAQ marketing copy", () => {
       /^Organisations can contribute/,
     );
     expect(answer("How is impact verified?")).toBe(
-      "Material public claims are reviewed against a named source, reporting period and owner before publication. Metrics that cannot be substantiated are not published.",
+      "We only publish outcomes that have been verified.",
     );
     const all = en.cards.map((c) => `${c.title} ${c.description}`).join(" ")
       .replaceAll("Africa Startup Initiative Program", "");

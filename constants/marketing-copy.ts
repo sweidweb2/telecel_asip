@@ -18,7 +18,7 @@ const FAQ_EN = {
   telecel: "Telecel Group provides programme backing and access to relevant market context, expertise and relationships. Specific support varies by cohort and by founder need.",
   investors: "Yes. Public founder profiles can be explored on the website. Relevant introductions or non-public information are subject to founder consent, confidentiality and applicable process.",
   organisations: "Organisations can contribute through technology, expertise, market access, pilots, commercial collaboration, investment dialogue, founder visibility or other relevant ecosystem roles.",
-  impact: "Material public claims are reviewed against a named source, reporting period and owner before publication. Metrics that cannot be substantiated are not published.",
+  impact: "We only publish outcomes that have been verified.",
 } as const;
 
 const en: MarketingCopy = {
