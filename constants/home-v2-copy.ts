@@ -214,7 +214,7 @@ const en: HomeV2Copy = {
   },
   latest: {
     eyebrow: "Insights",
-    title: "What's happening now.",
+    title: "What’s happening now.",
     description:
       "Founder stories, portfolio milestones and programme updates, focused on what changed and why it matters.",
     cta: { slug: "insights", label: "View insights" },

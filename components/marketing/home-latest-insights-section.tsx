@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { ReactNode } from "react";
 
 import { HomeInsightsCarousel } from "@/components/marketing/home-insights-carousel";
 import { SectionEyebrow } from "@/components/marketing/page-elements";
@@ -13,16 +14,20 @@ type HomeLatestInsightsSectionProps = {
   locale: Locale;
   copy: HomeV2Copy["latest"];
   articles: ArticleListItem[];
+  /** Always-current item shown first (AI Next Cohort status). */
+  status?: ReactNode;
   className?: string;
 };
 
 /**
- * Home Module 09 — latest insights (RSC chrome + client carousel island).
+ * Home Module 10 — current activity: cohort status first, then the latest
+ * insights (RSC chrome + client carousel island).
  */
 export function HomeLatestInsightsSection({
   locale,
   copy,
   articles,
+  status,
   className,
 }: HomeLatestInsightsSectionProps) {
   const insightsHref = publicPath(locale, copy.cta.slug);
@@ -41,6 +46,11 @@ export function HomeLatestInsightsSection({
             <h2 className="mt-2 font-heading text-2xl font-semibold tracking-tight text-balance text-foreground sm:text-3xl lg:text-4xl">
               {copy.title}
             </h2>
+            {copy.description ? (
+              <p className="mt-3 max-w-2xl text-base leading-7 text-muted-foreground sm:text-lg sm:leading-8">
+                {copy.description}
+              </p>
+            ) : null}
           </div>
 
           <Link
@@ -54,13 +64,15 @@ export function HomeLatestInsightsSection({
           </Link>
         </div>
 
+        {status ? <div className="mt-8 sm:mt-10">{status}</div> : null}
+
         {articles.length > 0 ? (
           <HomeInsightsCarousel locale={locale} articles={articles} />
-        ) : (
+        ) : copy.empty ? (
           <p className="mt-6 text-base text-muted-foreground sm:mt-8">
             {copy.empty}
           </p>
-        )}
+        ) : null}
       </div>
     </section>
   );

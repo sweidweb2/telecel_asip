@@ -32,6 +32,8 @@ const SETTINGS_PUBLIC_PATHS = [
   "/programme",
   "/apply",
   "/register-interest",
+  "/partners",
+  "/insights",
   "/login",
   "/signup",
 ] as const;

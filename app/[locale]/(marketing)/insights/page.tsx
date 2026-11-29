@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
 
 import { blogLabelsFor } from "@/components/marketing/blog-labels";
+import { CohortStatusUpdate } from "@/components/marketing/cohort-status-update";
 import { InsightsPageContent } from "@/components/marketing/insights-page-content";
 import { getInsightsIndex } from "@/data/insights";
+import { getOpenApplications } from "@/data/settings";
 import { localeFromParams } from "@/lib/i18n/locale-params";
+import { roleIntakeCtaFor } from "@/lib/marketing/role-primary-cta";
 import { buildMarketingMetadata } from "@/lib/seo/marketing-metadata";
 
 type PageProps = {
@@ -36,7 +39,11 @@ export async function generateMetadata({
 
 export default async function InsightsPage({ params }: PageProps) {
   const locale = await localeFromParams(params);
-  const { articles, featured } = await getInsightsIndex(locale);
+  const [{ articles, featured }, openApplications] = await Promise.all([
+    getInsightsIndex(locale),
+    getOpenApplications(),
+  ]);
+  const intake = roleIntakeCtaFor({ locale, openApplications });
 
   return (
     <InsightsPageContent
@@ -44,6 +51,7 @@ export default async function InsightsPage({ params }: PageProps) {
       labels={blogLabelsFor(locale)}
       articles={articles}
       featured={featured}
+      status={<CohortStatusUpdate locale={locale} intake={intake} />}
     />
   );
 }

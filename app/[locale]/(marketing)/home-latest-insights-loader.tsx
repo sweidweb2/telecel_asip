@@ -1,10 +1,13 @@
+import { CohortStatusUpdate } from "@/components/marketing/cohort-status-update";
 import { HomeLatestInsightsSection } from "@/components/marketing/home-latest-insights-section";
 import { homeV2CopyFor } from "@/constants/home-v2-copy";
 import type { Locale } from "@/constants/locales";
 import { getLatestInsights } from "@/data/insights";
+import type { IntakeCta } from "@/lib/marketing/intake-cta";
 
 type HomeLatestInsightsLoaderProps = {
   locale: Locale;
+  intake: IntakeCta;
 };
 
 /**
@@ -14,17 +17,17 @@ type HomeLatestInsightsLoaderProps = {
  */
 export async function HomeLatestInsightsLoader({
   locale,
+  intake,
 }: HomeLatestInsightsLoaderProps) {
   const articles = await getLatestInsights(locale, 8);
   const copy = homeV2CopyFor(locale);
-  // Only populated, current content: no empty shell on the homepage.
-  if (articles.length === 0) return null;
-
+  // The cohort status is always current, so the module never renders empty.
   return (
     <HomeLatestInsightsSection
       locale={locale}
       copy={copy.latest}
       articles={articles}
+      status={<CohortStatusUpdate locale={locale} intake={intake} />}
     />
   );
 }

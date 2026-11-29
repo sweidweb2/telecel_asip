@@ -79,7 +79,7 @@ export default async function Page({ params }: PageProps) {
       portfolioStats={portfolioStats}
       latestInsights={
         <Suspense fallback={<HomeLatestInsightsFallback locale={locale} />}>
-          <HomeLatestInsightsLoader locale={locale} />
+          <HomeLatestInsightsLoader locale={locale} intake={intake} />
         </Suspense>
       }
     />

@@ -3,12 +3,15 @@ import { BlogSection } from "@/components/marketing/blog-section";
 import { OutlineCtaLink, Section } from "@/components/marketing/page-elements";
 import type { Locale } from "@/constants/locales";
 import type { ArticleListItem } from "@/types/article";
+import type { ReactNode } from "react";
 
 type InsightsPageContentProps = {
   locale: Locale;
   labels: BlogLabels;
   articles: ArticleListItem[];
   featured?: ArticleListItem;
+  /** Always-current programme update (AI Next Cohort status), shown first. */
+  status?: ReactNode;
 };
 
 /** Phase 1: Insights lists articles only. Newsletter signup ships later. */
@@ -17,6 +20,7 @@ export function InsightsPageContent({
   labels,
   articles,
   featured,
+  status,
 }: InsightsPageContentProps) {
   return (
     <main>
@@ -34,6 +38,7 @@ export function InsightsPageContent({
             </OutlineCtaLink>
           ) : null}
         </div>
+        {status ? <div className="mb-12 sm:mb-14">{status}</div> : null}
         <div id="articles" className="scroll-mt-24" />
         <BlogSection
           locale={locale}
