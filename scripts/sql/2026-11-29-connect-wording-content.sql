@@ -28,6 +28,12 @@ set
   what_they_built = replace(what_they_built, 'logistics operations that connect businesses with their customers.', 'logistics operations that link businesses with their customers.')
 where what_they_built like '%logistics operations that connect businesses with their customers.%';
 
+-- AGS Tribe story (added by the founder-profiles script).
+update public.founder_stories
+set
+  what_they_built = replace(what_they_built, 'AGS Tribe is a community platform that connects women to grants,', 'AGS Tribe is a community platform that links women to grants,')
+where what_they_built like '%AGS Tribe is a community platform that connects women to grants,%';
+
 update public.startups
 set
   description = replace(replace(replace(replace(description, 'Platform connecting women to grants, jobs, loans and peer economic opportunity.', 'Platform linking women to grants, jobs, loans and peer economic opportunity.'), 'Crowdsourced parking marketplace connecting city drivers with available spaces.', 'Crowdsourced parking marketplace matching city drivers with available spaces.'), 'Marketplace connecting African food producers with buyers and reliable demand.', 'Marketplace linking African food producers with buyers and reliable demand.'), 'IoT solar pods bringing power and connectivity to underserved communities.', 'IoT solar pods bringing power and internet access to underserved communities.')
