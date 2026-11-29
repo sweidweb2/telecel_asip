@@ -1,0 +1,57 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.*
+.yarn/
+
+# Build output & caches
+.next/
+out/
+build/
+dist/
+.expo/
+.vercel/
+*.tsbuildinfo
+next-env.d.ts
+
+# Test output & coverage
+coverage/
+playwright-report/
+test-results/
+blob-report/
+playwright/.cache/
+e2e/.auth/
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+.pnpm-debug.log*
+
+# Local env / secrets (keep .env.example readable)
+.env
+.env.*
+!.env.example
+*.pem
+
+# Supabase local state
+supabase/.branches/
+supabase/.temp/
+supabase/.env.keys
+
+# Lockfile (noisy, not useful for editing)
+package-lock.json
+
+# Large binary / media dumps
+public/video/
+public/music/
+public/images/
+public/asip-media/
+public/startups/
+Docs/[05] Guy Data/
+*.mp4
+*.mov
+*.mp3
+*.wav
+*.zip
+*.pdf
