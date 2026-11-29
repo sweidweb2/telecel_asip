@@ -9,6 +9,7 @@ import {
 } from "@/lib/admin/admin-list-query";
 import { escapeIlikePattern } from "@/lib/admin/escape-ilike";
 import { publicStartupDescription } from "@/lib/marketing/public-startup-description";
+import { pickRelatedStartups } from "@/lib/startup-related";
 import { createPublicClient } from "@/lib/supabase/public";
 import { createClient } from "@/lib/supabase/server";
 import type {
@@ -518,13 +519,18 @@ async function fetchRelatedActiveStartups(
   const { data, error } = await supabase
     .from("startups_public")
     .select(PUBLIC_LIST_COLUMNS)
-    .neq("slug", slug)
-    .order("updated_at", { ascending: false })
-    .order("id", { ascending: true })
-    .limit(limit);
+    .order("id", { ascending: true });
 
   if (error) throw error;
-  return mapPublicListItems(data ?? []);
+  const pool = mapPublicListItems(data ?? []);
+  const base = pool.find((item) => item.slug === slug);
+  // Rank by shared sector / country / cohort so profiles don't all show the
+  // same newest three startups.
+  return pickRelatedStartups(
+    base ?? { slug, sector: null, country_code: null, cohort: null },
+    pool,
+    limit,
+  );
 }
 
 export async function getRelatedActiveStartups(
