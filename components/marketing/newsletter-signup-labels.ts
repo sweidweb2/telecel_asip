@@ -14,7 +14,7 @@ export type NewsletterSignupLabels = {
 const EN: NewsletterSignupLabels = {
   title: "Get ASIP updates",
   description:
-    "Occasional program and portfolio notes. No spam. Unsubscribe any time.",
+    "Occasional programme and portfolio notes. No spam. Unsubscribe any time.",
   inactiveNote:
     "Updates signup is built but inactive until privacy, routing and an owner are confirmed.",
   emailLabel: "Email",

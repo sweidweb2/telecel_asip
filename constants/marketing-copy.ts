@@ -26,7 +26,7 @@ const en: MarketingCopy = {
     eyebrow: "About ASIP",
     title: "Supporting the founders who are shaping Africa’s next chapter.",
     description:
-      "ASIP is a Telecel Group Program supporting African founders with knowledge, capital pathways, markets, and relationships that can accelerate their growth.",
+      "ASIP is a Telecel Group programme supporting African founders with knowledge, capital pathways, markets, and relationships that can accelerate their growth.",
     notice: "",
     sectionTitle: "Origin, purpose and the journey",
     sectionDescription: "",
@@ -43,7 +43,7 @@ const en: MarketingCopy = {
         title: "Backing founders, building for Africa.",
         eyebrow: "Our story",
         paragraphs: [
-          "Africa does not lack ideas. The harder gap is often access: to the right expertise, market insight, technology, capital pathways and commercial relationships at the right moment. ASIP was created to narrow that gap. Since 2019, the program has worked with founders across sectors and markets, helping teams sharpen what they are building, test growth assumptions and move toward stronger businesses.",
+          "Africa does not lack ideas. The harder gap is often access: to the right expertise, market insight, technology, capital pathways and commercial relationships at the right moment. ASIP was created to narrow that gap. Since 2019, the programme has worked with founders across sectors and markets, helping teams sharpen what they are building, test growth assumptions and move toward stronger businesses.",
         ],
         features: [],
         imageCta: { slug: "founders", label: "Explore the portfolio" },
@@ -91,7 +91,7 @@ const en: MarketingCopy = {
           {
             year: "2023",
             description:
-              "The program strengthens founder readiness and pathways to markets, partners and investment.",
+              "The programme strengthens founder readiness and pathways to markets, partners and investment.",
           },
           {
             year: "2024",
@@ -116,10 +116,10 @@ const en: MarketingCopy = {
       },
       telecel: {
         eyebrow: "Telecel Group",
-        title: "A Telecel Group Program.",
-        imageLabel: "ASIP program leaders and founders in Dakar",
+        title: "A Telecel Group programme.",
+        imageLabel: "ASIP programme leaders and founders in Dakar",
         paragraphs: [
-          "ASIP is a Telecel Group Program supporting African founders with knowledge, capital pathways, markets, and relationships that can accelerate their growth. \"Connecting Energies\" is the brand principle behind that role, not a slogan to repeat across every page.",
+          "ASIP is a Telecel Group programme supporting African founders with knowledge, capital pathways, markets, and relationships that can accelerate their growth. \"Connecting Energies\" is the brand principle behind that role, not a slogan to repeat across every page.",
         ],
       },
     },
@@ -172,8 +172,8 @@ const en: MarketingCopy = {
       { title: "2. Tell us what you are building", description: "Share the team, problem, product, traction, market and growth priorities." },
       { title: "3. Initial review", description: "Eligible applications are assessed against the published selection framework." },
       { title: "4. Founder conversations", description: "Shortlisted teams may be invited to interviews, diligence or a selection session." },
-      { title: "5. Final selection", description: "Selected founders receive written program terms, timetable and participation requirements." },
-      { title: "6. Onboarding", description: "The program begins with clear goals, baseline priorities and a structured support plan." },
+      { title: "5. Final selection", description: "Selected founders receive written programme terms, timetable and participation requirements." },
+      { title: "6. Onboarding", description: "The programme begins with clear goals, baseline priorities and a structured support plan." },
     ],
     cta: { slug: "contact", label: "Founder enquiry" },
     ctaSection: {

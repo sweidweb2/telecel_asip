@@ -18,7 +18,7 @@ describe("AboutPageContent", () => {
       }),
     ).toBeInTheDocument();
     expect(
-      screen.getAllByText(/Telecel Group Program supporting African founders/i)
+      screen.getAllByText(/Telecel Group programme supporting African founders/i)
         .length,
     ).toBeGreaterThan(0);
     // Text Pack v2 §17: About primary action is "Explore the journey".
@@ -29,7 +29,7 @@ describe("AboutPageContent", () => {
       "Backing founders, building for Africa.",
       "Help ambitious founders build stronger companies.",
       "African technology companies built for local relevance and global scale.",
-      "A Telecel Group Program.",
+      "A Telecel Group programme.",
     ]) {
       expect(screen.getByRole("heading", { name })).toBeInTheDocument();
     }

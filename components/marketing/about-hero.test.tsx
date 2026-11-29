@@ -27,7 +27,7 @@ describe("AboutHero", () => {
     ).toBeInTheDocument();
     expect(screen.getByText("About ASIP")).toBeInTheDocument();
     expect(
-      screen.getByText(/Telecel Group Program supporting African founders/i),
+      screen.getByText(/Telecel Group programme supporting African founders/i),
     ).toBeInTheDocument();
     expect(
       screen.getByRole("link", { name: "Explore the founders" }),

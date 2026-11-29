@@ -88,7 +88,7 @@ const EN_REGISTER: ApplyLabels = {
   fitPlaceholder: "",
   fitHint: "",
   consentLabel:
-    "I agree that ASIP may store and use this information to contact me about the program.",
+    "I agree that ASIP may store and use this information to contact me about the programme.",
   commsLabel: "Send me programme updates by email.",
   submitLabel: "Register interest",
   submittingLabel: "Submitting…",
@@ -102,7 +102,7 @@ const EN_REGISTER: ApplyLabels = {
 const EN_APPLY: ApplyLabels = {
   formTitle: "Apply to ASIP",
   formDescription:
-    "Official program intake. Complete the full profile so the team can review your venture.",
+    "Official programme intake. Complete the full profile so the team can review your venture.",
   nameLabel: "Founder name",
   namePlaceholder: "Your full name",
   roleLabel: "Founder role",

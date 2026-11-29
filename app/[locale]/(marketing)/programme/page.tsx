@@ -28,7 +28,7 @@ export async function generateMetadata({
       : {
           locale,
           path: "/programme",
-          title: "ASIP Program | Building the AI Advantage",
+          title: "ASIP Programme | Building the AI Advantage",
           description:
             "See how ASIP works, what founders gain, the 2026 AI direction, eligibility guidance and current application status.",
         },

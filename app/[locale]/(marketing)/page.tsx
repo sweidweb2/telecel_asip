@@ -36,7 +36,7 @@ export async function generateMetadata({
           path: "/",
           title: "ASIP | African Founders, AI & Startup Growth",
           description:
-            "Explore ASIP, Telecel Group's founder program for African technology ventures, with practical expertise, market access, portfolio proof and 2026 AI activity.",
+            "Explore ASIP, Telecel Group’s founder programme for African technology ventures, with practical expertise, market access, portfolio proof and 2026 AI activity.",
         },
   );
 }

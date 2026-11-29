@@ -172,7 +172,7 @@ const REGISTER: Record<Locale, Omit<InvestorIntakeLabels, "kindLabels" | "stageL
     messageHint: "Optional",
     messagePlaceholder: "Add context that helps the ASIP team route your request.",
     consentLabel:
-      "I agree that ASIP may store and use this information to contact me about portfolio and program opportunities.",
+      "I agree that ASIP may store and use this information to contact me about portfolio and programme opportunities.",
     commsLabel: "Send me ASIP investor and programme updates by email.",
     submitLabel: "Register interest",
     submittingLabel: "Submitting…",

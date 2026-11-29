@@ -112,7 +112,7 @@ const en: ProgrammePageCopy = {
   },
   eligibility: {
     title: "General eligibility",
-    imageAlt: "ASIP founders working on laptops during a program session",
+    imageAlt: "ASIP founders working on laptops during a programme session",
     items: [
       "Solve a real and meaningful problem (business, industry, or community-related).",
       "Have at least one woman represented within the founding team or executive leadership.",

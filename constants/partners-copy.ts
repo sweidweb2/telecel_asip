@@ -31,7 +31,7 @@ const en: PartnersPageCopy = {
       { id: "investors", type: "Investors", value: "Relevant portfolio discovery, founder introductions and investment-readiness dialogue.", examples: "" },
       { id: "technology", type: "Technology partners", value: "Technical expertise, tools, platforms, credits or specialist mentoring where available.", examples: "" },
       { id: "corporate", type: "Corporates", value: "Real business challenges, pilot pathways, customers and commercial partnerships.", examples: "" },
-      { id: "development", type: "Development / public sector", value: "Country initiatives, founder programs, grants, inclusion and impact collaboration.", examples: "" },
+      { id: "development", type: "Development / public sector", value: "Country initiatives, founder programmes, grants, inclusion and impact collaboration.", examples: "" },
       { id: "mentors", type: "Mentors / operators", value: "Practical operating experience founders can apply immediately.", examples: "" },
       { id: "media", type: "Media / ecosystem", value: "Credible founder visibility, events, research and access to wider communities.", examples: "" },
     ],

@@ -105,10 +105,10 @@ const en: HomeV2Copy = {
     founder: { hash: "founders", label: "I’m a Founder" },
     investor: { hash: "investors", label: "I’m an Investor" },
     continuumAlts: [
-      "ASIP founder focused in conversation at a program table",
-      "ASIP founders listening during a program pitch session",
-      "ASIP founders collaborating at a program working table",
-      "ASIP mentor and founders in conversation at a program event",
+      "ASIP founder focused in conversation at a programme table",
+      "ASIP founders listening during a programme pitch session",
+      "ASIP founders collaborating at a programme working table",
+      "ASIP mentor and founders in conversation at a programme event",
     ],
   },
   ai: {
@@ -194,7 +194,7 @@ const en: HomeV2Copy = {
     eyebrow: "Insights",
     title: "What's happening now.",
     description:
-      "Founder stories, portfolio milestones and program updates, focused on what changed and why it matters.",
+      "Founder stories, portfolio milestones and programme updates, focused on what changed and why it matters.",
     cta: { slug: "insights", label: "View insights" },
     empty: "",
   },
