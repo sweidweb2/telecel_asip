@@ -169,20 +169,28 @@ export function HomeProofStrip({ copy }: { copy: HomeV2Copy["proof"] }) {
   if (shown.length === 0) return null;
 
   return (
-    <section aria-label={copy.label} className="bg-background px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+    <section aria-label={copy.label} className="bg-background px-4 py-14 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
       <dl
         className={cn(
-          "mx-auto grid w-full max-w-7xl grid-cols-2 gap-x-6 gap-y-10",
+          "mx-auto grid w-full max-w-7xl grid-cols-2 gap-y-12",
           shown.length >= 3 ? "lg:grid-cols-4" : "lg:grid-cols-2",
         )}
       >
         {shown.map((item, index) => (
-          <div key={item.id} className="flex min-w-0 flex-col-reverse justify-end gap-2">
-            <dt className="text-sm leading-5 text-muted-foreground sm:text-base">
+          <div
+            key={item.id}
+            // Equal, centred cells: a wide figure like "10,000+" then leaves the
+            // same visual gap to its neighbours as the narrower ones.
+            className={cn(
+              "flex min-w-0 flex-col-reverse items-center justify-end gap-3 px-2 text-center sm:px-4 lg:px-8",
+              index > 0 && "lg:border-l lg:border-asip-ink/10",
+            )}
+          >
+            <dt className="max-w-[14rem] text-balance text-sm leading-5 text-muted-foreground sm:text-base">
               {item.label}
             </dt>
-            <dd className="font-heading text-4xl font-semibold tracking-[-0.04em] text-asip-ink tabular-nums sm:text-6xl lg:text-7xl">
-              <span aria-hidden className={cn("mb-4 block h-1.5 w-10 rounded-full", PROOF_RULES[index])} />
+            <dd className="font-heading text-5xl font-semibold tracking-[-0.04em] text-asip-ink tabular-nums sm:text-6xl">
+              <span aria-hidden className={cn("mx-auto mb-5 block h-1.5 w-10 rounded-full", PROOF_RULES[index])} />
               {item.value}
             </dd>
           </div>
