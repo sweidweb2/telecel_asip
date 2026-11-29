@@ -14,6 +14,8 @@ import {
   OutlineCtaLink,
 } from "@/components/marketing/page-elements";
 import type { HomeV2Copy } from "@/constants/home-v2-copy";
+import { partnersCopyFor } from "@/constants/partners-copy";
+import { programmeCopyFor } from "@/constants/programme-copy";
 import type { Locale } from "@/constants/locales";
 import { founderStartupPath, publicPath } from "@/constants/routes";
 import { startupCoverFor } from "@/constants/startup-cover-review";
@@ -185,6 +187,7 @@ export function HomePathwaysSection({
   /** Live counts from the published portfolio; hidden when unavailable. */
   stats?: PortfolioStats | null;
 }) {
+  const journeySteps = programmeCopyFor(locale).journey.steps.map((step) => step.title);
   const statItems =
     stats && investor
       ? [
@@ -221,6 +224,23 @@ export function HomePathwaysSection({
           <p className="mt-6 max-w-lg text-lg leading-8 text-asip-ink/80">
             {founder.description}
           </p>
+
+          {/* Founder journey stages, read from the Programme copy (Text Pack §07). */}
+          <ol className="mt-8 flex flex-wrap items-center gap-x-2 gap-y-2 font-heading text-sm font-semibold">
+            {journeySteps.map((step, index) => (
+              <li key={step} className="flex items-center gap-2">
+                <span className="rounded-full bg-asip-ink/[0.08] px-3 py-1.5">
+                  {step}
+                </span>
+                {index < journeySteps.length - 1 ? (
+                  <ArrowRight
+                    aria-hidden
+                    className="size-3.5 text-asip-ink/45"
+                  />
+                ) : null}
+              </li>
+            ))}
+          </ol>
 
           <MarketingCtaRow className="mt-10 gap-3.5 sm:flex-wrap">
             <CoralCtaLink
@@ -497,7 +517,20 @@ export function HomeImpactBand({ locale, copy }: { locale: Locale; copy: HomeV2C
 /* 09 · Ecosystem — contribution before logos                                 */
 /* -------------------------------------------------------------------------- */
 
+const VALUE_COLOURS = [
+  "text-asip-sky",
+  "text-asip-magenta",
+  "text-brand-mid",
+  "text-asip-coral",
+  "text-[#b89a00]",
+  "text-asip-ink/60",
+] as const;
+
 export function HomeEcosystemValueSection({ locale, copy }: { locale: Locale; copy: HomeV2Copy["ecosystem"] }) {
+  // Text Pack §10 "Partner contribution model": approved type + value wording,
+  // shared with the Partners page so there is one source of truth.
+  const values = partnersCopyFor(locale).types.rows;
+
   return (
     <section aria-labelledby="home-ecosystem-title" className="bg-[#f7f5f0] px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-28">
       <div className="mx-auto w-full max-w-7xl">
@@ -508,6 +541,26 @@ export function HomeEcosystemValueSection({ locale, copy }: { locale: Locale; co
           </h2>
           <p className="mt-6 max-w-2xl text-lg leading-8 text-asip-ink/75">{copy.description}</p>
         </div>
+
+        <ul className="mt-12 divide-y divide-asip-ink/10 border-y border-asip-ink/10">
+          {values.map((value, index) => (
+            <li
+              key={value.id}
+              className="grid gap-2 py-6 sm:grid-cols-12 sm:items-baseline sm:gap-6"
+            >
+              <span
+                aria-hidden
+                className={cn("font-mono text-sm sm:col-span-1", VALUE_COLOURS[index % VALUE_COLOURS.length])}
+              >
+                0{index + 1}
+              </span>
+              <span className="font-heading text-2xl font-semibold tracking-tight sm:col-span-4 sm:text-3xl">
+                {value.type}
+              </span>
+              <span className="text-base leading-7 text-asip-ink/70 sm:col-span-7">{value.value}</span>
+            </li>
+          ))}
+        </ul>
 
         <OutlineCtaLink href={href(locale, copy.cta)} className="mt-10 min-h-12 border-asip-ink/25">
           {copy.cta.label}
