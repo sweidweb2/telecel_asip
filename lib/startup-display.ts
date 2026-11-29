@@ -80,3 +80,83 @@ export function formatFoundedDate(
     year: "numeric",
   }).format(date);
 }
+
+/**
+ * Public founding year only. Most records hold a year with a placeholder
+ * "-01-01" day, so a full date ("Jan 1, 2019") would state a fact we do not
+ * have (Text Pack §08 / §16: accurate facts only).
+ */
+export function formatFoundedYear(value: string | null | undefined): string | null {
+  const match = /^(\d{4})/.exec(value?.trim() ?? "");
+  return match ? match[1]! : null;
+}
+
+export type ProfileFactLabels = {
+  founded: string;
+  sector: string;
+  country: string;
+  cohort: string;
+  location: string;
+  category: string;
+};
+
+export type ProfileFactInput = {
+  founded_at: string | null;
+  sector: string | null;
+  country_code: string | null;
+  cohort: string | null;
+  industry?: string | null;
+  category?: string | null;
+  location?: string | null;
+};
+
+function sameValue(a: string, b: string): boolean {
+  const norm = (v: string) => v.trim().toLowerCase().replace(/[\s/&,-]+/g, " ");
+  return norm(a) === norm(b);
+}
+
+/**
+ * Profile fact list without repeats (Text Pack §08 card / profile model):
+ * Founded (year) • Sector • Country (full name) • Cohort, then Location or
+ * Category only when they add something the other facts do not already say.
+ * "Industry" is folded into Sector, so the two are never shown side by side.
+ */
+export function profileFacts(
+  input: ProfileFactInput,
+  labels: ProfileFactLabels,
+  locale: "en" | "fr",
+): Array<{ label: string; value: string }> {
+  const sector = input.sector?.trim() || input.industry?.trim() || null;
+  const countryName = countryDisplayName(input.country_code, locale);
+  const facts: Array<{ label: string; value: string }> = [];
+  const shown: string[] = [];
+
+  const push = (label: string, value: string | null | undefined) => {
+    const v = value?.trim();
+    if (!v) return;
+    if (shown.some((existing) => sameValue(existing, v))) return;
+    facts.push({ label, value: v });
+    shown.push(v);
+  };
+
+  push(labels.founded, formatFoundedYear(input.founded_at));
+  push(labels.sector, sector);
+  push(labels.country, countryName);
+  push(labels.cohort, input.cohort);
+
+  const location = input.location?.trim();
+  const locationIsCountry =
+    !!location &&
+    ((input.country_code && sameValue(location, input.country_code)) ||
+      (countryName && sameValue(location, countryName)));
+  if (!locationIsCountry) push(labels.location, location);
+
+  const category = input.category?.trim();
+  const industry = input.industry?.trim();
+  if (category && !(industry && sameValue(category, industry))) {
+    push(labels.category, category);
+  }
+
+  return facts;
+}
+

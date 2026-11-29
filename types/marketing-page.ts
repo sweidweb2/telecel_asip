@@ -337,7 +337,7 @@ export type PartnersPageCopy = {
   };
   logos: {
     title: string;
-    description: string;
+    /** The intro sentence is built from the listed partners (lib/partners/curate-public). */
     /** Lead-in before each partner group’s concrete offer, e.g. “What founders get:”. */
     bringsLabel: string;
   };

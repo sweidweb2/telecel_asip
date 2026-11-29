@@ -7,6 +7,7 @@ import {
   adminListTotalPages,
   gatePageDataByRole,
 } from "@/lib/admin/admin-list-query";
+import { curatePublicPartners } from "@/lib/partners/curate-public";
 import { escapeIlikePattern } from "@/lib/admin/escape-ilike";
 import { createPublicClient } from "@/lib/supabase/public";
 import { createClient } from "@/lib/supabase/server";
@@ -37,12 +38,6 @@ const LIST_COLUMNS =
  */
 const PUBLIC_COLUMNS =
   "id, name, org, type, link, logo_url, is_active, sort_order" as const;
-
-/**
- * Kept in the CMS for cohort history, but not listed on the public Partners
- * page (client request: Startupbootcamp appears only in historical cohort copy).
- */
-const HIDDEN_PUBLIC_PARTNER = /startupbootcamp/i;
 
 /** Upper bound so one bad import cannot make the public page unbounded. */
 const PUBLIC_LIMIT = 500;
@@ -183,12 +178,13 @@ async function fetchPublicPartners(): Promise<PartnerPublicGroups> {
 
   if (error) throw error;
 
-  const rows = (data ?? []) as PublicRow[];
+  // Self-references, held-back partners (Startupbootcamp: client request, kept
+  // for cohort history only) and duplicate websites never reach the page.
+  const rows = curatePublicPartners((data ?? []) as PublicRow[]);
   const active: PartnerPublicItem[] = [];
   const historical: PartnerPublicItem[] = [];
 
   for (const row of rows) {
-    if (HIDDEN_PUBLIC_PARTNER.test(row.name ?? "")) continue;
     const item = toPublicItem(row);
     if (!item) continue;
     (row.is_active ? active : historical).push(item);

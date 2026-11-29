@@ -8,6 +8,7 @@ import { PartnersTypesSection } from "@/components/marketing/partners-types-sect
 import type { Locale } from "@/constants/locales";
 import { partnersCopyFor } from "@/constants/partners-copy";
 import type { PartnerPublicItem } from "@/types/partner";
+import { ecosystemPartnersSentence } from "@/lib/partners/curate-public";
 import { cn } from "@/lib/utils";
 
 type PartnersPageContentProps = {
@@ -27,6 +28,11 @@ export function PartnersPageContent({
 }: PartnersPageContentProps) {
   const copy = partnersCopyFor(locale);
   const labels = partnerLabelsFor(locale);
+  // Name only partners that are actually listed (Text Pack §10 partner proof).
+  const ecosystemLine = ecosystemPartnersSentence(locale, [
+    ...active,
+    ...historical,
+  ]);
 
   return (
     <main>
@@ -50,9 +56,11 @@ export function PartnersPageContent({
             >
               {copy.logos.title}
             </h2>
-            <p className="mt-3 text-base leading-7 text-muted-foreground sm:text-lg sm:leading-8">
-              {copy.logos.description}
-            </p>
+            {ecosystemLine ? (
+              <p className="mt-3 text-base leading-7 text-muted-foreground sm:text-lg sm:leading-8">
+                {ecosystemLine}
+              </p>
+            ) : null}
           </div>
           <PartnersByContribution
             className="mt-8 sm:mt-10"

@@ -120,7 +120,8 @@ export function StartupCard({
             </span>
           </p>
         ) : null}
-        <p className="line-clamp-2 text-xs leading-5 text-muted-foreground">
+        {/* One-line proposition is capped at 18 words (Text Pack §08), so it is never clipped. */}
+        <p className="text-xs leading-5 text-muted-foreground">
           {startup.description}
         </p>
         <span className="mt-auto inline-flex items-center gap-1 pt-1.5 text-xs font-semibold text-foreground">

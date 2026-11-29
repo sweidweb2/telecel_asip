@@ -38,8 +38,6 @@ const en: PartnersPageCopy = {
   },
   logos: {
     title: "An ecosystem built around founder progress.",
-    description:
-      "ASIP has worked with ecosystem partners including AWS, Google, Microsoft, IBM, FMO, the United Nations, and VC4A.",
     bringsLabel: "What founders get:",
   },
   ctaSection: {
@@ -83,8 +81,6 @@ const fr: PartnersPageCopy = {
   },
   logos: {
     title: "Un écosystème construit autour de la progression des fondateurs.",
-    description:
-      "ASIP a travaillé avec des partenaires de l’écosystème, dont AWS, Google, Microsoft, IBM, FMO, les Nations unies et VC4A.",
     bringsLabel: "Ce que les fondateurs reçoivent :",
   },
   ctaSection: {

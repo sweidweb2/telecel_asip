@@ -7,7 +7,7 @@ import { buttonVariants } from "@/components/ui/button";
 import type { Locale } from "@/constants/locales";
 import { publicPath } from "@/constants/routes";
 import { startupCoverFor } from "@/constants/startup-cover-review";
-import { formatFoundedDate, startupInitials } from "@/lib/startup-display";
+import { profileFacts, startupInitials } from "@/lib/startup-display";
 import type { FounderStoryPublic } from "@/types/founder-story";
 import type {
   StartupPublicDetail,
@@ -53,7 +53,7 @@ const LABELS: Record<Locale, StartupDetailLabels> = {
     moreStartups: "More startups",
     theProblem: "The problem",
     whatTheyBuilt: "What they built",
-    asipConnection: "ASIP connection",
+    asipConnection: "The ASIP role",
     whereNow: "Where they are now",
     founderPerspective: "Founder perspective",
   },
@@ -73,7 +73,7 @@ const LABELS: Record<Locale, StartupDetailLabels> = {
     moreStartups: "Autres startups",
     theProblem: "Le problème",
     whatTheyBuilt: "Ce qu’ils ont construit",
-    asipConnection: "Le lien avec ASIP",
+    asipConnection: "Le rôle d’ASIP",
     whereNow: "Où ils en sont",
     founderPerspective: "Perspective du fondateur",
   },
@@ -92,8 +92,10 @@ function StorySection({
   children,
 }: {
   title: string;
-  children: string;
+  children: string | null | undefined;
 }) {
+  // Text Pack §08: publish only modules that have approved copy.
+  if (!children?.trim()) return null;
   return (
     <section className="mt-10 max-w-3xl border-t pt-8 sm:mt-12">
       <h2 className="font-heading text-xl font-semibold tracking-tight sm:text-2xl">
@@ -126,30 +128,20 @@ export function StartupDetailPageContent({
   fromPage,
 }: StartupDetailPageContentProps) {
   const labels = LABELS[locale];
-  const foundedLabel = startup.founded_at
-    ? formatFoundedDate(startup.founded_at, locale)
-    : null;
-
   const details = startup.details;
-  const facts = [
-    { label: labels.founded, value: foundedLabel },
-    { label: labels.industry, value: details?.industry ?? null },
-    { label: labels.category, value: details?.category ?? null },
-    { label: labels.location, value: details?.location ?? null },
+  // Year only, full country name, no Industry/Sector or Location/Country repeats.
+  const facts = profileFacts(
     {
-      label: labels.cohort,
-      value: details?.cohort ?? startup.cohort ?? null,
+      founded_at: startup.founded_at,
+      sector: details?.sector ?? startup.sector,
+      country_code: details?.country_code ?? startup.country_code,
+      cohort: details?.cohort ?? startup.cohort,
+      industry: details?.industry,
+      category: details?.category,
+      location: details?.location,
     },
-    {
-      label: labels.country,
-      value: details?.country_code ?? startup.country_code ?? null,
-    },
-    {
-      label: labels.sector,
-      value: details?.sector ?? startup.sector ?? null,
-    },
-  ].filter((fact): fact is { label: string; value: string } =>
-    Boolean(fact.value),
+    labels,
+    locale,
   );
 
   const team = details?.team?.trim() || null;
