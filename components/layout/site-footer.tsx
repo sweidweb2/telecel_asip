@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import type { ComponentType } from "react";
+import type { ComponentType, ReactNode } from "react";
 
 import type { SiteFooterLabels } from "@/components/layout/site-footer-labels";
 import { SpectrumLine } from "@/components/marketing/brand-accents";
@@ -10,6 +10,8 @@ import { cn } from "@/lib/utils";
 
 type SiteFooterProps = {
   labels: SiteFooterLabels;
+  /** Marketing only: "Viewing as Founder · Switch" control (client island). */
+  audienceSwitch?: ReactNode;
 };
 
 function LinkedInIcon({ className }: { className?: string }) {
@@ -71,7 +73,7 @@ function FooterLinkList({
           <li key={`${link.href}-${link.label}`}>
             <Link
               href={link.href}
-              className="inline-flex min-h-11 items-center text-sm text-white/65 transition-colors hover:text-white"
+              className="inline-flex min-h-11 min-w-11 items-center text-sm text-white/65 transition-colors hover:text-white"
             >
               {link.label}
             </Link>
@@ -82,7 +84,7 @@ function FooterLinkList({
   );
 }
 
-export function SiteFooter({ labels }: SiteFooterProps) {
+export function SiteFooter({ labels, audienceSwitch = null }: SiteFooterProps) {
   return (
     <footer className="mt-auto bg-asip-ink text-white">
       <SpectrumLine draw />
@@ -175,7 +177,10 @@ export function SiteFooter({ labels }: SiteFooterProps) {
         <Separator className="my-8 bg-white/15" />
 
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-sm text-white/55">{labels.copyright}</p>
+          <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-4">
+            <p className="text-sm text-white/55">{labels.copyright}</p>
+            {audienceSwitch}
+          </div>
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4">
             <nav
               aria-label="Legal"
@@ -185,7 +190,7 @@ export function SiteFooter({ labels }: SiteFooterProps) {
                 <Link
                   key={link.href}
                   href={link.href}
-                  className="inline-flex min-h-11 items-center text-sm text-white/65 transition-colors hover:text-white"
+                  className="inline-flex min-h-11 min-w-11 items-center text-sm text-white/65 transition-colors hover:text-white"
                 >
                   {link.label}
                 </Link>

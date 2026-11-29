@@ -125,7 +125,7 @@ export function PortfolioPagination({
                     scroll={false}
                     isActive={item === currentPage}
                     aria-label={`Page ${item} of ${totalPages}`}
-                    className="min-w-9"
+                    className="size-11 min-w-11 sm:size-9 sm:min-w-9"
                     onClick={(event) => {
                       event.preventDefault();
                       goTo(item);

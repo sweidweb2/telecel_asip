@@ -5,19 +5,12 @@ import { match, P } from "ts-pattern";
 
 import { authActionMessagesFor } from "@/constants/auth-labels";
 import type { Locale } from "@/constants/locales";
-import { authPath, publicPath } from "@/constants/routes";
-import { resolvePostAuthRedirect } from "@/lib/auth/role-landing";
-import { safeRedirectPath } from "@/lib/auth/safe-redirect-path";
+import { authPath } from "@/constants/routes";
+import { isStaffRole, resolvePostAuthRedirect } from "@/lib/auth/role-landing";
 import { getRequestLocale } from "@/lib/i18n/request-locale";
 import { createClient } from "@/lib/supabase/server";
 import type { Database } from "@/types/database";
-import {
-  loginSchemaFor,
-  registerSchemaFor,
-  type LoginInput,
-  type RegisterAccountType,
-  type RegisterInput,
-} from "@/validations/auth";
+import { loginSchemaFor, type LoginInput } from "@/validations/auth";
 
 export type AuthActionResult =
   | { status: "success"; message?: string; redirectTo?: string }
@@ -35,27 +28,6 @@ function mapAuthError(message: string, locale: Locale): string {
           value.includes("invalid credentials"),
       ),
       () => copy.invalidCredentials,
-    )
-    .with(
-      P.when(
-        (value) =>
-          value.includes("already registered") ||
-          value.includes("user already registered") ||
-          value.includes("already been registered") ||
-          value.includes("email address is already"),
-      ),
-      () => copy.emailExists,
-    )
-    .with(
-      P.when(
-        (value) =>
-          value.includes("password") &&
-          (value.includes("weak") ||
-            value.includes("at least") ||
-            value.includes("too short") ||
-            value.includes("should be")),
-      ),
-      () => copy.weakPassword,
     )
     .with(
       P.when((value) => value.includes("email not confirmed")),
@@ -78,68 +50,10 @@ function mapAuthError(message: string, locale: Locale): string {
     });
 }
 
-export async function signUp(
-  input: RegisterInput,
-  redirectTo?: string,
-): Promise<AuthActionResult> {
-  const locale = await getRequestLocale();
-  const copy = authActionMessagesFor(locale);
-  const parsed = registerSchemaFor(locale).safeParse(input);
-
-  if (!parsed.success) {
-    return {
-      status: "error",
-      message: parsed.error.issues[0]?.message ?? copy.invalidSignupDetails,
-    };
-  }
-
-  const { fullName, email, password, type } = parsed.data;
-
-  const supabase = await createClient();
-  const homePath = publicPath(locale, "");
-  const afterAuthPath = safeRedirectPath(redirectTo, homePath);
-
-  const { data, error } = await supabase.auth.signUp({
-    email,
-    password,
-    options: {
-      // Public signup never sets app_metadata.app_role — handle_new_user
-      // defaults the profile to viewer. account_type is startup|investor only.
-      data: { full_name: fullName, account_type: type },
-      emailRedirectTo: `${process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"}/auth/callback?next=${encodeURIComponent(afterAuthPath)}&locale=${locale}`,
-    },
-  });
-
-  if (error) {
-    return { status: "error", message: mapAuthError(error.message, locale) };
-  }
-
-  // Supabase may return a user with empty identities for existing emails.
-  if (data.user && (!data.user.identities || data.user.identities.length === 0)) {
-    return {
-      status: "error",
-      message: copy.emailExists,
-    };
-  }
-
-  if (data.session) {
-    return {
-      status: "success",
-      message: copy.accountCreated,
-      redirectTo: resolvePostAuthRedirect({
-        next: redirectTo,
-        role: "viewer",
-        locale,
-      }),
-    };
-  }
-
-  return {
-    status: "success",
-    message: copy.confirmEmail,
-  };
-}
-
+/**
+ * Staff-only sign-in. Public visitors never have accounts: intake forms are
+ * open without login. Legacy `viewer` accounts are signed straight back out.
+ */
 export async function signIn(
   input: LoginInput,
   redirectTo?: string,
@@ -174,9 +88,21 @@ export async function signIn(
       .maybeSingle();
     if (profileError) {
       console.error("[auth] profile role lookup failed", profileError);
+      await supabase.auth.signOut({ scope: "local" });
       return { status: "error", message: copy.genericError };
     }
     role = profile?.role ?? null;
+  }
+
+  if (!isStaffRole(role)) {
+    // Valid credentials for a non-staff account: do not keep the session.
+    const { error: signOutError } = await supabase.auth.signOut({
+      scope: "local",
+    });
+    if (signOutError) {
+      console.error("[auth] non-staff signOut failed", signOutError);
+    }
+    return { status: "error", message: copy.staffOnly };
   }
 
   return {
@@ -187,24 +113,6 @@ export async function signIn(
       role,
       locale,
     }),
-  };
-}
-
-/**
- * Google OAuth is temporarily disabled in the UI.
- * Kept as a hard no-op so accidental callers fail closed.
- */
-export async function signInWithGoogle(
-  _redirectTo?: string,
-  _accountType?: RegisterAccountType,
-): Promise<AuthActionResult> {
-  const locale = await getRequestLocale();
-  return {
-    status: "error",
-    message:
-      locale === "fr"
-        ? "La connexion Google est temporairement indisponible. Utilisez e-mail et mot de passe."
-        : "Google sign-in is temporarily unavailable. Use email and password.",
   };
 }
 

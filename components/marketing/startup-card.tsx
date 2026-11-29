@@ -83,7 +83,7 @@ export function StartupCard({
         {startup.cohort ? (
           <span
             className={cn(
-              "absolute top-2.5 left-2.5 z-10 rounded-full px-2 py-0.5 text-[0.65rem] font-semibold tracking-wide shadow-sm",
+              "absolute top-2.5 left-2.5 z-10 rounded-full px-2 py-0.5 text-xs font-semibold tracking-wide shadow-sm",
               accent.chip,
             )}
           >
@@ -91,7 +91,7 @@ export function StartupCard({
           </span>
         ) : null}
         {country ? (
-          <span className="absolute right-2.5 bottom-2.5 z-10 inline-flex items-center gap-1 rounded-full bg-white/90 px-2 py-0.5 text-[0.7rem] font-medium text-asip-ink shadow-sm backdrop-blur-sm">
+          <span className="absolute right-2.5 bottom-2.5 z-10 inline-flex items-center gap-1 rounded-full bg-white/90 px-2 py-0.5 text-xs font-medium text-asip-ink shadow-sm backdrop-blur-sm">
             <MapPin aria-hidden className="size-3" />
             {country}
           </span>
@@ -99,7 +99,7 @@ export function StartupCard({
       </div>
       <div className="flex flex-1 flex-col gap-1 p-3.5 sm:p-4">
         {startup.sector ? (
-          <p className="text-[0.65rem] font-semibold tracking-[0.12em] text-primary uppercase">
+          <p className="text-xs font-semibold tracking-[0.12em] text-primary uppercase">
             {startup.sector}
           </p>
         ) : null}

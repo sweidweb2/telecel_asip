@@ -10,13 +10,8 @@ import {
   getActiveStartupFilterOptions,
   getActiveStartupsPage,
 } from "@/data/startups";
-import { getCurrentUserProfile } from "@/data/users";
 import { localeFromParams } from "@/lib/i18n/locale-params";
-import {
-  marketingAudienceFor,
-  roleIntakeCtaFor,
-  rolePrimaryCtaFor,
-} from "@/lib/marketing/role-primary-cta";
+import { roleIntakeCtaFor } from "@/lib/marketing/role-primary-cta";
 import { buildMarketingMetadata } from "@/lib/seo/marketing-metadata";
 
 type PageProps = {
@@ -48,19 +43,17 @@ export async function generateMetadata({
 
 export default async function Page({ params }: PageProps) {
   const locale = await localeFromParams(params);
-  const [metrics, openApplications, profile, filterOptions, firstPage] =
+  const [metrics, openApplications, filterOptions, firstPage] =
     await Promise.all([
       getHomeImpactMetrics(),
       getOpenApplications(),
-      getCurrentUserProfile(),
       // Map + investor counts are additive: a failed read hides them, not the page.
       getActiveStartupFilterOptions().catch(() => null),
       // Founder stories: published portfolio, featured first. Hidden if empty.
       getActiveStartupsPage(1).catch(() => null),
     ]);
-  const intake = roleIntakeCtaFor({ locale, openApplications, profile });
-  const primaryCta = rolePrimaryCtaFor({ locale, openApplications, profile });
-  const audience = marketingAudienceFor(profile);
+  // Same for every visitor; founder / investor emphasis is client-side.
+  const intake = roleIntakeCtaFor({ locale, openApplications });
   const portfolioCountries = filterOptions?.countries ?? [];
   // Featured first; the section then prefers companies with real imagery.
   const featuredStartups = [...(firstPage?.items ?? [])].sort(
@@ -81,8 +74,6 @@ export default async function Page({ params }: PageProps) {
       locale={locale}
       metrics={metrics}
       intake={intake}
-      primaryCta={primaryCta}
-      audience={audience}
       portfolioCountries={portfolioCountries}
       featuredStartups={featuredStartups}
       portfolioStats={portfolioStats}

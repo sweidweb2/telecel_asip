@@ -19,8 +19,10 @@ import type { ApplyFormMode } from "@/components/marketing/apply-labels";
 import {
   IntakeConsentFields,
   IntakeFieldLabel,
+  IntakeHoneypotField,
   IntakeSubmitButton,
   IntakeSuccessDialog,
+  useIntakeBotSignals,
 } from "@/components/marketing/intake-form-chrome";
 import type { InvestorIntakeLabels } from "@/components/marketing/investor-intake-labels";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -58,7 +60,6 @@ type InvestorIntakeFormProps = {
   locale: Locale;
   labels: InvestorIntakeLabels;
   mode: ApplyFormMode;
-  defaultEmail?: string;
 };
 
 const INTEREST_DEFAULTS: InvestorInterestInput = {
@@ -95,39 +96,28 @@ const ENGAGEMENT_DEFAULTS: InvestorEngagementInput = {
   commsOptIn: false,
 };
 
+/** Public investor intake — no account; the visitor types their own email. */
 export function InvestorIntakeForm({
   locale,
   labels,
   mode,
-  defaultEmail = "",
 }: InvestorIntakeFormProps) {
   if (mode === "apply") {
-    return (
-      <InvestorEngagementForm
-        locale={locale}
-        labels={labels}
-        defaultEmail={defaultEmail}
-      />
-    );
+    return <InvestorEngagementForm locale={locale} labels={labels} />;
   }
-  return (
-    <InvestorInterestForm
-      locale={locale}
-      labels={labels}
-      defaultEmail={defaultEmail}
-    />
-  );
+  return <InvestorInterestForm locale={locale} labels={labels} />;
 }
 
 type SharedProps = {
   locale: Locale;
   labels: InvestorIntakeLabels;
-  defaultEmail: string;
 };
 
-function InvestorInterestForm({ locale, labels, defaultEmail }: SharedProps) {
+function InvestorInterestForm({ locale, labels }: SharedProps) {
   const [isPending, startTransition] = useTransition();
   const [successOpen, setSuccessOpen] = useState(false);
+  const [successMessage, setSuccessMessage] = useState<string | null>(null);
+  const bot = useIntakeBotSignals();
   const {
     register,
     handleSubmit,
@@ -139,20 +129,20 @@ function InvestorInterestForm({ locale, labels, defaultEmail }: SharedProps) {
     resolver: zodResolver(
       investorInterestSchemaFor(locale),
     ) as Resolver<InvestorInterestInput>,
-    defaultValues: { ...INTEREST_DEFAULTS, email: defaultEmail },
+    defaultValues: INTEREST_DEFAULTS,
   });
 
   function onSubmit(values: InvestorInterestInput) {
     startTransition(async () => {
       try {
-        const result = await submitInvestorInterest({
-          ...values,
-        });
+        const result = await submitInvestorInterest(values, bot.read());
         if (result.status === "error") {
           toast.error(result.message);
           return;
         }
-        reset({ ...INTEREST_DEFAULTS, email: defaultEmail });
+        reset(INTEREST_DEFAULTS);
+        bot.restart();
+        setSuccessMessage(result.updated ? result.message : null);
         setSuccessOpen(true);
       } catch {
         toast.error(
@@ -167,7 +157,12 @@ function InvestorInterestForm({ locale, labels, defaultEmail }: SharedProps) {
 
   return (
     <>
-      <form className="grid gap-4" onSubmit={handleSubmit(onSubmit)} noValidate>
+      <form
+        className="relative grid gap-4"
+        onSubmit={handleSubmit(onSubmit)}
+        noValidate
+      >
+        <IntakeHoneypotField inputRef={bot.honeypotRef} />
         <InvestorContactFields
           labels={labels}
           register={register as unknown as UseFormRegister<FieldValues>}
@@ -207,14 +202,17 @@ function InvestorInterestForm({ locale, labels, defaultEmail }: SharedProps) {
         open={successOpen}
         onOpenChange={setSuccessOpen}
         labels={labels}
+        description={successMessage}
       />
     </>
   );
 }
 
-function InvestorEngagementForm({ locale, labels, defaultEmail }: SharedProps) {
+function InvestorEngagementForm({ locale, labels }: SharedProps) {
   const [isPending, startTransition] = useTransition();
   const [successOpen, setSuccessOpen] = useState(false);
+  const [successMessage, setSuccessMessage] = useState<string | null>(null);
+  const bot = useIntakeBotSignals();
   const {
     register,
     handleSubmit,
@@ -226,20 +224,20 @@ function InvestorEngagementForm({ locale, labels, defaultEmail }: SharedProps) {
     resolver: zodResolver(
       investorEngagementSchemaFor(locale),
     ) as Resolver<InvestorEngagementInput>,
-    defaultValues: { ...ENGAGEMENT_DEFAULTS, email: defaultEmail },
+    defaultValues: ENGAGEMENT_DEFAULTS,
   });
 
   function onSubmit(values: InvestorEngagementInput) {
     startTransition(async () => {
       try {
-        const result = await submitInvestorEngagement({
-          ...values,
-        });
+        const result = await submitInvestorEngagement(values, bot.read());
         if (result.status === "error") {
           toast.error(result.message);
           return;
         }
-        reset({ ...ENGAGEMENT_DEFAULTS, email: defaultEmail });
+        reset(ENGAGEMENT_DEFAULTS);
+        bot.restart();
+        setSuccessMessage(result.updated ? result.message : null);
         setSuccessOpen(true);
       } catch {
         toast.error(
@@ -254,7 +252,12 @@ function InvestorEngagementForm({ locale, labels, defaultEmail }: SharedProps) {
 
   return (
     <>
-      <form className="grid gap-4" onSubmit={handleSubmit(onSubmit)} noValidate>
+      <form
+        className="relative grid gap-4"
+        onSubmit={handleSubmit(onSubmit)}
+        noValidate
+      >
+        <IntakeHoneypotField inputRef={bot.honeypotRef} />
         <InvestorContactFields
           labels={labels}
           register={register as unknown as UseFormRegister<FieldValues>}
@@ -287,7 +290,7 @@ function InvestorEngagementForm({ locale, labels, defaultEmail }: SharedProps) {
               disabled={isPending}
             >
               <SelectTrigger id="investor-ticket" className="min-h-11 w-full">
-                <SelectValue />
+                <SelectValue>{labels.ticketLabels[field.value] ?? field.value}</SelectValue>
               </SelectTrigger>
                 <SelectContent>
                   {INVESTOR_TICKET_SIZES.map((value) => (
@@ -341,7 +344,7 @@ function InvestorEngagementForm({ locale, labels, defaultEmail }: SharedProps) {
               disabled={isPending}
             >
               <SelectTrigger id="investor-intent" className="min-h-11 w-full">
-                <SelectValue />
+                <SelectValue>{labels.intentLabels[field.value] ?? field.value}</SelectValue>
               </SelectTrigger>
                 <SelectContent>
                   {INVESTOR_ENGAGEMENT_INTENTS.map((value) => (
@@ -394,7 +397,7 @@ function InvestorEngagementForm({ locale, labels, defaultEmail }: SharedProps) {
                   id="investor-timeline"
                   className="min-h-11 w-full"
                 >
-                  <SelectValue placeholder="-" />
+                  <SelectValue placeholder="-">{field.value ? (labels.timelineLabels[field.value] ?? field.value) : "-"}</SelectValue>
                 </SelectTrigger>
                 <SelectContent>
                   {INVESTOR_TIMELINES.map((value) => (
@@ -458,6 +461,7 @@ function InvestorEngagementForm({ locale, labels, defaultEmail }: SharedProps) {
         open={successOpen}
         onOpenChange={setSuccessOpen}
         labels={labels}
+        description={successMessage}
       />
     </>
   );
@@ -500,10 +504,13 @@ function InvestorContactFields({
             id="investor-email"
             type="email"
             autoComplete="email"
-            disabled
-            readOnly
+            disabled={isPending}
+            aria-invalid={Boolean(errors.email)}
             {...register("email")}
           />
+          {errors.email?.message ? (
+            <p className="text-sm text-destructive">{errors.email.message}</p>
+          ) : null}
         </div>
       </div>
       <div className="grid gap-4 sm:grid-cols-2">
@@ -581,7 +588,7 @@ function InvestorContactFields({
               disabled={isPending}
             >
               <SelectTrigger id="investor-type" className="min-h-11 w-full">
-                <SelectValue />
+                <SelectValue>{labels.kindLabels[field.value] ?? field.value}</SelectValue>
               </SelectTrigger>
               <SelectContent>
                 {INVESTOR_KINDS.map((value) => (

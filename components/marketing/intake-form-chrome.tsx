@@ -2,6 +2,7 @@
 
 import type { Control, FieldValues, Path } from "react-hook-form";
 import { Controller } from "react-hook-form";
+import { useCallback, useEffect, useRef } from "react";
 import { Loader2Icon } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
@@ -16,6 +17,10 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Label } from "@/components/ui/label";
+import {
+  HONEYPOT_FIELD,
+  type IntakeBotSignals,
+} from "@/lib/intake/bot-guard";
 
 export type IntakeChromeLabels = {
   consentLabel: string;
@@ -136,10 +141,70 @@ export function IntakeSubmitButton({
   );
 }
 
+/**
+ * Invisible bot signals for public forms: a honeypot input and the time
+ * since the form mounted. Read them at submit and pass to the Server Action.
+ */
+export function useIntakeBotSignals() {
+  const startedAtRef = useRef<number | null>(null);
+  const honeypotRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    startedAtRef.current = Date.now();
+  }, []);
+
+  const read = useCallback(
+    (): IntakeBotSignals => ({
+      hp: honeypotRef.current?.value ?? "",
+      elapsedMs:
+        startedAtRef.current === null ? 0 : Date.now() - startedAtRef.current,
+    }),
+    [],
+  );
+
+  /** After a successful submit — the next submission is timed afresh. */
+  const restart = useCallback(() => {
+    startedAtRef.current = Date.now();
+    if (honeypotRef.current) honeypotRef.current.value = "";
+  }, []);
+
+  return { honeypotRef, read, restart };
+}
+
+/**
+ * Off-screen (not `display:none`, which many bots skip) and hidden from
+ * assistive tech and keyboard users. Humans never see or fill it.
+ */
+export function IntakeHoneypotField({
+  inputRef,
+}: {
+  inputRef: React.Ref<HTMLInputElement>;
+}) {
+  return (
+    <div
+      aria-hidden="true"
+      data-intake-honeypot
+      className="pointer-events-none absolute -left-[10000px] top-auto h-px w-px overflow-hidden"
+    >
+      <label htmlFor={`intake-${HONEYPOT_FIELD}`}>Fax number</label>
+      <input
+        ref={inputRef}
+        id={`intake-${HONEYPOT_FIELD}`}
+        name={HONEYPOT_FIELD}
+        type="text"
+        tabIndex={-1}
+        autoComplete="off"
+        defaultValue=""
+      />
+    </div>
+  );
+}
+
 export function IntakeSuccessDialog({
   open,
   onOpenChange,
   labels,
+  description,
 }: {
   open: boolean;
   onOpenChange: (open: boolean) => void;
@@ -147,6 +212,8 @@ export function IntakeSuccessDialog({
     IntakeChromeLabels,
     "successTitle" | "successDescription" | "successCloseLabel"
   >;
+  /** Server message override, e.g. "Thanks, we've updated your details." */
+  description?: string | null;
 }) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -155,7 +222,9 @@ export function IntakeSuccessDialog({
           <DialogTitle className="pr-8 text-lg">
             <span aria-hidden>🎊</span> {labels.successTitle}
           </DialogTitle>
-          <DialogDescription>{labels.successDescription}</DialogDescription>
+          <DialogDescription>
+            {description || labels.successDescription}
+          </DialogDescription>
         </DialogHeader>
         <DialogFooter className="sm:justify-end">
           <DialogClose

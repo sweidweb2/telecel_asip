@@ -34,8 +34,8 @@ import {
 } from "@/components/ui/select";
 import { isAdminFormSubmitDisabled } from "@/lib/admin/form-submit";
 import {
-  assignableRolesForActor,
   createUserSchema,
+  creatableRolesForActor,
   defaultRoleForActor,
   STAFF_AUDIENCE_TYPES,
   USER_EMAIL_MAX,
@@ -146,7 +146,7 @@ export function CreateUserDialog({
   const router = useRouter();
   const [open, setOpen] = useState(false);
   const [isPending, startTransition] = useTransition();
-  const roles = assignableRolesForActor(actorRole);
+  const roles = creatableRolesForActor(actorRole);
   const defaultRole = defaultRoleForActor(actorRole);
   const form = useForm<CreateUserInput>({
     resolver: zodResolver(createUserSchema),

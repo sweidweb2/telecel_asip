@@ -102,8 +102,8 @@ const en: HomeV2Copy = {
     description:
       "ASIP helps ambitious technology founders build stronger companies through practical expertise, market access and an ecosystem of investors, operators and partners focused on growth.",
     prompt: "Choose your route",
-    founder: { hash: "founders", label: "Startup" },
-    investor: { hash: "investors", label: "Investor" },
+    founder: { hash: "founders", label: "I’m a Founder" },
+    investor: { hash: "investors", label: "I’m an Investor" },
     continuumAlts: [
       "ASIP founder focused in conversation at a program table",
       "ASIP founders listening during a program pitch session",
@@ -119,7 +119,8 @@ const en: HomeV2Copy = {
       "The 2026 chapter supports startups using AI to solve existing business challenges and demonstrate measurable gains in revenue, cost efficiency, speed, or market reach.",
     statusClosed:
       "Applications are not currently open. Register your interest to receive confirmed eligibility, dates and application details when announced.",
-    statusOpen: "Applications are open.",
+    statusOpen:
+      "Applications are open. If you are building a technology-led solution for African markets and the published cohort criteria fit your company, we want to hear from you.",
     founderCta: { slug: "programme", label: "Explore the AI Next Cohort" },
     investorCta: { slug: "insights", label: "See 2026 activity" },
     panelLabel: "Where AI earns its place",
@@ -142,7 +143,7 @@ const en: HomeV2Copy = {
     eyebrow: "For investors",
     title: "See what is being built.",
     description:
-      "Explore the portfolio by sector and market, follow current and upcoming program activity, and speak with ASIP about relevant founder, investment and ecosystem opportunities.",
+      "Explore the portfolio by sector and market, follow current and upcoming programme activity, and speak with ASIP about relevant founder, investment and ecosystem opportunities.",
     primaryCta: { slug: "founders", label: "Explore the portfolio" },
     secondaryCta: { slug: "insights", label: "View current activity" },
     questions: ["Portfolio quality", "Sectors and markets", "Current activity", "How to engage"],
@@ -180,7 +181,7 @@ const en: HomeV2Copy = {
     title: "More than logos. Practical value.",
     description:
       "Technology, capital, market access, mentorship and commercial pathways, brought together around founder progress.",
-    cta: { slug: "partners", label: "Explore Partnership Opportunities" },
+    cta: { slug: "partners", label: "See the ecosystem" },
     values: [
       { id: "technology", title: "Technology", description: "Technical expertise, tools and platforms where available." },
       { id: "capital", title: "Capital", description: "Portfolio discovery and investment-readiness dialogue." },
@@ -212,8 +213,8 @@ const fr: HomeV2Copy = {
     description:
       "ASIP aide les fondateurs technologiques ambitieux à bâtir des entreprises plus solides grâce à une expertise concrète, à l’accès aux marchés et à un écosystème d’investisseurs, d’opérateurs et de partenaires tournés vers la croissance.",
     prompt: "Choisissez votre parcours",
-    founder: { hash: "founders", label: "Startup" },
-    investor: { hash: "investors", label: "Investisseur" },
+    founder: { hash: "founders", label: "Je suis fondateur" },
+    investor: { hash: "investors", label: "Je suis investisseur" },
     continuumAlts: [
       "Fondateur ASIP concentré en conversation à une table du programme",
       "Fondateurs ASIP à l’écoute lors d’une session de pitch du programme",
@@ -229,7 +230,8 @@ const fr: HomeV2Copy = {
       "Le chapitre 2026 accompagne les startups qui utilisent l’IA pour résoudre des défis business existants et démontrer des gains mesurables en revenu, efficacité des coûts, vitesse ou portée de marché.",
     statusClosed:
       "Les candidatures ne sont pas ouvertes. Manifestez votre intérêt pour recevoir l’éligibilité, les dates et les modalités confirmées dès leur annonce.",
-    statusOpen: "Les candidatures sont ouvertes.",
+    statusOpen:
+      "Les candidatures sont ouvertes. Si vous développez une solution technologique pour les marchés africains et que les critères publiés de la cohorte correspondent à votre entreprise, nous voulons vous entendre.",
     founderCta: { slug: "programme", label: "Découvrir la cohorte IA" },
     investorCta: { slug: "insights", label: "Voir l’activité 2026" },
     panelLabel: "Là où l’IA fait ses preuves",
@@ -290,7 +292,7 @@ const fr: HomeV2Copy = {
     title: "Plus que des logos. Une valeur concrète.",
     description:
       "Technologie, capital, accès aux marchés, mentorat et voies commerciales, réunis autour de la progression des fondateurs.",
-    cta: { slug: "partners", label: "Explorer les opportunités de partenariat" },
+    cta: { slug: "partners", label: "Voir l’écosystème" },
     values: [
       { id: "technology", title: "Technologie", description: "Expertise technique, outils et plateformes selon disponibilité." },
       { id: "capital", title: "Capital", description: "Découverte du portefeuille et préparation à l’investissement." },

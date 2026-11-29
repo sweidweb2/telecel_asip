@@ -11,7 +11,7 @@ const OFFSET_VAR = "--pathway-bar-offset";
 const BAR_OFFSET = "4.75rem";
 
 /**
- * Phone-only Investor | Startup bar (refresh phase 2). Slides in once the
+ * Phone-only Founder | Investor bar (refresh phase 2). Slides in once the
  * hero's pathway buttons scroll away and hides again when the footer
  * arrives, so the two pathways are always one tap away.
  */
@@ -76,6 +76,7 @@ export function MobilePathwayBar({
         {/* Founder first, matching the hero order. */}
         <Link
           href={startup.href}
+          data-audience-choice="founder"
           className="flex min-h-12 flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-full border-2 border-asip-ink bg-asip-coral px-3 text-sm font-semibold text-white shadow-[2px_2px_0_0_var(--asip-ink)] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none"
         >
           {startup.label}
@@ -83,6 +84,7 @@ export function MobilePathwayBar({
         </Link>
         <Link
           href={investor.href}
+          data-audience-choice="investor"
           className="flex min-h-12 flex-1 items-center justify-center whitespace-nowrap rounded-full border border-asip-ink/25 bg-background px-3 text-sm font-semibold text-asip-ink"
         >
           {investor.label}

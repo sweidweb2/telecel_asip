@@ -25,114 +25,87 @@ vi.mock("next/headers", () => ({
   })),
 }));
 
-
-import { signIn, signInWithGoogle, signOut, signUp } from "@/actions/auth";
-
-const validSignup = {
-  fullName: "Ada Lovelace",
-  email: "ada@example.com",
-  password: "Testpass1",
-  confirmPassword: "Testpass1",
-  type: "startup" as const,
-};
+import * as authActions from "@/actions/auth";
+import { signIn, signOut } from "@/actions/auth";
 
 const validLogin = {
-  email: "ada@example.com",
+  email: "staff@example.com",
   password: "Testpass1",
 };
+
+function mockSignedInWithRole(role: string | null) {
+  const signOutMock = vi.fn().mockResolvedValue({ error: null });
+  createClient.mockResolvedValue({
+    auth: {
+      signInWithPassword: vi.fn().mockResolvedValue({
+        data: { user: { id: "u1" } },
+        error: null,
+      }),
+      signOut: signOutMock,
+    },
+    from: vi.fn(() => ({
+      select: vi.fn(() => ({
+        eq: vi.fn(() => ({
+          maybeSingle: vi.fn().mockResolvedValue({
+            data: role ? { role } : null,
+            error: null,
+          }),
+        })),
+      })),
+    })),
+  });
+  return { signOutMock };
+}
 
 describe("auth actions", () => {
   beforeEach(() => {
     vi.clearAllMocks();
   });
 
-  it("rejects invalid signup details", async () => {
-    const result = await signUp({
-      fullName: "A",
-      email: "bad",
-      password: "short",
-      confirmPassword: "short",
-      type: "startup",
-    });
-    expect(result.status).toBe("error");
-    expect(createClient).not.toHaveBeenCalled();
+  it("does not export a public signUp action", () => {
+    expect("signUp" in authActions).toBe(false);
+    expect("signInWithGoogle" in authActions).toBe(false);
   });
 
-  it("maps duplicate signup identities to email-exists", async () => {
-    createClient.mockResolvedValue({
-      auth: {
-        signUp: vi.fn().mockResolvedValue({
-          data: {
-            user: { id: "u1", identities: [] },
-            session: null,
-          },
-          error: null,
-        }),
-      },
-    });
-
-    const result = await signUp(validSignup);
-
-    expect(result.status).toBe("error");
-    if (result.status === "error") {
-      expect(result.message.toLowerCase()).toMatch(/already|exist/i);
-    }
-  });
-
-  it("passes account_type into signup metadata", async () => {
-    const signUpMock = vi.fn().mockResolvedValue({
-      data: {
-        user: { id: "u1", identities: [{ id: "i1" }] },
-        session: null,
-      },
-      error: null,
-    });
-    createClient.mockResolvedValue({
-      auth: { signUp: signUpMock },
-    });
-
-    const result = await signUp({
-      ...validSignup,
-      type: "investor",
-    });
-
-    expect(result.status).toBe("success");
-    expect(signUpMock).toHaveBeenCalledWith(
-      expect.objectContaining({
-        options: expect.objectContaining({
-          data: {
-            full_name: "Ada Lovelace",
-            account_type: "investor",
-          },
-        }),
-      }),
-    );
-  });
-
-  it("signs in successfully", async () => {
-    createClient.mockResolvedValue({
-      auth: {
-        signInWithPassword: vi.fn().mockResolvedValue({
-          data: { user: { id: "u1" } },
-          error: null,
-        }),
-      },
-      from: vi.fn(() => ({
-        select: vi.fn(() => ({
-          eq: vi.fn(() => ({
-            maybeSingle: vi.fn().mockResolvedValue({
-              data: { role: "editor" },
-              error: null,
-            }),
-          })),
-        })),
-      })),
-    });
+  it("signs editors in and lands them on the dashboard", async () => {
+    const { signOutMock } = mockSignedInWithRole("editor");
 
     await expect(signIn(validLogin)).resolves.toMatchObject({
       status: "success",
       redirectTo: "/dashboard",
     });
+    expect(signOutMock).not.toHaveBeenCalled();
+  });
+
+  it("signs admins in and lands them on the admin panel", async () => {
+    mockSignedInWithRole("admin");
+
+    await expect(signIn(validLogin)).resolves.toMatchObject({
+      status: "success",
+      redirectTo: "/admin",
+    });
+  });
+
+  it("rejects legacy viewer accounts and clears their session", async () => {
+    const { signOutMock } = mockSignedInWithRole("viewer");
+
+    const result = await signIn(validLogin);
+
+    expect(result).toEqual({
+      status: "error",
+      message:
+        "Sign-in is for the ASIP team only. You can register interest without an account.",
+    });
+    expect(signOutMock).toHaveBeenCalledWith({ scope: "local" });
+  });
+
+  it("rejects accounts with no profile row", async () => {
+    const { signOutMock } = mockSignedInWithRole(null);
+
+    const result = await signIn(validLogin);
+
+    expect(result.status).toBe("error");
+    expect(signOutMock).toHaveBeenCalledWith({ scope: "local" });
   });
 
   it("maps invalid login credentials", async () => {
@@ -151,13 +124,10 @@ describe("auth actions", () => {
     }
   });
 
-  it("rejects Google OAuth while the provider is temporarily disabled", async () => {
-    const result = await signInWithGoogle("/dashboard/users");
-    expect(result).toEqual({
-      status: "error",
-      message:
-        "Google sign-in is temporarily unavailable. Use email and password.",
-    });
+  it("rejects malformed login details before calling Supabase", async () => {
+    const result = await signIn({ email: "bad", password: "" });
+
+    expect(result.status).toBe("error");
     expect(createClient).not.toHaveBeenCalled();
   });
 
@@ -171,6 +141,6 @@ describe("auth actions", () => {
 
     await signOut();
     expect(signOutMock).toHaveBeenCalledWith({ scope: "local" });
-    expect(redirect).toHaveBeenCalled();
+    expect(redirect).toHaveBeenCalledWith("/en/login");
   });
 });

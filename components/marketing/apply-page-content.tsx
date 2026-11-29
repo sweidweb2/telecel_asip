@@ -1,77 +1,59 @@
 import { redirect } from "next/navigation";
-import type { User } from "@supabase/supabase-js";
 
-import { ApplyForm } from "@/components/marketing/apply-form";
-import {
-  applyAuthGateLabelsFor,
-  applyLabelsFor,
-  applyStartupOnlyLabelsFor,
-} from "@/components/marketing/apply-labels";
-import { InvestorIntakeForm } from "@/components/marketing/investor-intake-form";
+import { applyLabelsFor } from "@/components/marketing/apply-labels";
+import { IntakeAudienceForms } from "@/components/marketing/intake-audience-forms";
 import { investorIntakeLabelsFor } from "@/components/marketing/investor-intake-labels";
-import { IntakeAuthGate } from "@/components/marketing/intake-auth-gate";
 import { InstitutionalHero } from "@/components/marketing/institutional-hero";
 import { PageCtaSection } from "@/components/marketing/page-cta-section";
 import { Section, SectionHeading } from "@/components/marketing/page-elements";
-import { SiteAccountMenu } from "@/components/layout/site-account-menu";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import type { Locale } from "@/constants/locales";
 import { publicPath } from "@/constants/routes";
+import type { AudienceRole } from "@/lib/audience/audience-storage";
+import { INTAKE_AUDIENCE_PARAM } from "@/lib/marketing/intake-cta";
 import type { MarketingPageCopy } from "@/types/marketing-page";
-import type { ProfileType } from "@/types/profile";
 
 type ApplyPageContentProps = {
   locale: Locale;
   copy: MarketingPageCopy;
   mode: "register" | "apply";
-  user: User | null;
-  /** From profiles.type — investors get investor intake forms. */
-  accountType: ProfileType | null;
   openApplications: boolean;
+  /** `?as=founder|investor` from the URL, already validated. */
+  initialRole: AudienceRole | null;
 };
 
 /**
+ * Public intake — no login, no account. Founder and Investor forms sit
+ * side by side as tabs.
+ *
  * Mutual gate: only one intake path is live.
- * - applications closed → register-interest
+ * - applications closed → register-interest (the pack default)
  * - applications open → apply
- * Investor accounts see investor_interests / investor_engagements forms.
+ * The wrong path redirects and keeps the `?as=` tab.
  */
 export function ApplyPageContent({
   locale,
   copy,
   mode,
-  user,
-  accountType,
   openApplications,
+  initialRole,
 }: ApplyPageContentProps) {
+  const keepTab = initialRole
+    ? `?${INTAKE_AUDIENCE_PARAM}=${initialRole}`
+    : "";
   if (mode === "apply" && !openApplications) {
-    redirect(publicPath(locale, "register-interest"));
+    redirect(`${publicPath(locale, "register-interest")}${keepTab}`);
   }
   if (mode === "register" && openApplications) {
-    redirect(publicPath(locale, "apply"));
+    redirect(`${publicPath(locale, "apply")}${keepTab}`);
   }
-
-  const isInvestor = accountType === "investor";
-  const isStartup = accountType === "startup";
-  const investorLabels = isInvestor
-    ? investorIntakeLabelsFor(locale, mode)
-    : null;
-  const labels = investorLabels ?? applyLabelsFor(locale, mode);
-  const gateLabels = applyAuthGateLabelsFor(locale, mode);
-  const startupOnlyLabels = applyStartupOnlyLabelsFor(locale);
 
   return (
     <main className="bg-white">
       <InstitutionalHero
-        eyebrow={investorLabels?.pageEyebrow ?? copy.eyebrow}
-        title={investorLabels?.pageTitle ?? copy.title}
-        description={investorLabels?.pageDescription ?? copy.description}
+        eyebrow={copy.eyebrow}
+        title={copy.title}
+        description={copy.description}
         headingId={
           mode === "register" ? "register-hero-heading" : "apply-hero-heading"
         }
@@ -82,55 +64,18 @@ export function ApplyPageContent({
 
       <Section className="bg-white">
         <Card className="bg-white text-asip-ink">
-          <CardHeader>
-            <div className="flex items-start justify-between gap-3">
-              <div className="min-w-0 space-y-1.5">
-                <CardTitle>
-                  {user && !isInvestor && !isStartup
-                    ? startupOnlyLabels.title
-                    : labels.formTitle}
-                </CardTitle>
-                <CardDescription>
-                  {user && !isInvestor && !isStartup
-                    ? startupOnlyLabels.description
-                    : labels.formDescription}
-                </CardDescription>
-              </div>
-              {user?.email ? (
-                <SiteAccountMenu
-                  email={user.email}
-                  locale={locale}
-                  languageGroupLabel={
-                    locale === "fr" ? "Langue" : "Language"
-                  }
-                />
-              ) : null}
-            </div>
-          </CardHeader>
           <CardContent>
-            {user ? (
-              isInvestor && investorLabels ? (
-                <InvestorIntakeForm
-                  locale={locale}
-                  labels={investorLabels}
-                  mode={mode}
-                  defaultEmail={user.email ?? ""}
-                />
-              ) : isStartup ? (
-                <ApplyForm
-                  locale={locale}
-                  labels={applyLabelsFor(locale, mode)}
-                  mode={mode}
-                  defaultEmail={user.email ?? ""}
-                />
-              ) : null
-            ) : (
-              <IntakeAuthGate locale={locale} mode={mode} labels={gateLabels} />
-            )}
+            <IntakeAudienceForms
+              locale={locale}
+              mode={mode}
+              founderLabels={applyLabelsFor(locale, mode)}
+              investorLabels={investorIntakeLabelsFor(locale, mode)}
+              initialRole={initialRole}
+            />
           </CardContent>
         </Card>
 
-        {mode === "apply" && !isInvestor ? (
+        {mode === "apply" ? (
           <div className="mt-10">
             <SectionHeading
               title={copy.sectionTitle}
@@ -148,7 +93,7 @@ export function ApplyPageContent({
         ) : null}
       </Section>
 
-      {mode === "apply" && !isInvestor && copy.ctaSection ? (
+      {mode === "apply" && copy.ctaSection ? (
         <PageCtaSection locale={locale} cta={copy.ctaSection} />
       ) : null}
     </main>

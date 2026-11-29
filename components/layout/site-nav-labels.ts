@@ -1,6 +1,6 @@
 import type { Locale } from "@/constants/locales";
 import type { PublicPageSlug } from "@/constants/public-pages";
-import { authPath, publicPath } from "@/constants/routes";
+import { publicPath } from "@/constants/routes";
 import { intakeCtaFor } from "@/lib/marketing/intake-cta";
 
 export type NavLeaf = {
@@ -32,9 +32,7 @@ export type SiteNavLabels = {
   /** Founders dropdown label for the directory. The trigger still uses the Founders item label. */
   foundersDirectory: string;
   apply: NavItem;
-  login: NavItem;
-  signup: NavItem;
-  /** Desktop settings / account menu trigger. */
+  /** Desktop settings / account menu trigger. Staff sign in at `/login` directly — no public link. */
   settingsMenuLabel: string;
 };
 
@@ -58,7 +56,7 @@ const HEADER_NAV_LABELS: Record<Locale, Record<HeaderLabelSlug, string>> = {
   en: {
     "": "Home",
     about: "About",
-    programme: "Program",
+    programme: "Programme",
     founders: "Founders",
     impact: "Impact",
     partners: "Partners",
@@ -84,25 +82,21 @@ const NAV_CHROME: Record<
     | "masthead"
     | "foundersDirectory"
     | "settingsMenuLabel"
-  > & { loginLabel: string; signupLabel: string }
+  >
 > = {
   en: {
     languageGroupLabel: "Language",
     menuLabel: "Menu",
     masthead: "A Telecel Group Program",
     foundersDirectory: "Directory",
-    loginLabel: "Login",
-    signupLabel: "Sign up",
-    settingsMenuLabel: "Account and language",
+    settingsMenuLabel: "Language",
   },
   fr: {
     languageGroupLabel: "Langue",
     menuLabel: "Menu",
     masthead: "Un programme du Groupe Telecel",
     foundersDirectory: "Annuaire",
-    loginLabel: "Connexion",
-    signupLabel: "S’inscrire",
-    settingsMenuLabel: "Compte et langue",
+    settingsMenuLabel: "Langue",
   },
 };
 
@@ -137,8 +131,6 @@ function navLabels(locale: Locale, openApplications: boolean): SiteNavLabels {
       leaf(locale, "insights"),
     ],
     apply: { href: intake.href, label: intake.label },
-    login: { href: authPath(locale, "login"), label: chrome.loginLabel },
-    signup: { href: authPath(locale, "signup"), label: chrome.signupLabel },
   };
 }
 

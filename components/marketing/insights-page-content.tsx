@@ -1,6 +1,6 @@
 import type { BlogLabels } from "@/components/marketing/blog-labels";
 import { BlogSection } from "@/components/marketing/blog-section";
-import { Section } from "@/components/marketing/page-elements";
+import { OutlineCtaLink, Section } from "@/components/marketing/page-elements";
 import type { Locale } from "@/constants/locales";
 import type { ArticleListItem } from "@/types/article";
 
@@ -28,7 +28,13 @@ export function InsightsPageContent({
           <p className="mt-3 text-base text-muted-foreground sm:text-lg">
             {labels.pageDescription}
           </p>
+          {articles.length > 0 || featured ? (
+            <OutlineCtaLink href="#articles" className="mt-6">
+              {labels.exploreLabel}
+            </OutlineCtaLink>
+          ) : null}
         </div>
+        <div id="articles" className="scroll-mt-24" />
         <BlogSection
           locale={locale}
           labels={labels}

@@ -3,125 +3,84 @@ import { describe, expect, it } from "vitest";
 import {
   marketingAudienceFor,
   portalCtaFor,
+  roleIntakeCtaFor,
   rolePrimaryCtaFor,
 } from "@/lib/marketing/role-primary-cta";
 
 describe("rolePrimaryCtaFor", () => {
-  it("uses Feeling interested for guests while keeping intake href", () => {
+  it("uses the pack wording Register interest while applications are closed", () => {
     expect(
-      rolePrimaryCtaFor({
-        locale: "en",
-        openApplications: false,
-        profile: null,
-      }),
-    ).toEqual({
-      href: "/en/register-interest",
-      label: "Feeling interested",
-    });
+      rolePrimaryCtaFor({ locale: "en", openApplications: false, profile: null }),
+    ).toEqual({ href: "/en/register-interest", label: "Register interest" });
 
     expect(
-      rolePrimaryCtaFor({
-        locale: "en",
-        openApplications: true,
-        profile: null,
-      }),
+      rolePrimaryCtaFor({ locale: "fr", openApplications: false, profile: null }),
     ).toEqual({
-      href: "/en/apply",
-      label: "Apply to ASIP",
+      href: "/fr/register-interest",
+      label: "Manifester votre intérêt",
     });
   });
 
-  it("uses Apply to ASIP for every audience while applications are open", () => {
+  it("switches to Apply only when staff open applications", () => {
     expect(
-      rolePrimaryCtaFor({
-        locale: "en",
-        openApplications: true,
-        profile: { role: "viewer", type: "startup" },
-      }).label,
-    ).toBe("Apply to ASIP");
-
-    expect(
-      rolePrimaryCtaFor({
-        locale: "en",
-        openApplications: true,
-        profile: { role: "viewer", type: "investor" },
-      }).label,
-    ).toBe("Apply to ASIP");
-
-    expect(
-      rolePrimaryCtaFor({
-        locale: "en",
-        openApplications: true,
-        profile: { role: "editor", type: "startup" },
-      }),
+      rolePrimaryCtaFor({ locale: "en", openApplications: true, profile: null }),
     ).toEqual({ href: "/en/apply", label: "Apply to ASIP" });
   });
 
-  it("uses distinct founder / investor labels when signed in and closed", () => {
-    expect(
-      rolePrimaryCtaFor({
-        locale: "en",
-        openApplications: false,
-        profile: { role: "viewer", type: "startup" },
-      }).label,
-    ).toBe("Register as a founder");
-
-    expect(
-      rolePrimaryCtaFor({
-        locale: "en",
-        openApplications: false,
-        profile: { role: "viewer", type: "investor" },
-      }).label,
-    ).toBe("Register as an investor");
+  it("is the same for every visitor (no account-based variants)", () => {
+    const guest = rolePrimaryCtaFor({
+      locale: "en",
+      openApplications: false,
+      profile: null,
+    });
+    for (const profile of [
+      { role: "viewer" as const, type: "startup" as const },
+      { role: "viewer" as const, type: "investor" as const },
+      { role: "editor" as const, type: "startup" as const },
+      { role: "admin" as const, type: "admin" as const },
+    ]) {
+      expect(
+        rolePrimaryCtaFor({ locale: "en", openApplications: false, profile }),
+      ).toEqual(guest);
+    }
   });
 
-  it("keeps staff on Feeling interested in chrome (portal is separate)", () => {
+  it("roleIntakeCtaFor keeps the intake slug", () => {
     expect(
-      rolePrimaryCtaFor({
-        locale: "en",
-        openApplications: false,
-        profile: { role: "editor", type: "startup" },
-      }),
-    ).toEqual({
-      href: "/en/register-interest",
-      label: "Feeling interested",
-    });
-
+      roleIntakeCtaFor({ locale: "en", openApplications: false }),
+    ).toMatchObject({ slug: "register-interest" });
     expect(
-      rolePrimaryCtaFor({
-        locale: "en",
-        openApplications: false,
-        profile: { role: "admin", type: "admin" },
-      }).label,
-    ).toBe("Feeling interested");
+      roleIntakeCtaFor({ locale: "en", openApplications: true }),
+    ).toMatchObject({ slug: "apply" });
   });
 });
 
 describe("portalCtaFor", () => {
-  it("returns shell links for editor and admin only", () => {
-    expect(portalCtaFor(null, "en")).toBeNull();
-    expect(
-      portalCtaFor({ role: "viewer", type: "startup" }, "en"),
-    ).toBeNull();
-    expect(portalCtaFor({ role: "editor", type: "startup" }, "en")).toEqual({
-      href: "/dashboard",
-      label: "Dashboard",
-    });
+  it("links staff to their shell", () => {
     expect(portalCtaFor({ role: "admin", type: "admin" }, "en")).toEqual({
       href: "/admin",
       label: "Admin",
     });
+    expect(portalCtaFor({ role: "editor", type: "startup" }, "en")).toEqual({
+      href: "/dashboard",
+      label: "Dashboard",
+    });
+  });
+
+  it("returns nothing for guests and legacy viewers", () => {
+    expect(portalCtaFor(null, "en")).toBeNull();
+    expect(portalCtaFor({ role: "viewer", type: "startup" }, "en")).toBeNull();
   });
 });
 
 describe("marketingAudienceFor", () => {
-  it("maps profile to guest / startup / investor / staff", () => {
+  it("treats everyone but staff as a guest", () => {
     expect(marketingAudienceFor(null)).toBe("guest");
     expect(marketingAudienceFor({ role: "viewer", type: "startup" })).toBe(
-      "startup",
+      "guest",
     );
     expect(marketingAudienceFor({ role: "viewer", type: "investor" })).toBe(
-      "investor",
+      "guest",
     );
     expect(marketingAudienceFor({ role: "editor", type: "startup" })).toBe(
       "staff",

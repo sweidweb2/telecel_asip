@@ -1,6 +1,13 @@
 import Image from "next/image";
+import Link from "next/link";
 
+import {
+  MarketingCtaRow,
+  OutlineCtaLink,
+} from "@/components/marketing/page-elements";
+import { Button } from "@/components/ui/button";
 import type { Locale } from "@/constants/locales";
+import { publicPath } from "@/constants/routes";
 import { cn } from "@/lib/utils";
 import type { PartnersPageCopy } from "@/types/marketing-page";
 
@@ -44,6 +51,24 @@ export function PartnersPropositionSection({
           <p className="mt-5 text-base leading-7 text-muted-foreground sm:mt-6 sm:text-lg sm:leading-8">
             {copy.description}
           </p>
+          <MarketingCtaRow className="mt-8 gap-3 sm:flex-wrap">
+            <Button
+              nativeButton={false}
+              render={
+                <Link
+                  href={publicPath(locale, copy.primaryCta.slug)}
+                  data-audience-choice="investor"
+                />
+              }
+              size="lg"
+              className="min-h-11 w-full rounded-full px-8 sm:w-auto"
+            >
+              {copy.primaryCta.label}
+            </Button>
+            <OutlineCtaLink href={publicPath(locale, copy.secondaryCta.slug)}>
+              {copy.secondaryCta.label}
+            </OutlineCtaLink>
+          </MarketingCtaRow>
         </div>
 
         <div className="relative min-h-[16rem] overflow-hidden rounded-sm bg-asip-ink sm:min-h-[20rem] lg:col-span-7 lg:min-h-[24rem]">

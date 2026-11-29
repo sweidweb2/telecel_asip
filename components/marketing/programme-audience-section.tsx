@@ -80,7 +80,7 @@ export function ProgrammeAudienceSection({
               <p className="font-heading text-sm font-semibold tracking-wide text-white">
                 ASIP
               </p>
-              <p className="text-[0.65rem] font-medium uppercase tracking-[0.18em] text-asip-mint">
+              <p className="text-xs font-medium uppercase tracking-[0.18em] text-asip-mint">
                 {copy.eyebrow}
               </p>
             </div>

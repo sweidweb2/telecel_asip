@@ -90,11 +90,9 @@ describe("HomeProofStrip", () => {
 });
 
 describe("HomePathwaysSection", () => {
-  const intake = intakeCtaFor("en", false);
-
   it("exposes the #founders and #investors anchors used by the hero", () => {
     const { container } = render(
-      <HomePathwaysSection locale="en" founder={copy.founder} investor={copy.investor} intake={intake} />,
+      <HomePathwaysSection locale="en" founder={copy.founder} investor={copy.investor} />,
     );
     expect(container.querySelector("#founders")).not.toBeNull();
     expect(container.querySelector("#investors")).not.toBeNull();
@@ -102,7 +100,7 @@ describe("HomePathwaysSection", () => {
 
   it("hides portfolio counts when they are unavailable or zero", () => {
     const { container, rerender } = render(
-      <HomePathwaysSection locale="en" founder={copy.founder} investor={copy.investor} intake={intake} stats={null} />,
+      <HomePathwaysSection locale="en" founder={copy.founder} investor={copy.investor} stats={null} />,
     );
     expect(container.querySelector("#investors dl")).toBeNull();
 
@@ -111,7 +109,6 @@ describe("HomePathwaysSection", () => {
         locale="en"
         founder={copy.founder}
         investor={copy.investor}
-        intake={intake}
         stats={{ companies: 0, markets: 0, sectors: 0 }}
       />,
     );
@@ -124,7 +121,6 @@ describe("HomePathwaysSection", () => {
         locale="en"
         founder={copy.founder}
         investor={copy.investor}
-        intake={intake}
         stats={{ companies: 42, markets: 12, sectors: 26 }}
       />,
     );
@@ -176,8 +172,19 @@ describe("HomeAfricaMap", () => {
 
   it("makes only portfolio markets interactive and links to the filtered directory", () => {
     render(<HomeAfricaMap locale="en" copy={copy.map} portfolioCountries={["NG", "ke"]} />);
-    const buttons = screen.getAllByRole("button");
-    expect(buttons).toHaveLength(2);
+    // Map tiles: only the two portfolio markets are interactive.
+    const tiles = screen
+      .getAllByRole("button")
+      .filter((button) => button.dataset.active === "true");
+    expect(tiles).toHaveLength(2);
+    // Phones also get one full-size chip per portfolio market (44px targets).
+    const chips = screen
+      .getAllByRole("button")
+      .filter((button) => button.dataset.active !== "true");
+    expect(chips.map((chip) => chip.textContent).sort()).toEqual([
+      "Kenya",
+      "Nigeria",
+    ]);
     expect(screen.getAllByRole("link", { name: /Nigeria/ })[0]).toHaveAttribute(
       "href",
       "/en/founders?country=NG",

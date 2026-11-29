@@ -383,6 +383,48 @@ describe("users actions", () => {
     );
   });
 
+  it("createUser refuses new viewer accounts (only staff sign in)", async () => {
+    vi.mocked(authorizeStaff).mockResolvedValue(staffSession());
+
+    const result = await createUser({
+      fullName: "Vera Viewer",
+      email: "vera@example.com",
+      password: "Testpass1",
+      role: "viewer",
+    });
+
+    expect(result).toEqual({
+      status: "error",
+      message:
+        "New accounts must be admin or editor. Visitors do not need accounts.",
+    });
+    expect(createUserMock).not.toHaveBeenCalled();
+  });
+
+  it("createUser blocks editors from creating viewer accounts", async () => {
+    vi.mocked(getStaffShell).mockResolvedValue({
+      role: "editor",
+      isAdmin: false,
+      isEditor: true,
+      fullName: "Editor",
+      email: "editor@example.com",
+    });
+    vi.mocked(authorizeStaff).mockResolvedValue(staffSession());
+
+    const result = await createUser({
+      fullName: "Vera Viewer",
+      email: "vera@example.com",
+      password: "Testpass1",
+      role: "viewer",
+    });
+
+    expect(result).toEqual({
+      status: "error",
+      message: "Editors can only create editor accounts.",
+    });
+    expect(createUserMock).not.toHaveBeenCalled();
+  });
+
   it("createUser can assign investor audience type", async () => {
     const profileUpdate = vi.fn(() => ({
       eq: vi.fn(() => ({
@@ -406,7 +448,7 @@ describe("users actions", () => {
       fullName: "Ivy Investor",
       email: "ivy@example.com",
       password: "Testpass1",
-      role: "viewer",
+      role: "editor",
       type: "investor",
     });
 
@@ -414,7 +456,7 @@ describe("users actions", () => {
     expect(profileUpdate).toHaveBeenCalledWith(
       expect.objectContaining({
         type: "investor",
-        role: "viewer",
+        role: "editor",
       }),
     );
   });

@@ -55,15 +55,7 @@ import {
   updateInterestRegistration,
   updateInterestRegistrationInboxStatus,
 } from "@/actions/interest-registrations";
-import { submitInterestRegistration } from "@/actions/submit-interest-registration";
-import {
-  getOpenApplications,
-  getOpenApplicationsFresh,
-} from "@/data/settings";
-import { getCurrentUserProfile } from "@/data/users";
 import { authorizeEditor } from "@/lib/admin/authorize-role";
-import { getAuthUser } from "@/lib/admin/get-auth-user";
-import { consumeSharedRateLimit } from "@/lib/rate-limit";
 
 const validSubmit = {
   fullName: "Ada Lovelace",
@@ -96,113 +88,6 @@ function mockSessionSupabase() {
     maybeSingle,
   };
 }
-
-describe("submitInterestRegistration", () => {
-  beforeEach(() => {
-    vi.clearAllMocks();
-    insertMock.mockResolvedValue({ error: null });
-    vi.mocked(consumeSharedRateLimit).mockResolvedValue(true);
-    vi.mocked(getOpenApplications).mockResolvedValue(false);
-    vi.mocked(getOpenApplicationsFresh).mockResolvedValue(false);
-    vi.mocked(getAuthUser).mockResolvedValue({
-      id: "user-1",
-      email: "ada@example.com",
-    } as Awaited<ReturnType<typeof getAuthUser>>);
-    vi.mocked(getCurrentUserProfile).mockResolvedValue({
-      id: "user-1",
-      email: "ada@example.com",
-      full_name: "Ada Lovelace",
-      role: "viewer",
-      type: "startup",
-    });
-  });
-
-  it("rejects when applications are open", async () => {
-    vi.mocked(getOpenApplicationsFresh).mockResolvedValue(true);
-
-    const result = await submitInterestRegistration(validSubmit);
-
-    expect(result).toEqual({
-      status: "error",
-      message:
-        "Applications are open. Submit an official application instead of registering interest.",
-    });
-    expect(insertMock).not.toHaveBeenCalled();
-  });
-
-  it("rejects when the visitor is not signed in", async () => {
-    vi.mocked(getAuthUser).mockResolvedValue(null);
-
-    const result = await submitInterestRegistration(validSubmit);
-
-    expect(result).toEqual({
-      status: "error",
-      message: "Sign in to register your interest.",
-    });
-    expect(insertMock).not.toHaveBeenCalled();
-  });
-
-  it("rejects non-startup accounts before rate limits", async () => {
-    vi.mocked(getCurrentUserProfile).mockResolvedValue({
-      id: "user-1",
-      email: "ada@example.com",
-      full_name: "Ada Lovelace",
-      role: "admin",
-      type: "admin",
-    });
-
-    const result = await submitInterestRegistration(validSubmit);
-
-    expect(result).toEqual({
-      status: "error",
-      message: "Only startup accounts can register interest.",
-    });
-    expect(insertMock).not.toHaveBeenCalled();
-  });
-
-  it("rejects invalid payloads before rate limits", async () => {
-    const result = await submitInterestRegistration({
-      ...validSubmit,
-      fullName: "A",
-    });
-
-    expect(result.status).toBe("error");
-  });
-
-  it("rejects when rate limited", async () => {
-    vi.mocked(consumeSharedRateLimit).mockResolvedValue(false);
-
-    const result = await submitInterestRegistration(validSubmit);
-
-    expect(result).toEqual({
-      status: "error",
-      message: "Too many submissions. Please wait and try again later.",
-    });
-  });
-
-  it("inserts with session email and user_id on success", async () => {
-
-    const result = await submitInterestRegistration({
-      ...validSubmit,
-      email: "spoofed@example.com",
-    });
-
-    expect(result.status).toBe("success");
-    expect(insertMock).toHaveBeenCalledWith(
-      expect.objectContaining({
-        user_id: "user-1",
-        email: "ada@example.com",
-        company_name: "Analytical Engines",
-        linkedin: null,
-        website: null,
-        locale: "en",
-        source_path: "/en/register-interest",
-        consent_version: "2026-09-17",
-      }),
-    );
-    expect(consumeSharedRateLimit).toHaveBeenCalled();
-  });
-});
 
 describe("interest registration admin mutations", () => {
   beforeEach(() => {

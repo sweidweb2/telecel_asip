@@ -93,7 +93,7 @@ export function ImpactCaseStudyCard({
             {tags.map((tag) => (
               <li
                 key={tag}
-                className="inline-flex items-center rounded-full bg-muted px-2 py-0.5 text-[0.65rem] font-medium uppercase tracking-[0.12em] text-muted-foreground"
+                className="inline-flex items-center rounded-full bg-muted px-2 py-0.5 text-xs font-medium uppercase tracking-[0.12em] text-muted-foreground"
               >
                 {tag}
               </li>

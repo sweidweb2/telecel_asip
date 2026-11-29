@@ -179,7 +179,7 @@ export function ProgrammePastChaptersSection({
                                 </span>
                                 <span
                                   className={cn(
-                                    "shrink-0 text-[10px] font-medium tracking-wide uppercase sm:text-xs",
+                                    "shrink-0 text-xs font-medium tracking-wide uppercase",
                                     isActive
                                       ? "text-brand-strong"
                                       : "text-asip-ink/75",

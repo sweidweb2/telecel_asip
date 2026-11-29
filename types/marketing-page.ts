@@ -306,6 +306,9 @@ export type PartnersPageCopy = {
     /** Phrase rendered with the warm portal gradient. */
     titleAccent: string;
     description: string;
+    /** Pack hero: primary "Explore the portfolio". */
+    portfolioCta: HomePageLink;
+    /** Pack hero: secondary "Discuss collaboration". */
     cta: HomePageLink;
     /** Qualitative proof chips — no unverified capital/count claims. */
     proof: string[];
@@ -313,6 +316,9 @@ export type PartnersPageCopy = {
   proposition: {
     title: string;
     description: string;
+    /** Pack investor pathway: "View founder portfolio | See current activity". */
+    primaryCta: HomePageLink;
+    secondaryCta: HomePageLink;
   };
   types: {
     title: string;

@@ -3,10 +3,8 @@ import type { PublicPageSlug } from "@/constants/public-pages";
 
 export const ROUTES = {
   home: "/",
+  /** Staff-only sign-in (admin + editor). There is no public signup. */
   login: "/login",
-  signup: "/signup",
-  /** @deprecated Use `signup` — kept for existing nav labels. */
-  register: "/signup",
   /** Themed HTTP status pages (see `constants/http-errors.ts`). */
   forbidden: "/error/403",
   notFound: "/error/404",
@@ -48,7 +46,7 @@ export const ROUTES = {
   adminCatalog: "/admin/catalog",
 } as const;
 
-export type AuthPage = "login" | "signup";
+export type AuthPage = "login";
 
 /** Locale-prefixed marketing path. Home slug `""` → `/en` or `/fr`. */
 export function publicPath(

@@ -41,8 +41,8 @@ describe("refresh phase 2 components", () => {
     render(
       <MobilePathwayBar
         prompt="Choose your route"
-        investor={{ href: "#investors", label: "I'm an Investor" }}
-        startup={{ href: "#founders", label: "I'm a Founder" }}
+        investor={{ href: "#investors", label: "I’m an Investor" }}
+        startup={{ href: "#founders", label: "I’m a Founder" }}
       />,
     );
     const bar = screen.getByRole("group", { hidden: true });
@@ -54,8 +54,8 @@ describe("refresh phase 2 components", () => {
     render(
       <MobilePathwayBar
         prompt="Choose your route"
-        investor={{ href: "#investors", label: "I'm an Investor" }}
-        startup={{ href: "#founders", label: "I'm a Founder" }}
+        investor={{ href: "#investors", label: "I’m an Investor" }}
+        startup={{ href: "#founders", label: "I’m a Founder" }}
       />,
     );
     const links = screen.getAllByRole("link", { hidden: true });

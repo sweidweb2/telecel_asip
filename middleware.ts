@@ -70,36 +70,19 @@ function copyCookies(from: NextResponse, to: NextResponse): void {
   });
 }
 
+/** Staff sign-in only. `/signup` and `/register` are plain redirects to Register Interest. */
 function isAuthPage(pathname: string): boolean {
-  if (
-    pathname === ROUTES.login ||
-    pathname === ROUTES.signup ||
-    pathname === "/register"
-  ) {
+  if (pathname === ROUTES.login) {
     return true;
   }
 
   const segments = pathname.split("/").filter(Boolean);
   return (
-    segments.length === 2 &&
-    isLocale(segments[0]) &&
-    (segments[1] === "login" ||
-      segments[1] === "signup" ||
-      segments[1] === "register")
+    segments.length === 2 && isLocale(segments[0]) && segments[1] === "login"
   );
 }
 
-/** Personalized intake — session gate + form; refresh cookies, never require login. */
-function isIntakePath(pathname: string): boolean {
-  const segments = pathname.split("/").filter(Boolean);
-  return (
-    segments.length === 2 &&
-    isLocale(segments[0]) &&
-    (segments[1] === "apply" || segments[1] === "register-interest")
-  );
-}
-
-/** Any `/:locale` marketing/public path — session refresh for role-aware CTAs. */
+/** Any `/:locale` marketing/public path — session refresh for the staff portal link. */
 function isLocalizedPublicPath(pathname: string): boolean {
   const segments = pathname.split("/").filter(Boolean);
   return segments.length >= 1 && isLocale(segments[0]);
@@ -215,7 +198,6 @@ export async function middleware(request: NextRequest) {
   const needsSession =
     isProtectedPath(pathname) ||
     isAuthPage(pathname) ||
-    isIntakePath(pathname) ||
     isLocalizedPublicPath(pathname);
 
   if (needsSession) {
@@ -265,9 +247,10 @@ export async function middleware(request: NextRequest) {
       }
     }
 
-    if (isAuthPage(pathname) && userId) {
-      // Already signed in — same landing as a successful login.
-      const role = isAdmin ? "admin" : isEditor ? "editor" : "viewer";
+    if (isAuthPage(pathname) && userId && (isAdmin || isEditor)) {
+      // Signed-in staff skip the form. Legacy viewer sessions stay on the
+      // login page (signIn rejects them) instead of bouncing to home.
+      const role = isAdmin ? "admin" : "editor";
       const next = request.nextUrl.searchParams.get("next");
       const destination = resolvePostAuthRedirect({ next, role, locale });
       const target = new URL(destination, request.url);
@@ -276,7 +259,7 @@ export async function middleware(request: NextRequest) {
       return withNoStore(withLocaleHeaders(redirect, locale, request));
     }
 
-    // Auth / intake / localized marketing — continue with refreshed session cookies
+    // Auth / localized marketing — continue with refreshed session cookies
     const segments = pathname.split("/").filter(Boolean);
     const first = segments[0];
     if (first && isLocale(first)) {

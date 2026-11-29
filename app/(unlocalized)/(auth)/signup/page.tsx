@@ -1,9 +1,10 @@
-import { redirect } from "next/navigation";
+import { permanentRedirect } from "next/navigation";
 
-import { authPath } from "@/constants/routes";
+import { publicPath } from "@/constants/routes";
 import { getRequestLocale } from "@/lib/i18n/request-locale";
 
+/** Public signup is retired — visitors register interest without an account. */
 export default async function SignupRedirectPage() {
   const locale = await getRequestLocale();
-  redirect(authPath(locale, "signup"));
+  permanentRedirect(publicPath(locale, "register-interest"));
 }

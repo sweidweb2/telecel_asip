@@ -19,7 +19,7 @@ const EN: NewsletterSignupLabels = {
     "Updates signup is built but inactive until privacy, routing and an owner are confirmed.",
   emailLabel: "Email",
   emailPlaceholder: "you@company.com",
-  consentLabel: "I agree to ASIP storing my email for program updates.",  submit: "Register for updates",
+  consentLabel: "I agree to ASIP storing my email for programme updates.",  submit: "Register for updates",
   submitting: "Submitting…",
 };
 

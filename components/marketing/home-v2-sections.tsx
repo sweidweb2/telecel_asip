@@ -123,7 +123,7 @@ export function HomeAiAdvantageSection({
               aria-label={copy.panelLabel}
               className="absolute inset-x-4 bottom-4 rounded-2xl border border-white/15 bg-asip-ink/80 p-5 text-white backdrop-blur-md sm:inset-x-6 sm:bottom-6 sm:p-6"
             >
-              <p className="font-mono text-[0.7rem] tracking-[0.16em] text-white/55 uppercase">
+              <p className="font-mono text-xs tracking-[0.16em] text-white/55 uppercase">
                 {copy.panelLabel}
               </p>
               <ul className="mt-4 space-y-4">
@@ -206,13 +206,11 @@ export function HomePathwaysSection({
   locale,
   founder,
   investor,
-  intake,
   stats = null,
 }: {
   locale: Locale;
   founder: HomeV2Copy["founder"] | null;
   investor: HomeV2Copy["investor"] | null;
-  intake: IntakeCta;
   /** Live counts from the published portfolio; hidden when unavailable. */
   stats?: PortfolioStats | null;
 }) {
@@ -237,6 +235,7 @@ export function HomePathwaysSection({
       {founder ? (
         <section
           id="founders"
+          data-audience-target="founder"
           aria-labelledby="home-founder-title"
           className="home-v2-pathway scroll-mt-20 bg-asip-sun px-4 py-16 text-asip-ink sm:px-6 sm:py-20 lg:px-12 lg:py-24 xl:pl-[max(3rem,calc((100vw-80rem)/2+2rem))]"
         >
@@ -278,12 +277,6 @@ export function HomePathwaysSection({
                 className="size-4 transition-transform group-hover:translate-x-0.5"
               />
             </CoralCtaLink>
-            <OutlineCtaLink
-              href={intake.href}
-              className="min-h-12 border-asip-ink/30 bg-transparent"
-            >
-              {intake.label}
-            </OutlineCtaLink>
           </MarketingCtaRow>
         </section>
       ) : null}
@@ -291,6 +284,7 @@ export function HomePathwaysSection({
       {investor ? (
         <section
           id="investors"
+          data-audience-target="investor"
           aria-labelledby="home-investor-title"
           className="home-v2-pathway scroll-mt-20 bg-asip-ink px-4 py-16 text-white sm:px-6 sm:py-20 lg:px-12 lg:py-24 xl:pr-[max(3rem,calc((100vw-80rem)/2+2rem))]"
         >
@@ -326,10 +320,11 @@ export function HomePathwaysSection({
                   />
                 </CoralCtaLink>
                 <OutlineCtaLink
-                  href={intake.href}
+                  href={href(locale, investor.secondaryCta)}
+                  audienceChoice="investor"
                   className="min-h-12 border-white/40 bg-transparent text-white hover:bg-white hover:text-asip-ink"
                 >
-                  {intake.label}
+                  {investor.secondaryCta.label}
                 </OutlineCtaLink>
               </MarketingCtaRow>
             </div>
@@ -485,7 +480,7 @@ export function HomeFounderStoriesSection({
             <p className="text-lg leading-8 text-muted-foreground">{copy.description}</p>
             <Link
               href={href(locale, copy.cta)}
-              className="group mt-4 inline-flex items-center gap-1.5 font-heading font-semibold text-asip-ink underline-offset-4 hover:underline"
+              className="group mt-4 inline-flex min-h-11 items-center gap-1.5 font-heading font-semibold text-asip-ink underline-offset-4 hover:underline"
             >
               {copy.cta.label}
               <ArrowUpRight aria-hidden className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />

@@ -29,23 +29,11 @@ describe("site nav apply CTA", () => {
     expect(frNavLabels(false).apply.href).toBe("/fr/register-interest");
   });
 
-  it("exposes locale-prefixed Login and Sign up links for the settings menu", () => {
-    expect(enNavLabels().login).toEqual({
-      href: "/en/login",
-      label: "Login",
-    });
-    expect(enNavLabels().signup).toEqual({
-      href: "/en/signup",
-      label: "Sign up",
-    });
-    expect(frNavLabels().login).toEqual({
-      href: "/fr/login",
-      label: "Connexion",
-    });
-    expect(frNavLabels().signup).toEqual({
-      href: "/fr/signup",
-      label: "S’inscrire",
-    });
+  it("exposes no public Login or Sign up links (staff use /login directly)", () => {
+    expect(enNavLabels()).not.toHaveProperty("login");
+    expect(enNavLabels()).not.toHaveProperty("signup");
+    expect(frNavLabels()).not.toHaveProperty("login");
+    expect(frNavLabels()).not.toHaveProperty("signup");
   });
 });
 
@@ -83,7 +71,7 @@ describe("site nav chrome copy", () => {
     expect(enNavLabels().items.map((entry) => entry.label)).toEqual([
       "Home",
       "About",
-      "Program",
+      "Programme",
       "Founders",
       "Impact",
       "Partners",

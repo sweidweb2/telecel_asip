@@ -1,38 +1,26 @@
 import { type NextRequest, NextResponse } from "next/server";
 
-import { applyGoogleSignupAccountType } from "@/actions/auth-callback";
 import { DEFAULT_LOCALE, isLocale } from "@/constants/locales";
 import { authPath } from "@/constants/routes";
 import { getAuthCallbackProfile } from "@/data/profiles";
-import { resolvePostAuthRedirect } from "@/lib/auth/role-landing";
+import { isStaffRole, resolvePostAuthRedirect } from "@/lib/auth/role-landing";
 import {
   createAuthCallbackClient,
   publicRequestOrigin,
 } from "@/lib/supabase/auth-callback-client";
-import {
-  REGISTER_ACCOUNT_TYPES,
-  type RegisterAccountType,
-} from "@/validations/auth";
 
 export const runtime = "nodejs";
 
-function parseAccountType(value: string | null): RegisterAccountType | null {
-  if (
-    value &&
-    (REGISTER_ACCOUNT_TYPES as readonly string[]).includes(value)
-  ) {
-    return value as RegisterAccountType;
-  }
-  return null;
-}
-
+/**
+ * Supabase email-link / OAuth code exchange. Only staff (admin, editor) may
+ * keep a session — any other account is signed straight back out.
+ */
 export async function GET(request: NextRequest) {
   const { searchParams } = new URL(request.url);
   const origin = publicRequestOrigin(request);
   const code = searchParams.get("code");
   const next = searchParams.get("next");
   const requestedLocale = searchParams.get("locale");
-  const accountType = parseAccountType(searchParams.get("account_type"));
   const locale =
     requestedLocale && isLocale(requestedLocale)
       ? requestedLocale
@@ -63,18 +51,14 @@ export async function GET(request: NextRequest) {
     try {
       const profile = await getAuthCallbackProfile(supabase, user.id);
       role = profile?.role ?? null;
-
-      if (accountType && profile) {
-        await applyGoogleSignupAccountType({
-          supabase,
-          userId: user.id,
-          accountType,
-          profile,
-        });
-      }
     } catch (err) {
       console.error("[auth/callback] profile load failed", err);
     }
+  }
+
+  if (!isStaffRole(role)) {
+    await supabase.auth.signOut({ scope: "local" });
+    return redirect(loginUrl);
   }
 
   const redirectTo = resolvePostAuthRedirect({ next, role, locale });

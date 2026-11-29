@@ -2,12 +2,7 @@ import { createClient } from "@supabase/supabase-js";
 import { expect, test } from "@playwright/test";
 import { nanoid } from "nanoid";
 
-import {
-  e2eEditorEmail,
-  e2eEditorPassword,
-  loginAsEditor,
-  submitLoginForm,
-} from "./helpers";
+import { loginAsEditor, submitLoginForm } from "./helpers";
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
@@ -36,57 +31,14 @@ function createAdminClient() {
   });
 }
 
-async function confirmUserByEmail(email: string) {
-  const admin = createAdminClient();
-
-  let userId: string | undefined;
-
-  for (let attempt = 0; attempt < 10; attempt += 1) {
-    const { data, error } = await admin.auth.admin.listUsers({
-      page: 1,
-      perPage: 200,
-    });
-    if (error) {
-      throw error;
-    }
-
-    userId = data.users.find(
-      (entry) => entry.email?.toLowerCase() === email.toLowerCase(),
-    )?.id;
-
-    if (userId) {
-      break;
-    }
-
-    await new Promise((resolve) => setTimeout(resolve, 500));
-  }
-
-  if (!userId) {
-    throw new Error(`User not found for confirmation: ${email}`);
-  }
-
-  const { error: updateError } = await admin.auth.admin.updateUserById(userId, {
-    email_confirm: true,
-  });
-
-  if (updateError) {
-    throw updateError;
-  }
-
-  return userId;
-}
-
-async function createConfirmedViewer(
-  email: string,
-  password: string,
-  fullName: string,
-) {
+/** Legacy `viewer` rows can still exist in the database; they must not sign in. */
+async function createConfirmedViewer(email: string, password: string) {
   const admin = createAdminClient();
   const { data, error } = await admin.auth.admin.createUser({
     email,
     password,
     email_confirm: true,
-    user_metadata: { full_name: fullName },
+    user_metadata: { full_name: "E2E Legacy Viewer" },
     app_metadata: { app_role: "viewer" },
   });
 
@@ -94,34 +46,7 @@ async function createConfirmedViewer(
   return data.user?.id;
 }
 
-async function deleteUserByEmail(email: string) {
-  const admin = createAdminClient();
-  const { data, error } = await admin.auth.admin.listUsers({
-    page: 1,
-    perPage: 200,
-  });
-  if (error) throw error;
-
-  const user = data.users.find(
-    (entry) => entry.email?.toLowerCase() === email.toLowerCase(),
-  );
-  if (!user) return;
-
-  const { error: deleteError } = await admin.auth.admin.deleteUser(user.id);
-  if (deleteError) throw deleteError;
-}
-
-async function loginViewerExpectingHome(page: import("@playwright/test").Page, email: string, password: string) {
-  await page.context().clearCookies();
-  // next=/dashboard is not allowed for viewers — post-auth should land on /en.
-  await page.goto("/en/login?next=%2Fdashboard");
-  await page.getByLabel("Email").fill(email);
-  await page.getByLabel("Password", { exact: true }).fill(password);
-  await submitLoginForm(page);
-  await expect(page).toHaveURL(/\/(en|fr)\/?$/, { timeout: 30_000 });
-}
-
-test.describe("auth", () => {
+test.describe("auth (staff only)", () => {
   test.beforeEach(() => {
     test.skip(
       !hasAuthE2ECredentials(),
@@ -130,65 +55,34 @@ test.describe("auth", () => {
   });
 
   test(
-    "signup creates a viewer who cannot open the dashboard",
+    "legacy viewer accounts are refused at login and get no session",
     { tag: "@writes" },
     async ({ page }) => {
       test.setTimeout(90_000);
-      const email = `e2e.${nanoid(8).toLowerCase()}@gmail.com`;
+      const email = `e2e.viewer.${nanoid(8).toLowerCase()}@example.com`;
       const password = "Testpass1";
-      const fullName = "E2E Viewer Signup";
+      const userId = await createConfirmedViewer(email, password);
 
       try {
-        await page.goto("/en/signup");
-        await page.getByLabel("Name").fill(fullName);
+        await page.context().clearCookies();
+        await page.goto("/en/login?next=%2Fdashboard");
         await page.getByLabel("Email").fill(email);
         await page.getByLabel("Password", { exact: true }).fill(password);
-        await page.getByLabel("Confirm password").fill(password);        await page.getByRole("button", { name: "Create account" }).click();
+        await submitLoginForm(page);
 
-        const outcome = await Promise.race([
-          page
-            .waitForURL(/\/(en|fr)\/?$/, { timeout: 20_000 })
-            .then(() => "session" as const),
-          page
-            .locator("[data-sonner-toast]")
-            .filter({
-              hasText: /account created|check your email|compte créé|e-mail/i,
-            })
-            .waitFor({ state: "visible", timeout: 20_000 })
-            .then(() => "confirm" as const),
-          page
-            .locator("[data-sonner-toast][data-type='error']")
-            .waitFor({ state: "visible", timeout: 20_000 })
-            .then(async () => {
-              const text = await page
-                .locator("[data-sonner-toast][data-type='error']")
-                .textContent();
-              if (
-                /email rate limit exceeded|too many attempts/i.test(text ?? "")
-              ) {
-                return "rate-limited" as const;
-              }
+        await expect(
+          page.locator("[data-sonner-toast]").filter({
+            hasText: /Sign-in is for the ASIP team only/i,
+          }),
+        ).toBeVisible({ timeout: 20_000 });
+        await expect(page).toHaveURL(/\/en\/login/);
 
-              throw new Error(`Signup failed: ${text}`);
-            }),
-        ]);
-
-        if (outcome === "session") {
-          // Already signed in as viewer on locale home.
-        } else if (outcome === "confirm") {
-          await confirmUserByEmail(email);
-          await loginViewerExpectingHome(page, email, password);
-        } else {
-          // Rate-limited signup UI — seed a confirmed viewer and continue ACL check.
-          await createConfirmedViewer(email, password, fullName);
-          await loginViewerExpectingHome(page, email, password);
-        }
-
-        // Self-serve / viewer accounts must not reach the editor shell.
         await page.goto("/dashboard");
-        await expect(page).toHaveURL(/\/(en|fr)\/?$/, { timeout: 20_000 });
+        await expect(page).toHaveURL(/\/(en|fr)\/login\?next=%2Fdashboard/, {
+          timeout: 20_000,
+        });
       } finally {
-        await deleteUserByEmail(email);
+        if (userId) await createAdminClient().auth.admin.deleteUser(userId);
       }
     },
   );
@@ -214,56 +108,38 @@ test.describe("auth", () => {
       await expect(page).toHaveURL(/\/(en|fr)\/login\?next=%2Fdashboard/);
     },
   );
-
-  test("duplicate signup email shows a toast error", async ({ page }) => {
-    const email = e2eEditorEmail;
-    // Must satisfy signup Zod (number required). Need not match the real account password.
-    const password = e2eEditorPassword.startsWith("T")
-      ? e2eEditorPassword
-      : "Testpass1";
-
-    await page.goto("/en/signup");
-    await page.getByLabel("Name").fill("Duplicate User");
-    await page.getByLabel("Email").fill(email);
-    await page.getByLabel("Password", { exact: true }).fill(password);
-    await page.getByLabel("Confirm password").fill(password);    await page.getByRole("button", { name: "Create account" }).click();
-
-    await expect(
-      page.locator("[data-sonner-toast]").filter({
-        hasText: /already exists|already registered|existe déjà/i,
-      }),
-    ).toBeVisible({ timeout: 15_000 });
-    await expect(page).toHaveURL(/\/en\/signup/);
-  });
 });
 
-test("french signup page renders localized copy", async ({ page }) => {
-  await page.goto("/fr/signup");
-  await expect(
-    page.getByRole("main").getByText("Inscription", { exact: true }),
-  ).toBeVisible();
-  await expect(page.getByLabel("Nom")).toBeVisible();
-  await expect(page.getByLabel("E-mail")).toBeVisible();
-  await expect(
-    page.getByRole("button", { name: "Créer un compte" }),
-  ).toBeVisible();
-  await expect(
-    page.getByRole("main").getByRole("link", { name: "Connexion" }),
-  ).toHaveAttribute("href", "/fr/login");
+test("retired signup URLs send visitors to Register Interest", async ({
+  page,
+}) => {
+  for (const path of ["/en/signup", "/fr/signup"]) {
+    await page.goto(path);
+    await expect(page).toHaveURL(/\/(en|fr)\/(register-interest|apply)/, {
+      timeout: 20_000,
+    });
+  }
 });
 
-test("french login page renders localized copy", async ({ page }) => {
+test("public chrome has no Login or Sign up links", async ({ page }) => {
+  await page.context().clearCookies();
+  await page.goto("/en");
+  await expect(page.locator('a[href$="/signup"]')).toHaveCount(0);
+  await expect(page.locator('header a[href$="/login"]')).toHaveCount(0);
+});
+
+test("french staff login page renders localized copy", async ({ page }) => {
   await page.goto("/fr/login");
   await expect(
-    page.getByText("Connexion", { exact: true }).first(),
+    page.getByText("Connexion équipe", { exact: true }).first(),
   ).toBeVisible();
   await expect(page.getByLabel("E-mail")).toBeVisible();
   await expect(page.getByLabel("Mot de passe", { exact: true })).toBeVisible();
   await expect(
     page.getByRole("button", { name: "Se connecter" }),
   ).toBeVisible();
-  await expect(page.getByRole("link", { name: /S.inscrire/ })).toHaveAttribute(
-    "href",
-    "/fr/signup",
-  );
+  await expect(page.getByRole("link", { name: /S.inscrire/ })).toHaveCount(0);
+  await expect(
+    page.getByText(/La connexion est réservée à l’équipe ASIP/),
+  ).toBeVisible();
 });

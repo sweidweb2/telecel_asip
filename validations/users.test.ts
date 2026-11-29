@@ -1,10 +1,24 @@
 import { describe, expect, it } from "vitest";
 
 import {
+  assignableRolesForActor,
   createUserSchema,
+  creatableRolesForActor,
   parseUserListQuery,
   updateUserSchema,
 } from "@/validations/users";
+
+describe("staff-only role lists", () => {
+  it("never offers viewer when creating accounts", () => {
+    expect(creatableRolesForActor("admin")).toEqual(["admin", "editor"]);
+    expect(creatableRolesForActor("editor")).toEqual(["editor"]);
+  });
+
+  it("keeps viewer assignable on update so legacy rows stay editable", () => {
+    expect(assignableRolesForActor("admin")).toContain("viewer");
+    expect(assignableRolesForActor("editor")).not.toContain("admin");
+  });
+});
 
 describe("users validation", () => {
   it("accepts a valid create payload and normalizes its email", () => {

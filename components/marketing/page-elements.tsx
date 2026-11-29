@@ -79,20 +79,25 @@ export const coralCtaClassName =
 /** On dark panels the ink shadow disappears, so it switches to mint. */
 export const coralCtaOnDarkClassName = "[--cta-shadow:var(--asip-mint)]";
 
+/** Saves the visitor's audience when clicked (see `AudienceProvider`). */
+type AudienceChoiceProp = { audienceChoice?: "founder" | "investor" };
+
 export function CoralCtaLink({
   href,
   children,
   className,
   size = "lg",
+  audienceChoice,
 }: {
   href: string;
   children: ReactNode;
   className?: string;
   size?: ButtonSize;
-}) {
+} & AudienceChoiceProp) {
   return (
     <Link
       href={href}
+      data-audience-choice={audienceChoice}
       className={cn(
         buttonVariants({ size }),
         coralCtaClassName,
@@ -110,15 +115,17 @@ export function OutlineCtaLink({
   children,
   className,
   size = "lg",
+  audienceChoice,
 }: {
   href: string;
   children: ReactNode;
   className?: string;
   size?: ButtonSize;
-}) {
+} & AudienceChoiceProp) {
   return (
     <Link
       href={href}
+      data-audience-choice={audienceChoice}
       className={cn(
         buttonVariants({ size, variant: "outline" }),
         "min-h-11 w-full rounded-full border-foreground/20 px-8 transition-[translate,background-color,color] duration-200 ease-spring hover:-translate-y-px motion-reduce:transition-none sm:w-auto",

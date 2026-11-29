@@ -5,6 +5,15 @@ import { safeRedirectPath } from "@/lib/auth/safe-redirect-path";
 
 export type AppUserRole = Database["public"]["Enums"]["user_role"];
 
+/** Roles allowed to hold a session. Legacy `viewer` rows cannot sign in. */
+export type StaffRole = Extract<AppUserRole, "admin" | "editor">;
+
+export function isStaffRole(
+  role: AppUserRole | null | undefined,
+): role is StaffRole {
+  return role === "admin" || role === "editor";
+}
+
 /** Default post-login destination when `?next=` is missing or not allowed. */
 export function roleHomePath(role: AppUserRole | null | undefined, locale: Locale): string {
   if (role === "admin") return ROUTES.admin;

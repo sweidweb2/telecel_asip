@@ -80,7 +80,7 @@ export function HomeAfricaMap({
                 <p className="font-heading text-2xl font-semibold">{names.of(selected) ?? selected}</p>
                 <Link
                   href={countryHref(selected)}
-                  className="group mt-2 inline-flex items-center gap-1.5 text-sm font-semibold text-asip-sky underline-offset-4 hover:underline"
+                  className="group mt-2 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-asip-sky underline-offset-4 hover:underline"
                 >
                   {copy.exploreCountry} {names.of(selected) ?? selected}
                   <ArrowUpRight aria-hidden className="size-4" />
@@ -93,7 +93,7 @@ export function HomeAfricaMap({
 
           <Link
             href={publicPath(locale, copy.cta.slug)}
-            className="group mt-6 inline-flex items-center gap-1.5 font-heading font-semibold underline-offset-4 hover:underline"
+            className="group mt-6 inline-flex min-h-11 items-center gap-1.5 font-heading font-semibold underline-offset-4 hover:underline"
           >
             {copy.cta.label}
             <ArrowUpRight aria-hidden className="size-4" />
@@ -138,7 +138,7 @@ export function HomeAfricaMap({
                   onClick={() => setSelected(code)}
                   onMouseEnter={() => setSelected(code)}
                   className={cn(
-                    "home-v2-node relative flex aspect-square items-center justify-center rounded-[4px] font-mono text-[0.55rem] font-semibold text-white outline-none transition-transform duration-200 hover:scale-110 focus-visible:ring-3 focus-visible:ring-ring/60 sm:text-[0.65rem] motion-reduce:transition-none",
+                    "home-v2-node relative flex aspect-square items-center justify-center rounded-[4px] font-mono text-[0.625rem] font-semibold text-white outline-none transition-transform duration-200 hover:scale-110 focus-visible:ring-3 focus-visible:ring-ring/60 sm:text-[0.65rem] motion-reduce:transition-none",
                     ACTIVE_FILLS[index % ACTIVE_FILLS.length],
                     isSelected && "z-10 scale-110 ring-2 ring-asip-ink ring-offset-2",
                   )}
@@ -149,6 +149,28 @@ export function HomeAfricaMap({
             })}
           </div>
           <p className="mt-4 text-center text-xs text-muted-foreground">{copy.schematic}</p>
+
+          {/* Phones: map tiles are ~29px, so offer full-size country chips too. */}
+          <div
+            role="group"
+            aria-label={copy.countriesLabel}
+            className="mt-5 flex flex-wrap justify-center gap-2 sm:hidden"
+          >
+            {activeList.map((code) => (
+              <button
+                key={code}
+                type="button"
+                aria-pressed={selected === code}
+                onClick={() => setSelected(code)}
+                className={cn(
+                  "min-h-11 rounded-full border border-asip-ink/20 px-4 text-sm font-semibold text-asip-ink",
+                  selected === code && "border-asip-ink bg-asip-ink text-white",
+                )}
+              >
+                {names.of(code) ?? code}
+              </button>
+            ))}
+          </div>
 
           {/* Plain list for screen readers and small screens. */}
           <ul className="sr-only">

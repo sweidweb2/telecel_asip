@@ -1,3 +1,5 @@
+import { createHmac } from "node:crypto";
+
 import {
   consumeSharedRateLimit,
   releaseSharedRateLimit,
@@ -6,6 +8,23 @@ import { getClientIp } from "@/lib/request-ip";
 import { createAdminClient } from "@/lib/supabase/admin";
 
 export { getClientIp } from "@/lib/request-ip";
+
+/**
+ * Rate-limit keys never hold a raw IP or email: both are keyed by a
+ * truncated HMAC, so `rate_limit_buckets` stores no readable personal data.
+ * The secret falls back to the service-role key (server-only, always set
+ * wherever these writes can run).
+ */
+export function hashRateLimitIdentity(value: string): string {
+  const secret =
+    process.env.RATE_LIMIT_HASH_SECRET ??
+    process.env.SUPABASE_SERVICE_ROLE_KEY ??
+    "asip-rate-limit";
+  return createHmac("sha256", secret)
+    .update(value.trim().toLowerCase())
+    .digest("hex")
+    .slice(0, 32);
+}
 
 /** Shared bilingual copy for public form rate-limit failures. */
 export const PUBLIC_SUBMIT_GUARD_COPY = {
@@ -51,7 +70,7 @@ export type PublicSubmitGuardResult =
  * the entity write so quota is refunded automatically on error / throw.
  */
 export async function guardPublicFormSubmission(options: {
-  /** Prefix only — keys become `${prefix}:ip:${ip}` and `${prefix}:${identityKind}:${identity}`. */
+  /** Prefix only — keys become `${prefix}:ip:${hash(ip)}` and `${prefix}:${identityKind}:${hash(identity)}`. */
   rateLimitPrefix: string;
   identityKind: "user" | "email";
   identity: string;
@@ -71,8 +90,8 @@ export async function guardPublicFormSubmission(options: {
 
   const ip = await getClientIp();
   const admin = createAdminClient();
-  const ipKey = `${rateLimitPrefix}:ip:${ip}`;
-  const identityKey = `${rateLimitPrefix}:${identityKind}:${identity}`;
+  const ipKey = `${rateLimitPrefix}:ip:${hashRateLimitIdentity(ip)}`;
+  const identityKey = `${rateLimitPrefix}:${identityKind}:${hashRateLimitIdentity(identity)}`;
 
   if (!(await consumeSharedRateLimit(admin, ipKey, perIp, windowMs))) {
     return { status: "error", message: messages.rateLimited };

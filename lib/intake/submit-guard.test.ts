@@ -20,6 +20,7 @@ vi.mock("@/lib/supabase/admin", () => ({
 import {
   getClientIp,
   guardPublicFormSubmission,
+  hashRateLimitIdentity as h,
   runGuardedAdminWork,
 } from "@/lib/intake/submit-guard";
 import {
@@ -56,7 +57,7 @@ describe("guardPublicFormSubmission", () => {
     expect(result).toEqual({ status: "error", message: "rate-fail" });
     expect(releaseSharedRateLimit).toHaveBeenCalledWith(
       adminClient,
-      "application:ip:203.0.113.9",
+      `application:ip:${h("203.0.113.9")}`,
     );
   });
 
@@ -78,14 +79,14 @@ describe("guardPublicFormSubmission", () => {
     expect(consumeSharedRateLimit).toHaveBeenNthCalledWith(
       1,
       adminClient,
-      "application:ip:203.0.113.9",
+      `application:ip:${h("203.0.113.9")}`,
       5,
       60 * 60 * 1000,
     );
     expect(consumeSharedRateLimit).toHaveBeenNthCalledWith(
       2,
       adminClient,
-      "application:user:user-1",
+      `application:user:${h("user-1")}`,
       3,
       60 * 60 * 1000,
     );
@@ -93,11 +94,11 @@ describe("guardPublicFormSubmission", () => {
     await result.releaseRateLimits();
     expect(releaseSharedRateLimit).toHaveBeenCalledWith(
       adminClient,
-      "application:ip:203.0.113.9",
+      `application:ip:${h("203.0.113.9")}`,
     );
     expect(releaseSharedRateLimit).toHaveBeenCalledWith(
       adminClient,
-      "application:user:user-1",
+      `application:user:${h("user-1")}`,
     );
   });
 });
@@ -125,11 +126,11 @@ describe("runGuardedAdminWork", () => {
     expect(result.error?.code).toBe("23505");
     expect(releaseSharedRateLimit).toHaveBeenCalledWith(
       adminClient,
-      "contact:ip:203.0.113.9",
+      `contact:ip:${h("203.0.113.9")}`,
     );
     expect(releaseSharedRateLimit).toHaveBeenCalledWith(
       adminClient,
-      "contact:email:a@example.com",
+      `contact:email:${h("a@example.com")}`,
     );
   });
 
@@ -146,5 +147,35 @@ describe("runGuardedAdminWork", () => {
     await runGuardedAdminWork(guard, async () => ({ error: null }));
 
     expect(releaseSharedRateLimit).not.toHaveBeenCalled();
+  });
+});
+
+describe("hashRateLimitIdentity", () => {
+  it("never returns the raw IP or email", () => {
+    expect(h("203.0.113.9")).not.toContain("203.0.113.9");
+    expect(h("a@example.com")).not.toContain("example");
+    expect(h("203.0.113.9")).toMatch(/^[0-9a-f]{32}$/);
+  });
+
+  it("is stable and case / whitespace insensitive", () => {
+    expect(h(" A@Example.com ")).toBe(h("a@example.com"));
+    expect(h("203.0.113.9")).not.toBe(h("203.0.113.10"));
+  });
+
+  it("keeps raw values out of the keys passed to the rate limiter", async () => {
+    vi.mocked(consumeSharedRateLimit).mockResolvedValue(true);
+    await guardPublicFormSubmission({
+      rateLimitPrefix: "register-interest",
+      identityKind: "email",
+      identity: "founder@example.com",
+      messages: { rateLimited: "rate-fail" },
+    });
+    const keys = vi
+      .mocked(consumeSharedRateLimit)
+      .mock.calls.map((call) => call[1]);
+    for (const key of keys) {
+      expect(key).not.toContain("203.0.113.9");
+      expect(key).not.toContain("founder@example.com");
+    }
   });
 });

@@ -68,8 +68,8 @@ export async function UsersListPage({
     >
       {showEditorBlurb ? (
         <p className="text-sm text-muted-foreground">
-          Editors can create editor and viewer accounts for CMS work. Admin
-          accounts are managed in the Admin panel.
+          Editors can create editor accounts for CMS work. Admin accounts are
+          managed in the Admin panel. Visitors do not need accounts.
         </p>
       ) : null}
 

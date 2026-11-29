@@ -36,6 +36,17 @@ describe("LoginForm", () => {
     vi.clearAllMocks();
   });
 
+  it("is staff-only: no sign-up link, explains visitors need no account", () => {
+    renderLoginForm();
+
+    expect(
+      screen.queryByRole("link", { name: /sign up|create account/i }),
+    ).not.toBeInTheDocument();
+    expect(
+      screen.getByText(/sign-in is for the asip team only/i),
+    ).toBeInTheDocument();
+  });
+
   it("rejects a malformed email without calling the action", async () => {
     const user = userEvent.setup();
     renderLoginForm();

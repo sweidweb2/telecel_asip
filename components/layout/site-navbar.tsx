@@ -24,7 +24,6 @@ import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
-  DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import {
@@ -206,21 +205,6 @@ export function SiteNavbar({
                     className="w-full self-stretch"
                   />
                 </div>
-                <DropdownMenuSeparator />
-                <DropdownMenuItem
-                  className="min-h-11 cursor-pointer sm:min-h-9"
-                  nativeButton={false}
-                  render={<Link href={labels.login.href} />}
-                >
-                  {labels.login.label}
-                </DropdownMenuItem>
-                <DropdownMenuItem
-                  className="min-h-11 cursor-pointer sm:min-h-9"
-                  nativeButton={false}
-                  render={<Link href={labels.signup.href} />}
-                >
-                  {labels.signup.label}
-                </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
           )}
@@ -308,45 +292,24 @@ export function SiteNavbar({
                   groupLabel={labels.languageGroupLabel}
                   onLinkClick={() => setOpen(false)}
                 />
-                <div className="my-3 shrink-0 border-t border-asip-ink/10" />
                 {isSignedIn && accountEmail ? (
-                  <div className="flex items-center justify-between gap-3 px-2">
-                    <p className="truncate text-sm text-muted-foreground">
-                      {accountEmail}
-                    </p>
-                    <SiteAccountMenu
-                      email={accountEmail}
-                      fullName={accountFullName}
-                      locale={locale}
-                      languageGroupLabel={labels.languageGroupLabel}
-                      portalHref={portalHref}
-                      portalLabel={portalLabel}
-                    />
-                  </div>
-                ) : (
-                  <div className="grid gap-2">
-                    <Link
-                      href={labels.login.href}
-                      onClick={() => setOpen(false)}
-                      className={cn(
-                        buttonVariants({ variant: "outline", size: "lg" }),
-                        "w-full shrink-0 rounded-full border-[#14333b]/25 bg-transparent text-[#14333b] hover:bg-[#14333b]/5",
-                      )}
-                    >
-                      {labels.login.label}
-                    </Link>
-                    <Link
-                      href={labels.signup.href}
-                      onClick={() => setOpen(false)}
-                      className={cn(
-                        buttonVariants({ variant: "outline", size: "lg" }),
-                        "w-full shrink-0 rounded-full border-[#14333b]/25 bg-transparent text-[#14333b] hover:bg-[#14333b]/5",
-                      )}
-                    >
-                      {labels.signup.label}
-                    </Link>
-                  </div>
-                )}
+                  <>
+                    <div className="my-3 shrink-0 border-t border-asip-ink/10" />
+                    <div className="flex items-center justify-between gap-3 px-2">
+                      <p className="truncate text-sm text-muted-foreground">
+                        {accountEmail}
+                      </p>
+                      <SiteAccountMenu
+                        email={accountEmail}
+                        fullName={accountFullName}
+                        locale={locale}
+                        languageGroupLabel={labels.languageGroupLabel}
+                        portalHref={portalHref}
+                        portalLabel={portalLabel}
+                      />
+                    </div>
+                  </>
+                ) : null}
                 <Link
                   href={labels.apply.href}
                   onClick={() => setOpen(false)}

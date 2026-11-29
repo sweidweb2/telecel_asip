@@ -19,6 +19,17 @@ const LABELS = {
   },
 } as const;
 
+/** `?as=` on the intake page picks the Founder or Investor form tab. */
+export const INTAKE_AUDIENCE_PARAM = "as";
+
+/** Intake link that opens on the Founder or Investor form, e.g. `/en/register-interest?as=investor`. */
+export function intakeHrefFor(
+  intake: Pick<IntakeCta, "href">,
+  role: "founder" | "investor",
+): string {
+  return `${intake.href}?${INTAKE_AUDIENCE_PARAM}=${role}`;
+}
+
 /**
  * Primary public intake CTA from `site_settings.open_applications`.
  * Both `/register-interest` and `/apply` stay live; this only picks which

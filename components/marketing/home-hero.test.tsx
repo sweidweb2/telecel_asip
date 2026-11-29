@@ -26,15 +26,11 @@ vi.mock("@/components/marketing/home-hero-signal", () => ({
 }));
 
 describe("HomeHero", () => {
-  it("renders Startup | Investor pathways for guests", () => {
+  it("renders I’m a Founder | I’m an Investor pathways (pack wording)", () => {
     const copy = homeV2CopyFor("en");
 
     render(
-      <HomeHero
-        copy={copy.hero}
-        continuumAlts={copy.hero.continuumAlts}
-        audience="guest"
-      />,
+      <HomeHero copy={copy.hero} continuumAlts={copy.hero.continuumAlts} />,
     );
 
     expect(
@@ -44,37 +40,41 @@ describe("HomeHero", () => {
     expect(
       screen.getByRole("group", { name: copy.hero.prompt }),
     ).toBeInTheDocument();
-    expect(
-      screen.getByRole("link", { name: "Startup" }),
-    ).toHaveAttribute("href", "#founders");
-    expect(
-      screen.getByRole("link", { name: "Investor" }),
-    ).toHaveAttribute("href", "#investors");
+    const founder = screen.getByRole("link", { name: "I’m a Founder" });
+    const investor = screen.getByRole("link", { name: "I’m an Investor" });
+    expect(founder).toHaveAttribute("href", "#founders");
+    expect(investor).toHaveAttribute("href", "#investors");
     expect(screen.getAllByRole("link")).toHaveLength(2);
+    expect(screen.queryByRole("link", { name: /startup/i })).not.toBeInTheDocument();
   });
 
-  it("shows the role primary CTA for a signed-in investor", () => {
+  it("tags each pathway so clicking it saves the audience choice", () => {
     const copy = homeV2CopyFor("en");
 
     render(
-      <HomeHero
-        copy={copy.hero}
-        continuumAlts={copy.hero.continuumAlts}
-        audience="investor"
-        primaryCta={{
-          href: "/en/register-interest",
-          label: "Register as an investor",
-        }}
-      />,
+      <HomeHero copy={copy.hero} continuumAlts={copy.hero.continuumAlts} />,
     );
 
     expect(
-      screen.getByRole("link", { name: "Register as an investor" }),
-    ).toHaveAttribute("href", "/en/register-interest");
-    expect(screen.getByRole("link", { name: "Investor" })).toHaveAttribute(
-      "href",
-      "#investors",
+      screen.getByRole("link", { name: "I’m a Founder" }),
+    ).toHaveAttribute("data-audience-choice", "founder");
+    expect(
+      screen.getByRole("link", { name: "I’m an Investor" }),
+    ).toHaveAttribute("data-audience-choice", "investor");
+  });
+
+  it("uses the French pathway labels", () => {
+    const copy = homeV2CopyFor("fr");
+
+    render(
+      <HomeHero copy={copy.hero} continuumAlts={copy.hero.continuumAlts} />,
     );
-    expect(screen.queryByRole("link", { name: "Startup" })).not.toBeInTheDocument();
+
+    expect(
+      screen.getByRole("link", { name: "Je suis fondateur" }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("link", { name: "Je suis investisseur" }),
+    ).toBeInTheDocument();
   });
 });

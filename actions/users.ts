@@ -14,6 +14,7 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import type { Database } from "@/types/database";
 import {
   assignableRolesForActor,
+  creatableRolesForActor,
   createUserSchema,
   deleteUserSchema,
   hardDeleteUserSchema,
@@ -112,6 +113,13 @@ function isAssignable(
   return (assignableRolesForActor(actor) as readonly string[]).includes(role);
 }
 
+function isCreatable(
+  actor: "admin" | "editor",
+  role: UserRole,
+): boolean {
+  return (creatableRolesForActor(actor) as readonly string[]).includes(role);
+}
+
 async function countRole(
   supabase: Awaited<ReturnType<typeof import("@/lib/supabase/server").createClient>>,
   role: ProfileRole,
@@ -180,13 +188,13 @@ export async function createUser(
     return { status: "error", message: AUTH_MESSAGES.unauthorized };
   }
 
-  if (!isAssignable(actor, parsed.data.role)) {
+  if (!isCreatable(actor, parsed.data.role)) {
     return {
       status: "error",
       message:
         actor === "editor"
-          ? "Editors can only create editor or viewer accounts."
-          : "That role is not allowed.",
+          ? "Editors can only create editor accounts."
+          : "New accounts must be admin or editor. Visitors do not need accounts.",
     };
   }
 

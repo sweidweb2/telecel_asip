@@ -23,6 +23,7 @@ export function PartnersHeroSection({
   className,
 }: PartnersHeroSectionProps) {
   const media = MARKETING_MEDIA.partners;
+  const portfolioHref = publicPath(locale, copy.portfolioCta.slug);
   const ctaHref = publicPath(locale, copy.cta.slug);
 
   return (
@@ -66,15 +67,27 @@ export function PartnersHeroSection({
             <p className="mt-5 max-w-xl text-base leading-7 text-white/75 sm:mt-6 sm:text-lg sm:leading-8">
               {copy.description}
             </p>
-            <Link
-              href={ctaHref}
-              className={cn(
-                buttonVariants({ size: "lg" }),
-                "mt-7 min-h-11 w-full rounded-full px-8 sm:mt-8 sm:w-auto",
-              )}
-            >
-              {copy.cta.label}
-            </Link>
+            <div className="mt-7 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:flex-wrap">
+              <Link
+                href={portfolioHref}
+                data-audience-choice="investor"
+                className={cn(
+                  buttonVariants({ size: "lg" }),
+                  "min-h-11 w-full rounded-full px-8 sm:w-auto",
+                )}
+              >
+                {copy.portfolioCta.label}
+              </Link>
+              <Link
+                href={ctaHref}
+                className={cn(
+                  buttonVariants({ size: "lg", variant: "outline" }),
+                  "min-h-11 w-full rounded-full border-white/45 bg-transparent px-8 text-white hover:bg-white hover:text-asip-ink sm:w-auto",
+                )}
+              >
+                {copy.cta.label}
+              </Link>
+            </div>
           </div>
         </div>
       </div>

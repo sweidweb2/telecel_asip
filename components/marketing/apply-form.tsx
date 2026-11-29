@@ -18,8 +18,10 @@ import type {
 import {
   IntakeConsentFields,
   IntakeFieldLabel,
+  IntakeHoneypotField,
   IntakeSubmitButton,
   IntakeSuccessDialog,
+  useIntakeBotSignals,
 } from "@/components/marketing/intake-form-chrome";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -39,7 +41,6 @@ type ApplyFormProps = {
   locale: Locale;
   labels: ApplyLabels;
   mode: ApplyFormMode;
-  defaultEmail?: string;
 };
 
 const REGISTER_DEFAULTS: InterestRegistrationInput = {
@@ -76,43 +77,24 @@ const APPLY_DEFAULTS: ApplicationInput = {
   commsOptIn: false,
 };
 
-export function ApplyForm({
-  locale,
-  labels,
-  mode,
-  defaultEmail = "",
-}: ApplyFormProps) {
+/** Public founder intake — no account; the visitor types their own email. */
+export function ApplyForm({ locale, labels, mode }: ApplyFormProps) {
   if (mode === "apply") {
-    return (
-      <ApplyIntakeForm
-        locale={locale}
-        labels={labels}
-        defaultEmail={defaultEmail}
-      />
-    );
+    return <ApplyIntakeForm locale={locale} labels={labels} />;
   }
-  return (
-    <RegisterIntakeForm
-      locale={locale}
-      labels={labels}
-      defaultEmail={defaultEmail}
-    />
-  );
+  return <RegisterIntakeForm locale={locale} labels={labels} />;
 }
 
 type IntakeFormProps = {
   locale: Locale;
   labels: ApplyLabels;
-  defaultEmail: string;
 };
 
-function RegisterIntakeForm({
-  locale,
-  labels,
-  defaultEmail,
-}: IntakeFormProps) {
+function RegisterIntakeForm({ locale, labels }: IntakeFormProps) {
   const [isPending, startTransition] = useTransition();
   const [successOpen, setSuccessOpen] = useState(false);
+  const [successMessage, setSuccessMessage] = useState<string | null>(null);
+  const bot = useIntakeBotSignals();
   const {
     register,
     handleSubmit,
@@ -122,20 +104,20 @@ function RegisterIntakeForm({
     formState: { errors },
   } = useForm<InterestRegistrationInput>({
     resolver: zodResolver(interestRegistrationSchemaFor(locale)),
-    defaultValues: { ...REGISTER_DEFAULTS, email: defaultEmail },
+    defaultValues: REGISTER_DEFAULTS,
   });
 
   function onSubmit(values: InterestRegistrationInput) {
     startTransition(async () => {
       try {
-        const result = await submitInterestRegistration({
-          ...values,
-        });
+        const result = await submitInterestRegistration(values, bot.read());
         if (result.status === "error") {
           toast.error(result.message);
           return;
         }
-        reset({ ...REGISTER_DEFAULTS, email: defaultEmail });
+        reset(REGISTER_DEFAULTS);
+        bot.restart();
+        setSuccessMessage(result.updated ? result.message : null);
         setSuccessOpen(true);
       } catch {
         toast.error(
@@ -151,10 +133,11 @@ function RegisterIntakeForm({
   return (
     <>
       <form
-        className="grid gap-4"
+        className="relative grid gap-4"
         onSubmit={handleSubmit(onSubmit)}
         noValidate
       >
+        <IntakeHoneypotField inputRef={bot.honeypotRef} />
         <SharedFields
           labels={labels}
           register={register as unknown as UseFormRegister<FieldValues>}
@@ -178,18 +161,17 @@ function RegisterIntakeForm({
         open={successOpen}
         onOpenChange={setSuccessOpen}
         labels={labels}
+        description={successMessage}
       />
     </>
   );
 }
 
-function ApplyIntakeForm({
-  locale,
-  labels,
-  defaultEmail,
-}: IntakeFormProps) {
+function ApplyIntakeForm({ locale, labels }: IntakeFormProps) {
   const [isPending, startTransition] = useTransition();
   const [successOpen, setSuccessOpen] = useState(false);
+  const [successMessage, setSuccessMessage] = useState<string | null>(null);
+  const bot = useIntakeBotSignals();
   const {
     register,
     handleSubmit,
@@ -199,20 +181,20 @@ function ApplyIntakeForm({
     formState: { errors },
   } = useForm<ApplicationInput>({
     resolver: zodResolver(applicationSchemaFor(locale)),
-    defaultValues: { ...APPLY_DEFAULTS, email: defaultEmail },
+    defaultValues: APPLY_DEFAULTS,
   });
 
   function onSubmit(values: ApplicationInput) {
     startTransition(async () => {
       try {
-        const result = await submitApplication({
-          ...values,
-        });
+        const result = await submitApplication(values, bot.read());
         if (result.status === "error") {
           toast.error(result.message);
           return;
         }
-        reset({ ...APPLY_DEFAULTS, email: defaultEmail });
+        reset(APPLY_DEFAULTS);
+        bot.restart();
+        setSuccessMessage(result.updated ? result.message : null);
         setSuccessOpen(true);
       } catch {
         toast.error(
@@ -228,10 +210,11 @@ function ApplyIntakeForm({
   return (
     <>
       <form
-        className="grid gap-4"
+        className="relative grid gap-4"
         onSubmit={handleSubmit(onSubmit)}
         noValidate
       >
+        <IntakeHoneypotField inputRef={bot.honeypotRef} />
         <SharedFields
           labels={labels}
           register={register as unknown as UseFormRegister<FieldValues>}
@@ -312,6 +295,7 @@ function ApplyIntakeForm({
         open={successOpen}
         onOpenChange={setSuccessOpen}
         labels={labels}
+        description={successMessage}
       />
     </>
   );
@@ -379,9 +363,8 @@ function SharedFields({
             autoComplete="email"
             placeholder={labels.emailPlaceholder}
             aria-invalid={Boolean(err("email"))}
-            readOnly
             disabled={isPending}
-            className="min-h-11 bg-muted"
+            className="min-h-11"
             {...register("email")}
           />
           {err("email") ? (

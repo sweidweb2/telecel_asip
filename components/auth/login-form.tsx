@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useRouter } from "nextjs-toploader/app";
 import { useState, useTransition } from "react";
@@ -26,7 +25,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { CONTACT } from "@/constants/contact";
 import type { Locale } from "@/constants/locales";
-import { authPath, publicPath } from "@/constants/routes";
+import { publicPath } from "@/constants/routes";
 import { loginSchemaFor, type LoginInput } from "@/validations/auth";
 
 export function LoginForm({
@@ -78,12 +77,6 @@ export function LoginForm({
       }
     });
   }
-
-  const signupHref = (() => {
-    const next = searchParams.get("next");
-    const base = authPath(locale, "signup");
-    return next ? `${base}?next=${encodeURIComponent(next)}` : base;
-  })();
 
   return (
     <form className="grid gap-4" onSubmit={handleSubmit(onSubmit)} noValidate>
@@ -176,13 +169,7 @@ export function LoginForm({
         )}
       </Button>
       <p className="text-center text-sm text-muted-foreground">
-        {labels.noAccountPrompt}{" "}
-        <Link
-          href={signupHref}
-          className="text-foreground underline-offset-4 hover:underline"
-        >
-          {labels.signUpLink}
-        </Link>
+        {labels.staffOnlyNote}
       </p>
     </form>
   );

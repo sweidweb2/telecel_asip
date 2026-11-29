@@ -55,6 +55,19 @@ html:has(#founders) {
   scroll-behavior: smooth;
 }
 
+/*
+ * Audience emphasis (set client-side as <html data-audience>). Inset ring
+ * plus an eyebrow marker only — no size change, so no layout shift.
+ */
+html[data-audience="founder"] [data-audience-target="founder"],
+html[data-audience="investor"] [data-audience-target="investor"] {
+  box-shadow: inset 0 0 0 4px var(--asip-coral);
+}
+html[data-audience="founder"] [data-audience-target="investor"],
+html[data-audience="investor"] [data-audience-target="founder"] {
+  filter: saturate(0.85);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .home-v2-live,
   .home-v2-trace,

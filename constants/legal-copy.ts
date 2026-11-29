@@ -9,7 +9,7 @@ const en: LegalCopy = {
     eyebrow: "Legal",
     title: "Terms of Service",
     description:
-      "How visitors and account holders may use the Africa Startup Initiative Program (ASIP) website, accounts, and intake forms.",
+      "How visitors may use the Africa Startup Initiative Program (ASIP) website and its public intake forms.",
     lastUpdated: "Last updated: 9 September 2026",
     notice: "",
     sections: [
@@ -30,20 +30,20 @@ const en: LegalCopy = {
       {
         title: "3. Accounts",
         paragraphs: [
-          "You can create an account with your name, email, and password. Public signup creates a viewer account: you can use signed-in intake forms, not the Editor or Admin panels. Only staff designated by Telecel Group can manage program content and platform operations.",
-          "You must provide accurate information, keep your credentials secure, and not share your account. You are responsible for activity under your account. There is no self-serve password reset on this site, if you cannot sign in, contact the ASIP team using the details in section 8.",
+          "Visitors do not need an account. Register Interest, Apply, investor forms and Contact are open to everyone without signing in. Only staff designated by Telecel Group have accounts; they sign in to manage program content and platform operations.",
+          "Staff must keep their credentials secure and not share their account. There is no self-serve password reset on this site; staff who cannot sign in should contact the ASIP team using the details in section 8.",
           "We may refuse, suspend, or remove access where we reasonably believe these terms have been breached, or where security or program rules require it.",
         ],
       },
       {
         title: "4. Register Interest and Apply",
         paragraphs: [
-          "Register Interest and Apply require a signed-in account. Only one intake path is live at a time, based on the site Applications setting:",
+          "Register Interest and Apply do not require an account. Only one intake path is live at a time, based on the site Applications setting:",
           "When applications are closed, Register Interest is available and Apply redirects to Register Interest. Apply submissions are rejected.",
           "When applications are open, Apply is available and Register Interest redirects to Apply. Interest submissions are rejected.",
           "Register Interest records a short founder and venture profile for updates when the next chapter opens. Apply is the official program intake and asks for additional product, traction, and program-fit detail. Submitting either form does not create a contractual right to join ASIP, receive investment, or obtain any other benefit.",
-          "Interest registrations and applications are separate tables. Registering interest does not become an application when Apply opens. Duplicate submissions for the same email and company name may be rejected.",
-          "You must confirm the consent checkbox before submit. Optional program-update opt-in is separate. We use rate limits to reduce spam; abuse or automated bulk submit may be blocked.",
+          "Interest registrations and applications are separate tables. Registering interest does not become an application when Apply opens. Submitting again with the same email and company (or organisation) updates your existing entry instead of creating a duplicate.",
+          "You must confirm the consent checkbox before submit. Optional program-update opt-in is separate. We use rate limits and automated spam checks to reduce spam; abuse or automated bulk submit may be blocked.",
         ],
       },
       {
@@ -86,25 +86,25 @@ const en: LegalCopy = {
       {
         title: "1. Who we are",
         paragraphs: [
-          "ASIP (Africa Startup Initiative Program) is operated as part of Telecel Group’s programs. This policy covers the public website, viewer accounts, Register Interest and Apply forms, and Contact. Public newsletter signup is not offered in the current phase.",
+          "ASIP (Africa Startup Initiative Program) is operated as part of Telecel Group’s programs. This policy covers the public website, the Register Interest, Apply and investor forms, and Contact. Visitors do not create accounts. Public newsletter signup is not offered in the current phase.",
           `Controller contact for privacy requests: ${CONTACT.email}. Address: ${CONTACT.addressLines.join(" ")}. Phone: ${CONTACT.phone}.`,
         ],
       },
       {
         title: "2. Information we collect",
         paragraphs: [
-          "Account signup: name, email, and password (password is handled by our authentication provider; we do not store it in plain text on the ASIP application tables).",
-          "Register Interest (signed-in, when applications are closed): founder name and role, email, phone, country, optional LinkedIn and website, company name and country, sector, optional short note, required consent, and optional communications opt-in.",
-          "Apply (signed-in, when applications are open): the same profile fields as Register Interest, plus problem and product description, traction, and program fit, with required consent and optional communications opt-in.",
+          "Staff accounts only: name, email, and password for ASIP team members who sign in (passwords are handled by our authentication provider; we do not store them in plain text). There is no public signup.",
+          "Register Interest (no account needed, when applications are closed): founder name and role, email, phone, country, optional LinkedIn and website, company name and country, sector, optional short note, required consent, and optional communications opt-in.",
+          "Apply (no account needed, when applications are open): the same profile fields as Register Interest, plus problem and product description, traction, and program fit, with required consent and optional communications opt-in.",
           "Contact (may be anonymous): inquiry type (founder, partner, media, or general), name, email, phone, subject, and message. No separate consent checkbox is required on Contact beyond these terms and this policy.",
           "Newsletter: there is no public signup UI in the current phase; forced or future subscriptions would use email and required consent only when that feature is turned on.",
-          "Security and operations: limited request metadata such as IP used for short-window rate limiting; and technical data needed to run the site (for example language preference and signed-in session).",
+          "Security and operations: your IP address is used only to rate limit form submissions over a one-hour window. It is stored as a one-way hash (never as the raw address) and dropped once the window passes. We also keep technical data needed to run the site, such as your language preference and, for staff, the signed-in session.",
         ],
       },
       {
         title: "3. How we use information",
         paragraphs: [
-          "We use personal data to operate the site, create and secure accounts, review Register Interest and Apply submissions in the admin dashboard, respond to Contact enquiries, improve and protect the service, and meet legal or security obligations. Program-update opt-in on intake forms is recorded for later contact when that channel is active.",
+          "We use personal data to operate the site, secure staff accounts, review Register Interest and Apply submissions in the admin dashboard, respond to Contact enquiries, improve and protect the service, and meet legal or security obligations. Program-update opt-in on intake forms is recorded for later contact when that channel is active.",
           "Public form submissions are written to our database for ASIP administrators. This site does not currently send automatic confirmation emails to visitors or CRM syncs from those forms. Admins may export inbox data (for example CSV) for program operations.",
           "We do not load third-party marketing or advertising analytics scripts on this site today. If that changes, we will update this policy and, where required, ask for consent.",
         ],
@@ -113,7 +113,7 @@ const en: LegalCopy = {
         title: "4. Cookies and preferences",
         id: "cookies",
         paragraphs: [
-          "This site uses strictly necessary cookies and similar storage: one remembers your language choice (`en` / `fr`), and session cookies keep you signed in when you have an account. We do not set advertising or third-party analytics cookies, so there is currently nothing optional to opt out of here.",
+          "This site uses strictly necessary cookies and similar storage: one remembers your language choice (`en` / `fr`), your browser’s local storage remembers whether you chose the Founder or Investor view (for up to 90 days, on your device only), and session cookies keep ASIP staff signed in. We do not set advertising or third-party analytics cookies, so there is currently nothing optional to opt out of here.",
           "You can clear or block cookies in your browser. Blocking them means the site may not remember your language and you may not stay signed in. If we add non-essential cookies later, we will ask for consent first and describe controls on this page (this section is also linked from “Cookie preferences” in the footer).",
         ],
       },
@@ -121,7 +121,7 @@ const en: LegalCopy = {
         title: "5. Sharing, processors, and retention",
         paragraphs: [
           "We use trusted processors to host and run the product, including our database and authentication provider (Supabase), application hosting, under appropriate agreements. We do not sell your personal data.",
-          "Admin users with authorized access can view and manage intake and contact records inside the dashboard. Viewer accounts cannot access other people’s submissions through the admin UI.",
+          "Admin users with authorized access can view and manage intake and contact records inside the dashboard. Visitors have no account and cannot see anyone’s submissions.",
           "We retain personal data only as long as needed for program administration, security, and legal requirements, then delete or anonymize it where practicable. You can ask us to review retention for your records using the contact details above.",
         ],
       },
@@ -153,7 +153,7 @@ const fr: LegalCopy = {
     eyebrow: "Mentions légales",
     title: "Conditions d’utilisation",
     description:
-      "Comment les visiteurs et les titulaires de compte peuvent utiliser le site du Programme africain d’initiative pour les startups (ASIP), les comptes et les formulaires d’admission.",
+      "Comment les visiteurs peuvent utiliser le site du Programme africain d’initiative pour les startups (ASIP) et ses formulaires d’admission publics.",
     lastUpdated: "Dernière mise à jour : 9 septembre 2026",
     notice: "",
     sections: [
@@ -174,20 +174,20 @@ const fr: LegalCopy = {
       {
         title: "3. Comptes",
         paragraphs: [
-          "Vous pouvez créer un compte avec votre nom, e-mail et mot de passe. L’inscription publique crée un compte viewer : vous pouvez utiliser les formulaires d’admission une fois connecté, pas le tableau de bord admin. Seuls les administrateurs désignés par le Groupe Telecel gèrent le contenu du programme et les boîtes de réception.",
-          "Vous devez fournir des informations exactes, protéger vos identifiants et ne pas partager votre compte. Vous êtes responsable de l’activité sous votre compte. Il n’existe pas de réinitialisation de mot de passe en libre-service sur ce site, si vous ne pouvez pas vous connecter, contactez l’équipe ASIP avec les coordonnées de la section 8.",
+          "Les visiteurs n’ont pas besoin de compte. Manifester votre intérêt, Postuler, les formulaires investisseurs et Contact sont ouverts à tous sans connexion. Seule l’équipe désignée par le Groupe Telecel dispose de comptes pour gérer le contenu du programme et les boîtes de réception.",
+          "L’équipe doit protéger ses identifiants et ne pas partager son compte. Il n’existe pas de réinitialisation de mot de passe en libre-service sur ce site ; un membre de l’équipe qui ne peut pas se connecter contacte l’équipe ASIP avec les coordonnées de la section 8.",
           "Nous pouvons refuser, suspendre ou retirer l’accès lorsque nous estimons raisonnablement que ces conditions ont été enfreintes, ou lorsque la sécurité ou les règles du programme l’exigent.",
         ],
       },
       {
         title: "4. Manifestation d’intérêt et candidature",
         paragraphs: [
-          "Manifester votre intérêt et Postuler exigent un compte connecté. Une seule voie d’admission est active à la fois, selon le réglage Candidatures du site :",
+          "Manifester votre intérêt et Postuler ne nécessitent pas de compte. Une seule voie d’admission est active à la fois, selon le réglage Candidatures du site :",
           "Lorsque les candidatures sont fermées, Manifester votre intérêt est disponible et Postuler redirige vers Manifester votre intérêt. Les envois de candidature sont refusés.",
           "Lorsque les candidatures sont ouvertes, Postuler est disponible et Manifester votre intérêt redirige vers Postuler. Les manifestations d’intérêt sont refusées.",
           "Manifester votre intérêt enregistre un court profil fondateur et entreprise pour les mises à jour à l’ouverture du prochain chapitre. Postuler est l’admission officielle et demande des détails supplémentaires sur le produit, la traction et l’adéquation au programme. L’envoi d’un formulaire ne crée aucun droit contractuel d’intégrer ASIP, de recevoir un investissement ou d’obtenir un autre avantage.",
-          "Les manifestations d’intérêt et les candidatures sont des tables distinctes. Une manifestation d’intérêt ne devient pas une candidature à l’ouverture de Postuler. Les doublons pour le même e-mail et le même nom d’entreprise peuvent être refusés.",
-          "Vous devez cocher la case de consentement avant l’envoi. L’opt-in facultatif aux mises à jour du programme est distinct. Nous utilisons des limites de débit pour réduire le spam ; les abus ou envois automatisés massifs peuvent être bloqués.",
+          "Les manifestations d’intérêt et les candidatures sont des tables distinctes. Une manifestation d’intérêt ne devient pas une candidature à l’ouverture de Postuler. Un nouvel envoi avec le même e-mail et la même entreprise (ou organisation) met à jour votre inscription existante au lieu de créer un doublon.",
+          "Vous devez cocher la case de consentement avant l’envoi. L’opt-in facultatif aux mises à jour du programme est distinct. Nous utilisons des limites de débit et des contrôles anti-spam automatiques pour réduire le spam ; les abus ou envois automatisés massifs peuvent être bloqués.",
         ],
       },
       {
@@ -230,25 +230,25 @@ const fr: LegalCopy = {
       {
         title: "1. Qui nous sommes",
         paragraphs: [
-          "ASIP (Programme africain d’initiative pour les startups) est opéré dans le cadre des programmes du Groupe Telecel. Cette politique couvre le site public, les comptes viewer, les formulaires Manifester votre intérêt et Postuler, et Contact. L’inscription newsletter publique n’est pas proposée dans la phase actuelle.",
+          "ASIP (Programme africain d’initiative pour les startups) est opéré dans le cadre des programmes du Groupe Telecel. Cette politique couvre le site public, les formulaires Manifester votre intérêt, Postuler et investisseurs, et Contact. Les visiteurs ne créent pas de compte. L’inscription newsletter publique n’est pas proposée dans la phase actuelle.",
           `Contact du responsable pour les demandes de confidentialité : ${CONTACT.email}. Adresse : ${CONTACT.addressLines.join(" ")}. Téléphone : ${CONTACT.phone}.`,
         ],
       },
       {
         title: "2. Informations collectées",
         paragraphs: [
-          "Création de compte : nom, e-mail et mot de passe (le mot de passe est géré par notre fournisseur d’authentification ; nous ne le stockons pas en clair dans les tables applicatives ASIP).",
-          "Manifester votre intérêt (connecté, lorsque les candidatures sont fermées) : nom et rôle du fondateur, e-mail, téléphone, pays, LinkedIn et site web facultatifs, nom et pays de l’entreprise, secteur, note courte facultative, consentement obligatoire et opt-in communications facultatif.",
-          "Postuler (connecté, lorsque les candidatures sont ouvertes) : les mêmes champs de profil que Manifester votre intérêt, plus description du problème et du produit, traction et adéquation au programme, avec consentement obligatoire et opt-in communications facultatif.",
+          "Comptes de l’équipe uniquement : nom, e-mail et mot de passe des membres de l’équipe ASIP qui se connectent (les mots de passe sont gérés par notre fournisseur d’authentification ; nous ne les stockons pas en clair). Il n’y a pas d’inscription publique.",
+          "Manifester votre intérêt (sans compte, lorsque les candidatures sont fermées) : nom et rôle du fondateur, e-mail, téléphone, pays, LinkedIn et site web facultatifs, nom et pays de l’entreprise, secteur, note courte facultative, consentement obligatoire et opt-in communications facultatif.",
+          "Postuler (sans compte, lorsque les candidatures sont ouvertes) : les mêmes champs de profil que Manifester votre intérêt, plus description du problème et du produit, traction et adéquation au programme, avec consentement obligatoire et opt-in communications facultatif.",
           "Contact (peut être anonyme) : type de demande (fondateur, partenaire, presse ou générale), nom, e-mail, téléphone, objet et message. Aucune case de consentement séparée n’est exigée sur Contact au-delà des présentes conditions et de cette politique.",
           "Newsletter : il n’y a pas d’interface publique d’inscription dans la phase actuelle ; des abonnements forcés ou futurs utiliseraient e-mail et consentement obligatoire uniquement lorsque cette fonctionnalité sera activée.",
-          "Sécurité et exploitation : métadonnées limitées de requête telles que l’IP pour le rate limiting à court terme ; et données techniques nécessaires au fonctionnement du site (par exemple préférence de langue et session connectée).",
+          "Sécurité et exploitation : votre adresse IP sert uniquement à limiter le nombre d’envois de formulaires sur une heure. Elle est conservée sous forme d’empreinte à sens unique (jamais l’adresse brute) et supprimée à l’issue de cette fenêtre. Nous conservons aussi les données techniques nécessaires au fonctionnement du site, comme votre préférence de langue et, pour l’équipe, la session connectée.",
         ],
       },
       {
         title: "3. Comment nous utilisons les informations",
         paragraphs: [
-          "Nous utilisons les données personnelles pour faire fonctionner le site, créer et sécuriser les comptes, examiner les manifestations d’intérêt et candidatures dans le tableau de bord admin, répondre aux demandes Contact, améliorer et protéger le service, et respecter nos obligations légales ou de sécurité. L’opt-in aux mises à jour du programme sur les formulaires d’admission est enregistré pour un contact ultérieur lorsque ce canal sera actif.",
+          "Nous utilisons les données personnelles pour faire fonctionner le site, sécuriser les comptes de l’équipe, examiner les manifestations d’intérêt et candidatures dans le tableau de bord admin, répondre aux demandes Contact, améliorer et protéger le service, et respecter nos obligations légales ou de sécurité. L’opt-in aux mises à jour du programme sur les formulaires d’admission est enregistré pour un contact ultérieur lorsque ce canal sera actif.",
           "Les envois de formulaires publics sont enregistrés dans notre base pour les administrateurs ASIP. Ce site n’envoie actuellement pas d’e-mails de confirmation automatiques aux visiteurs ni de synchronisation CRM depuis ces formulaires. Les admins peuvent exporter les données de boîte de réception (par exemple CSV) pour les opérations du programme.",
           "Nous ne chargeons aujourd’hui aucun script marketing ou d’analyse publicitaire tiers sur ce site. Si cela change, nous mettrons à jour cette politique et, le cas échéant, demanderons votre consentement.",
         ],
@@ -257,7 +257,7 @@ const fr: LegalCopy = {
         title: "4. Cookies et préférences",
         id: "cookies",
         paragraphs: [
-          "Ce site utilise des cookies et un stockage similaire strictement nécessaires : l’un mémorise votre choix de langue (`en` / `fr`), et des cookies de session vous maintiennent connecté si vous avez un compte. Nous ne déposons aucun cookie publicitaire ni d’analyse tierce, il n’y a donc actuellement rien d’optionnel à refuser ici.",
+          "Ce site utilise des cookies et un stockage similaire strictement nécessaires : l’un mémorise votre choix de langue (`en` / `fr`), le stockage local de votre navigateur retient si vous avez choisi la vue Fondateur ou Investisseur (jusqu’à 90 jours, sur votre appareil uniquement), et des cookies de session maintiennent l’équipe ASIP connectée. Nous ne déposons aucun cookie publicitaire ni d’analyse tierce, il n’y a donc actuellement rien d’optionnel à refuser ici.",
           "Vous pouvez effacer ou bloquer les cookies dans votre navigateur. Les bloquer signifie que le site peut ne pas mémoriser votre langue et que vous pourriez ne pas rester connecté. Si nous ajoutons plus tard des cookies non essentiels, nous demanderons votre consentement au préalable et décrirons les contrôles sur cette page (cette section est aussi liée depuis « Préférences de cookies » dans le pied de page).",
         ],
       },
@@ -265,7 +265,7 @@ const fr: LegalCopy = {
         title: "5. Partage, sous-traitants et conservation",
         paragraphs: [
           "Nous utilisons des prestataires de confiance pour héberger et faire tourner le produit, notamment notre base de données et authentification (Supabase), l’hébergement applicatif, dans le cadre d’accords appropriés. Nous ne vendons pas vos données personnelles.",
-          "Les utilisateurs admin autorisés peuvent consulter et gérer les dossiers d’admission et de contact dans le tableau de bord. Les comptes viewer ne peuvent pas accéder aux dossiers d’autrui via l’interface admin.",
+          "Les utilisateurs admin autorisés peuvent consulter et gérer les dossiers d’admission et de contact dans le tableau de bord. Les visiteurs n’ont pas de compte et ne peuvent voir aucun envoi.",
           "Nous conservons les données personnelles uniquement aussi longtemps que nécessaire à l’administration du programme, à la sécurité et aux exigences légales, puis les supprimons ou anonymisons lorsque c’est possible. Vous pouvez nous demander d’examiner la conservation de vos dossiers avec les coordonnées ci-dessus.",
         ],
       },

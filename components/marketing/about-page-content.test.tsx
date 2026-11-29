@@ -21,9 +21,10 @@ describe("AboutPageContent", () => {
       screen.getAllByText(/Telecel Group Program supporting African founders/i)
         .length,
     ).toBeGreaterThan(0);
+    // Text Pack v2 §17: About primary action is "Explore the journey".
     expect(
-      screen.getAllByRole("link", { name: "Explore the portfolio" }).length,
-    ).toBeGreaterThan(0);
+      screen.getByRole("link", { name: "Explore the journey" }),
+    ).toHaveAttribute("href", "/en/about#journey");
     for (const name of [
       "Backing founders, building for Africa.",
       "Help ambitious founders build stronger companies.",

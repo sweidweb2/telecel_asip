@@ -5,7 +5,6 @@ import {
   e2eSuffix,
   hasE2ECredentials,
   setApplicationsOpenViaSettings,
-  submitLoginForm,
 } from "./helpers";
 
 const REGISTER_SUCCESS = "Thank you - your interest has been registered.";
@@ -13,34 +12,17 @@ const APPLY_SUCCESS = "Thank you - your application has been submitted.";
 
 test.describe.configure({ mode: "serial" });
 
-async function createViewerAndSignIn(
-  page: Page,
-  nextPath: string,
-): Promise<{ email: string; userId: string; password: string }> {
-  const suffix = e2eSuffix();
-  const email = `intake.viewer.${suffix}@example.com`;
-  const password = "Testpass1";
-  const admin = e2eAdminClient();
-  const { data: created, error } = await admin.auth.admin.createUser({
-    email,
-    password,
-    email_confirm: true,
-    user_metadata: { full_name: "Intake Viewer" },
-    app_metadata: { app_role: "viewer" },
-  });
-  if (error) throw error;
-  if (!created.user?.id) throw new Error("Viewer create returned no user id");
-
+/**
+ * Intake is public: visit as an anonymous visitor (no cookies). The server
+ * drops submissions made in under 2 seconds as bots, so wait before submit.
+ */
+async function openAnonymously(page: Page, path: string) {
   await page.context().clearCookies();
-  await page.goto(`/en/login?next=${encodeURIComponent(nextPath)}`);
-  await page.getByLabel("Email").fill(email);
-  await page.getByLabel("Password", { exact: true }).fill(password);
-  await submitLoginForm(page);
-  await expect(page).toHaveURL(new RegExp(nextPath.replace(/\//g, "\\/")), {
-    timeout: 20_000,
-  });
+  await page.goto(path);
+}
 
-  return { email, userId: created.user.id, password };
+async function waitPastBotTimer(page: Page) {
+  await page.waitForTimeout(2_200);
 }
 
 test.describe("apply and register-interest", { tag: "@writes" }, () => {
@@ -51,7 +33,7 @@ test.describe("apply and register-interest", { tag: "@writes" }, () => {
     );
   });
 
-  test("anonymous visitors see a sign-in gate on register-interest when closed", async ({
+  test("anonymous visitors get the open form on register-interest when closed", async ({
     page,
   }) => {
     test.setTimeout(90_000);
@@ -66,17 +48,11 @@ test.describe("apply and register-interest", { tag: "@writes" }, () => {
 
     try {
       await setApplicationsOpenViaSettings(page, false);
-      await page.context().clearCookies();
-      await page.goto("/en/register-interest");
-      await expect(
-        page.getByRole("heading", { name: /Sign in to register interest/i }),
-      ).toBeVisible();
-      await expect(
-        page.getByRole("link", { name: "Sign in" }).or(
-          page.getByRole("button", { name: "Sign in" }),
-        ),
-      ).toBeVisible();
-      await expect(page.locator("#intake-fullName")).toHaveCount(0);
+      await openAnonymously(page, "/en/register-interest");
+      await expect(page.locator("#intake-fullName")).toBeVisible();
+      await expect(page.getByRole("tab", { name: "I’m a Founder" })).toBeVisible();
+      await expect(page.getByRole("tab", { name: "I’m an Investor" })).toBeVisible();
+      await expect(page.getByText(/sign in/i)).toHaveCount(0);
     } finally {
       await admin
         .from("site_settings")
@@ -96,8 +72,7 @@ test.describe("apply and register-interest", { tag: "@writes" }, () => {
     const suffix = e2eSuffix();
     const company = `E2E Register Co ${suffix}`;
     const admin = e2eAdminClient();
-    let userId = "";
-    let email = "";
+    const email = `intake.register.${suffix}@example.com`;
 
     const { data: before } = await admin
       .from("site_settings")
@@ -109,12 +84,7 @@ test.describe("apply and register-interest", { tag: "@writes" }, () => {
 
     try {
       await setApplicationsOpenViaSettings(page, false);
-      const viewer = await createViewerAndSignIn(
-        page,
-        "/en/register-interest",
-      );
-      userId = viewer.userId;
-      email = viewer.email;
+      await openAnonymously(page, "/en/register-interest");
 
       await page.locator("#intake-fullName").fill("Register E2E");
       await page.locator("#intake-role").fill("Founder");
@@ -126,7 +96,9 @@ test.describe("apply and register-interest", { tag: "@writes" }, () => {
       await page.locator("#intake-sector").fill("Fintech");
       await page
         .getByRole("checkbox", { name: /I agree that ASIP may store/i })
-        .click();      await page.getByRole("button", { name: "Submit interest" }).click();
+        .click();
+      await waitPastBotTimer(page);
+      await page.getByRole("button", { name: "Register interest" }).click();
       await expect(
         page.getByRole("heading", { name: "Thank you" }),
       ).toBeVisible({ timeout: 20_000 });
@@ -139,10 +111,7 @@ test.describe("apply and register-interest", { tag: "@writes" }, () => {
       if (error) throw error;
       expect(count).toBe(1);
     } finally {
-      if (email) {
-        await admin.from("interest_registrations").delete().eq("email", email);
-      }
-      if (userId) await admin.auth.admin.deleteUser(userId);
+      await admin.from("interest_registrations").delete().eq("email", email);
       await admin
         .from("site_settings")
         .update({
@@ -161,8 +130,7 @@ test.describe("apply and register-interest", { tag: "@writes" }, () => {
     const suffix = e2eSuffix();
     const company = `E2E Apply Co ${suffix}`;
     const admin = e2eAdminClient();
-    let userId = "";
-    let email = "";
+    const email = `intake.apply.${suffix}@example.com`;
 
     const { data: before } = await admin
       .from("site_settings")
@@ -174,9 +142,7 @@ test.describe("apply and register-interest", { tag: "@writes" }, () => {
 
     try {
       await setApplicationsOpenViaSettings(page, true);
-      const viewer = await createViewerAndSignIn(page, "/en/apply");
-      userId = viewer.userId;
-      email = viewer.email;
+      await openAnonymously(page, "/en/apply");
 
       await page.locator("#intake-fullName").fill("Apply E2E");
       await page.locator("#intake-role").fill("CEO");
@@ -201,7 +167,9 @@ test.describe("apply and register-interest", { tag: "@writes" }, () => {
         );
       await page
         .getByRole("checkbox", { name: /I agree that ASIP may store/i })
-        .click();      await page.getByRole("button", { name: "Submit application" }).click();
+        .click();
+      await waitPastBotTimer(page);
+      await page.getByRole("button", { name: "Submit application" }).click();
       await expect(
         page.getByRole("heading", { name: "Thank you" }),
       ).toBeVisible({ timeout: 20_000 });
@@ -217,10 +185,7 @@ test.describe("apply and register-interest", { tag: "@writes" }, () => {
       expect(row?.linkedin).toBeNull();
       expect(row?.website).toBeNull();
     } finally {
-      if (email) {
-        await admin.from("applications").delete().eq("email", email);
-      }
-      if (userId) await admin.auth.admin.deleteUser(userId);
+      await admin.from("applications").delete().eq("email", email);
       await admin
         .from("site_settings")
         .update({

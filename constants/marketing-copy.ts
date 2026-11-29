@@ -31,7 +31,7 @@ const en: MarketingCopy = {
     sectionTitle: "Origin, purpose and the journey",
     sectionDescription: "",
     cards: [],
-    cta: { slug: "founders", label: "Explore the portfolio" },
+    cta: { slug: "about", hash: "journey", label: "Explore the journey" },
     ctaSection: {
       title: "Meet the people building what comes next.",
       description: "",
@@ -151,12 +151,12 @@ const en: MarketingCopy = {
     sectionTitle: "",
     sectionDescription: "",
     cards: [],
-    cta: { slug: "contact", label: "Founder inquiry" },
+    cta: { slug: "contact", label: "Founder enquiry" },
     ctaSection: {
       title: "Start with the right conversation.",
       description: "Eligibility, cohort status, applications or founder support.",
       slug: "contact",
-      label: "Founder inquiry",
+      label: "Founder enquiry",
     },
   },
   apply: {
@@ -175,12 +175,12 @@ const en: MarketingCopy = {
       { title: "5. Final selection", description: "Selected founders receive written program terms, timetable and participation requirements." },
       { title: "6. Onboarding", description: "The program begins with clear goals, baseline priorities and a structured support plan." },
     ],
-    cta: { slug: "contact", label: "Founder inquiry" },
+    cta: { slug: "contact", label: "Founder enquiry" },
     ctaSection: {
       title: "Start with the right conversation.",
       description: "Eligibility, cohort status, applications or founder support.",
       slug: "contact",
-      label: "Founder inquiry",
+      label: "Founder enquiry",
     },
   },
   faq: {
@@ -208,7 +208,7 @@ const en: MarketingCopy = {
     tabs: [
       {
         id: "programme",
-        label: "Program",
+        label: "Programme",
         items: [
           { title: "What is ASIP?", description: FAQ_EN.what },
           { title: "What is “Building the AI Advantage”?", description: FAQ_EN.ai },
@@ -270,7 +270,7 @@ const fr: MarketingCopy = {
     sectionTitle: "Origine, raison d’être et parcours",
     sectionDescription: "",
     cards: [],
-    cta: { slug: "founders", label: "Explorer le portefeuille" },
+    cta: { slug: "about", hash: "journey", label: "Explorer le parcours" },
     ctaSection: {
       title: "Rencontrez ceux qui construisent la suite.",
       description: "",

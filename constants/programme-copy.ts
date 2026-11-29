@@ -10,7 +10,7 @@ import type { ProgrammePageCopy } from "@/types/marketing-page";
  */
 const en: ProgrammePageCopy = {
   hero: {
-    eyebrow: "The program",
+    eyebrow: "The programme",
     title: "Build the company, not just the pitch.",
     description:
       "ASIP helps ambitious technology founders strengthen the fundamentals behind growth: product, strategy, market understanding, commercial readiness, investor readiness and the relationships that can open the next door.",

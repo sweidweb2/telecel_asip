@@ -61,7 +61,7 @@ test("alumni stays out of the primary navigation while on HOLD", async ({ page }
 test("hero routes jump to the founder and investor pathways", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto("/en");
-  await page.getByRole("link", { name: "I'm an Investor" }).first().click();
+  await page.getByRole("link", { name: "I’m an Investor" }).first().click();
   await expect(page).toHaveURL(/#investors$/);
   await expect(page.locator("#investors")).toBeInViewport();
 });

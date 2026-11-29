@@ -2,13 +2,6 @@ import type { Locale } from "@/constants/locales";
 
 export type ApplyFormMode = "register" | "apply";
 
-export type ApplyAuthGateLabels = {
-  title: string;
-  description: string;
-  signInLabel: string;
-  signUpLabel: string;
-};
-
 export type ApplyLabels = {
   formTitle: string;
   formDescription: string;
@@ -96,8 +89,8 @@ const EN_REGISTER: ApplyLabels = {
   fitHint: "",
   consentLabel:
     "I agree that ASIP may store and use this information to contact me about the program.",
-  commsLabel: "Send me program updates by email.",
-  submitLabel: "Submit interest",
+  commsLabel: "Send me programme updates by email.",
+  submitLabel: "Register interest",
   submittingLabel: "Submitting…",
   successToast: "Thank you. Your interest has been registered.",
   successTitle: "Thank you",
@@ -142,12 +135,12 @@ const EN_APPLY: ApplyLabels = {
   tractionPlaceholder:
     "Users, revenue, funding, pilots, or other proof points.",
   tractionHint: "20 to 2000 characters",
-  fitLabel: "Program fit",
+  fitLabel: "Programme fit",
   fitPlaceholder: "Growth needs and why ASIP now.",
   fitHint: "20 to 2000 characters",
   consentLabel:
     "I agree that ASIP may store and use this information to review my application.",
-  commsLabel: "Send me program updates by email.",
+  commsLabel: "Send me programme updates by email.",
   submitLabel: "Submit application",
   submittingLabel: "Submitting…",
   successToast: "Thank you. Your application has been submitted.",
@@ -198,7 +191,7 @@ const FR_REGISTER: ApplyLabels = {
   consentLabel:
     "J’accepte qu’ASIP conserve et utilise ces informations pour me contacter au sujet du programme.",
   commsLabel: "Recevoir des mises à jour du programme par e-mail.",
-  submitLabel: "Envoyer",
+  submitLabel: "Manifester votre intérêt",
   submittingLabel: "Envoi…",
   successToast: "Merci. Votre intérêt a bien été enregistré.",
   successTitle: "Merci",
@@ -266,62 +259,4 @@ export function applyLabelsFor(
     return mode === "apply" ? FR_APPLY : FR_REGISTER;
   }
   return mode === "apply" ? EN_APPLY : EN_REGISTER;
-}
-
-/** Shown when a signed-in non-startup (e.g. staff) hits founder intake. */
-export function applyStartupOnlyLabelsFor(locale: Locale): {
-  title: string;
-  description: string;
-} {
-  if (locale === "fr") {
-    return {
-      title: "Compte startup requis",
-      description:
-        "Seuls les comptes startup peuvent utiliser ce formulaire. Les comptes staff doivent utiliser le tableau de bord.",
-    };
-  }
-  return {
-    title: "Startup account required",
-    description:
-      "Only startup accounts can use this form. Staff accounts should use the dashboard instead.",
-  };
-}
-
-export function applyAuthGateLabelsFor(
-  locale: Locale,
-  mode: ApplyFormMode = "register",
-): ApplyAuthGateLabels {
-  if (locale === "fr") {
-    return mode === "apply"
-      ? {
-          title: "Connexion requise pour candidater",
-          description:
-            "Créez un compte viewer ou connectez-vous, puis renvoyez votre candidature ASIP.",
-          signInLabel: "Se connecter",
-          signUpLabel: "Créer un compte",
-        }
-      : {
-          title: "Connexion requise pour manifester votre intérêt",
-          description:
-            "Créez un compte viewer ou connectez-vous, puis envoyez votre profil à l’équipe ASIP.",
-          signInLabel: "Se connecter",
-          signUpLabel: "Créer un compte",
-        };
-  }
-
-  return mode === "apply"
-    ? {
-        title: "Sign in to apply",
-        description:
-          "Create a viewer account or sign in, then submit your ASIP application.",
-        signInLabel: "Sign in",
-        signUpLabel: "Create account",
-      }
-    : {
-        title: "Sign in to register interest",
-        description:
-          "Create a viewer account or sign in, then share your profile with the ASIP team.",
-        signInLabel: "Sign in",
-        signUpLabel: "Create account",
-      };
 }

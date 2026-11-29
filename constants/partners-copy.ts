@@ -7,14 +7,17 @@ const en: PartnersPageCopy = {
     titleLead: "Find the founders.",
     titleAccent: "Understand the opportunity.",
     description:
-      "Explore the portfolio, sectors and markets represented across ASIP, follow current and upcoming program activity, and speak with us about relevant investment, technology and commercial collaboration.",
+      "Explore the portfolio, sectors and markets represented across ASIP, follow current and upcoming programme activity, and speak with us about relevant investment, technology and commercial collaboration.",
+    portfolioCta: { slug: "founders", label: "Explore the portfolio" },
     cta: { slug: "contact", label: "Discuss collaboration" },
     proof: ["Investors", "Technology partners", "Corporates", "Mentors"],
   },
   proposition: {
     title: "Built for informed engagement.",
     description:
-      "Start with the companies, sectors and markets. Then go deeper into verified founder outcomes, current program activity and relevant introductions where founder consent and fit allow.",
+      "Start with the companies, sectors and markets. Then go deeper into verified founder outcomes, current programme activity and relevant introductions where founder consent and fit allow.",
+    primaryCta: { slug: "founders", label: "View founder portfolio" },
+    secondaryCta: { slug: "insights", label: "See current activity" },
   },
   types: {
     title: "Partner contribution model",
@@ -54,6 +57,7 @@ const fr: PartnersPageCopy = {
     titleAccent: "Comprenez l’opportunité.",
     description:
       "Explorez le portefeuille, les secteurs et les marchés représentés dans ASIP, suivez l’activité en cours et à venir du programme, et échangez avec nous sur les collaborations d’investissement, technologiques et commerciales pertinentes.",
+    portfolioCta: { slug: "founders", label: "Explorer le portefeuille" },
     cta: { slug: "contact", label: "Discuter d’une collaboration" },
     proof: ["Investisseurs", "Partenaires technologiques", "Entreprises", "Mentors"],
   },
@@ -61,6 +65,8 @@ const fr: PartnersPageCopy = {
     title: "Conçu pour un engagement éclairé.",
     description:
       "Commencez par les entreprises, les secteurs et les marchés. Allez ensuite plus loin avec les résultats vérifiés des fondateurs, l’activité en cours du programme et des mises en relation pertinentes, lorsque le consentement des fondateurs et l’adéquation le permettent.",
+    primaryCta: { slug: "founders", label: "Voir le portefeuille des fondateurs" },
+    secondaryCta: { slug: "insights", label: "Voir l’activité en cours" },
   },
   types: {
     title: "Modèle de contribution des partenaires",

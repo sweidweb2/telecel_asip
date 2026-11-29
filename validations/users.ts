@@ -23,8 +23,16 @@ export const USER_PAGE_SIZE = 10;
 /** Roles an admin may assign on create/update. */
 export const ADMIN_ASSIGNABLE_ROLES = ["admin", "editor", "viewer"] as const;
 
-/** Roles an editor may assign on create/update (never admin). */
+/** Roles an editor may assign on update (never admin). */
 export const EDITOR_ASSIGNABLE_ROLES = ["editor", "viewer"] as const;
+
+/**
+ * Roles a new account may get. Only staff can sign in, so new `viewer`
+ * accounts are never created. Update keeps `viewer` so legacy rows stay
+ * editable (and can be promoted to editor).
+ */
+export const ADMIN_CREATABLE_ROLES = ["admin", "editor"] as const;
+export const EDITOR_CREATABLE_ROLES = ["editor"] as const;
 
 export const USER_FULL_NAME_MIN = 2;
 export const USER_FULL_NAME_MAX = 80;
@@ -136,6 +144,14 @@ export function assignableRolesForActor(
   return actorRole === "admin"
     ? ADMIN_ASSIGNABLE_ROLES
     : EDITOR_ASSIGNABLE_ROLES;
+}
+
+export function creatableRolesForActor(
+  actorRole: "admin" | "editor",
+): readonly UserRole[] {
+  return actorRole === "admin"
+    ? ADMIN_CREATABLE_ROLES
+    : EDITOR_CREATABLE_ROLES;
 }
 
 export function defaultRoleForActor(actorRole: "admin" | "editor"): UserRole {
