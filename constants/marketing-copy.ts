@@ -257,7 +257,7 @@ const FAQ_FR = {
   telecel: "Le Groupe Telecel apporte le soutien du programme et l’accès à un contexte de marché, une expertise et des relations pertinentes. L’appui concret varie selon la cohorte et les besoins des fondateurs.",
   investors: "Oui. Les profils publics des fondateurs peuvent être consultés sur le site. Les mises en relation ou les informations non publiques dépendent du consentement des fondateurs, de la confidentialité et du processus applicable.",
   organisations: "Les organisations peuvent contribuer par la technologie, l’expertise, l’accès aux marchés, des pilotes, une collaboration commerciale, un dialogue d’investissement, la visibilité des fondateurs ou d’autres rôles pertinents dans l’écosystème.",
-  impact: "Les affirmations publiques importantes sont vérifiées auprès d’une source nommée, d’une période de référence et d’un responsable avant publication. Les indicateurs qui ne peuvent pas être étayés ne sont pas publiés.",
+  impact: "Nous ne publions que des résultats vérifiés.",
 } as const;
 
 const fr: MarketingCopy = {
