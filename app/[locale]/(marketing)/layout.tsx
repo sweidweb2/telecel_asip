@@ -9,6 +9,8 @@ import { footerLabelsFor } from "@/components/layout/site-footer-labels";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { navLabelsFor } from "@/components/layout/site-nav-labels";
 import { SiteNavbar } from "@/components/layout/site-navbar";
+import { partnersCopyFor } from "@/constants/partners-copy";
+import { publicPath } from "@/constants/routes";
 import { getCurrentUserProfile } from "@/data/users";
 import { getOpenApplications } from "@/data/settings";
 import { localeFromParams } from "@/lib/i18n/locale-params";
@@ -42,6 +44,14 @@ export default async function MarketingLayout({
   const portalCta = portalCtaFor(profile, locale);
   const staffProfile = portalCta ? profile : null;
   navLabels.apply = primaryCta;
+  // Investors get the Partners route label instead of founder registration.
+  if (!portalCta) {
+    const discuss = partnersCopyFor(locale).hero.cta;
+    navLabels.investorApply = {
+      href: publicPath(locale, discuss.slug),
+      label: discuss.label,
+    };
+  }
   footerLabels.apply = primaryCta;
 
   return (

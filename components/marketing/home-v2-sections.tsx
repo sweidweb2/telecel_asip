@@ -5,6 +5,7 @@ import type { ReactNode } from "react";
 
 import "./home-v2.css";
 
+import { RoleCtaRow } from "@/components/marketing/audience/role-cta-row";
 import { LOGO_SPECTRUM } from "@/components/marketing/brand-accents";
 import {
   CoralCtaLink,
@@ -45,8 +46,6 @@ const headingClass =
 /* -------------------------------------------------------------------------- */
 /* 02 · 2026 AI Advantage                                                      */
 /* -------------------------------------------------------------------------- */
-
-const SIGNAL_COLOURS = ["bg-asip-magenta", "bg-asip-sky", "bg-brand-mid"] as const;
 
 export function HomeAiAdvantageSection({
   locale,
@@ -93,18 +92,14 @@ export function HomeAiAdvantageSection({
             {open ? copy.statusOpen : copy.statusClosed}
           </p>
 
-          <MarketingCtaRow className="mt-8 gap-3.5 sm:flex-wrap">
-            <CoralCtaLink href={href(locale, copy.founderCta)} className="group min-h-12">
-              {copy.founderCta.label}
-              <ArrowRight aria-hidden className="size-4 transition-transform group-hover:translate-x-0.5" />
-            </CoralCtaLink>
-            <OutlineCtaLink href={href(locale, copy.investorCta)} className="min-h-12 border-asip-ink/25">
-              {copy.investorCta.label}
-            </OutlineCtaLink>
-          </MarketingCtaRow>
+          <RoleCtaRow
+            className="mt-8"
+            founder={{ href: href(locale, copy.founderCta), label: copy.founderCta.label }}
+            investor={{ href: href(locale, copy.investorCta), label: copy.investorCta.label }}
+          />
         </div>
 
-        {/* Real founder photo with a restrained system/data layer on top. */}
+        {/* Real founder photo. */}
         <div className="relative lg:col-span-6">
           {/* Desktop: landscape and height-capped so the photo never outgrows the copy column. */}
           <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] sm:aspect-[5/4] lg:aspect-[4/3] lg:max-h-[28rem]">
@@ -118,34 +113,6 @@ export function HomeAiAdvantageSection({
             />
             <div className="absolute inset-0 bg-[linear-gradient(to_top,color-mix(in_srgb,var(--asip-ink)_92%,transparent)_0%,color-mix(in_srgb,var(--asip-ink)_40%,transparent)_55%,transparent_100%)]" />
 
-            <div
-              aria-label={copy.panelLabel}
-              className="absolute inset-x-4 bottom-4 rounded-2xl border border-white/15 bg-asip-ink/80 p-5 text-white backdrop-blur-md sm:inset-x-6 sm:bottom-6 sm:p-6"
-            >
-              <p className="font-mono text-xs tracking-[0.16em] text-white/55 uppercase">
-                {copy.panelLabel}
-              </p>
-              <ul className="mt-4 space-y-4">
-                {copy.signals.map((signal, index) => (
-                  <li key={signal.id}>
-                    <div className="flex items-baseline justify-between gap-4">
-                      <span className="font-heading text-base font-semibold">{signal.label}</span>
-                      {signal.detail ? (
-                        <span className="hidden text-right text-xs text-white/60 sm:block">
-                          {signal.detail}
-                        </span>
-                      ) : null}
-                    </div>
-                    <span aria-hidden className="mt-2 block h-1 overflow-hidden rounded-full bg-white/10">
-                      <span
-                        className={cn("home-v2-trace block h-full rounded-full", SIGNAL_COLOURS[index % 3])}
-                        style={{ animationDelay: `${index * 180}ms` }}
-                      />
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </div>
           </div>
         </div>
       </div>
@@ -254,22 +221,6 @@ export function HomePathwaysSection({
           <p className="mt-6 max-w-lg text-lg leading-8 text-asip-ink/80">
             {founder.description}
           </p>
-
-          <ol className="mt-8 flex flex-wrap items-center gap-x-2 gap-y-2 font-heading text-sm font-semibold">
-            {founder.steps.map((step, index) => (
-              <li key={step} className="flex items-center gap-2">
-                <span className="rounded-full bg-asip-ink/[0.08] px-3 py-1.5">
-                  {step}
-                </span>
-                {index < founder.steps.length - 1 ? (
-                  <ArrowRight
-                    aria-hidden
-                    className="size-3.5 text-asip-ink/45"
-                  />
-                ) : null}
-              </li>
-            ))}
-          </ol>
 
           <MarketingCtaRow className="mt-10 gap-3.5 sm:flex-wrap">
             <CoralCtaLink
@@ -546,8 +497,6 @@ export function HomeImpactBand({ locale, copy }: { locale: Locale; copy: HomeV2C
 /* 09 · Ecosystem — contribution before logos                                 */
 /* -------------------------------------------------------------------------- */
 
-const VALUE_COLOURS = ["text-asip-sky", "text-asip-magenta", "text-brand-mid", "text-asip-coral", "text-[#b89a00]"] as const;
-
 export function HomeEcosystemValueSection({ locale, copy }: { locale: Locale; copy: HomeV2Copy["ecosystem"] }) {
   return (
     <section aria-labelledby="home-ecosystem-title" className="bg-[#f7f5f0] px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-28">
@@ -559,23 +508,6 @@ export function HomeEcosystemValueSection({ locale, copy }: { locale: Locale; co
           </h2>
           <p className="mt-6 max-w-2xl text-lg leading-8 text-asip-ink/75">{copy.description}</p>
         </div>
-
-        <ol className="mt-12 divide-y divide-asip-ink/10 border-y border-asip-ink/10">
-          {copy.values.map((value, index) => (
-            <li
-              key={value.id}
-              className="group grid gap-2 py-6 transition-colors sm:grid-cols-12 sm:items-baseline sm:gap-6"
-            >
-              <span className={cn("font-mono text-sm sm:col-span-1", VALUE_COLOURS[index % 5])}>
-                0{index + 1}
-              </span>
-              <span className="font-heading text-2xl font-semibold tracking-tight sm:col-span-4 sm:text-3xl">
-                {value.title}
-              </span>
-              <span className="text-base leading-7 text-asip-ink/70 sm:col-span-7">{value.description}</span>
-            </li>
-          ))}
-        </ol>
 
         <OutlineCtaLink href={href(locale, copy.cta)} className="mt-10 min-h-12 border-asip-ink/25">
           {copy.cta.label}
@@ -611,18 +543,13 @@ export function HomeClosingSection({
           {copy.title}
         </h2>
         <p className="mt-6 text-xl text-white/70">{copy.description}</p>
-        <MarketingCtaRow className="mt-10 gap-3.5 sm:flex-wrap">
-          <CoralCtaLink href={intake.href} className={cn("group min-h-14 px-9 text-lg", coralCtaOnDarkClassName)}>
-            {intake.label}
-            <ArrowRight aria-hidden className="size-5 transition-transform group-hover:translate-x-0.5" />
-          </CoralCtaLink>
-          <OutlineCtaLink
-            href={href(locale, copy.investorCta)}
-            className="min-h-14 border-white/45 bg-transparent px-9 text-lg text-white hover:bg-white hover:text-asip-ink"
-          >
-            {copy.investorCta.label}
-          </OutlineCtaLink>
-        </MarketingCtaRow>
+        <RoleCtaRow
+          className="mt-10"
+          onDark
+          large
+          founder={{ href: intake.href, label: intake.label }}
+          investor={{ href: href(locale, copy.investorCta), label: copy.investorCta.label }}
+        />
       </div>
     </section>
   );

@@ -16,6 +16,7 @@ import {
   type NavEntry,
   type SiteNavLabels,
 } from "@/components/layout/site-nav-labels";
+import { useOptionalAudience } from "@/components/marketing/audience/audience-provider";
 import { LanguageToggle } from "@/components/layout/language-toggle";
 import { SiteAccountMenu } from "@/components/layout/site-account-menu";
 import { SpectrumLine } from "@/components/marketing/brand-accents";
@@ -77,6 +78,12 @@ export function SiteNavbar({
   const [open, setOpen] = useState(false);
   const homeHref = publicPath(locale, "");
   const isSignedIn = Boolean(accountEmail);
+  const audienceRole = useOptionalAudience()?.role;
+  // Investors see the collaboration route; everyone else keeps Register interest.
+  const headerCta =
+    audienceRole === "investor" && labels.investorApply
+      ? labels.investorApply
+      : labels.apply;
 
   const desktopLinkClass = (active: boolean) =>
     cn(
@@ -167,13 +174,13 @@ export function SiteNavbar({
             {labels.masthead}
           </p>
           <Link
-            href={labels.apply.href}
+            href={headerCta.href}
             className={cn(
               buttonVariants({ size: "sm" }),
               "min-h-10 shrink-0 gap-2 whitespace-nowrap px-4",
             )}
           >
-            {labels.apply.label}
+            {headerCta.label}
             <ArrowUpRight className="size-4 shrink-0" aria-hidden />
           </Link>
           {isSignedIn && accountEmail ? (
@@ -311,14 +318,14 @@ export function SiteNavbar({
                   </>
                 ) : null}
                 <Link
-                  href={labels.apply.href}
+                  href={headerCta.href}
                   onClick={() => setOpen(false)}
                   className={cn(
                     buttonVariants({ size: "lg" }),
                     "mt-2 w-full shrink-0 gap-2 rounded-full",
                   )}
                 >
-                  {labels.apply.label}
+                  {headerCta.label}
                   <ArrowUpRight className="size-4" aria-hidden />
                 </Link>
               </nav>

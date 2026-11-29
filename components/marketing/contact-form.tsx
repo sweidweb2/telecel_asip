@@ -8,6 +8,7 @@ import { toast } from "sonner";
 
 import { submitContactMessage } from "@/actions/submit-contact-message";
 import type { ContactLabels } from "@/components/marketing/contact-labels";
+import { useOptionalAudience } from "@/components/marketing/audience/audience-provider";
 import { ContactRoutePicker } from "@/components/marketing/contact-route-picker";
 import { Button } from "@/components/ui/button";
 import {
@@ -47,9 +48,18 @@ type ContactFormProps = {
 export function ContactForm({ locale, labels }: ContactFormProps) {
   const [isPending, startTransition] = useTransition();
   const [successOpen, setSuccessOpen] = useState(false);
-  const [enquiryType, setEnquiryType] = useState<ContactEnquiryType>(
-    DEFAULT_CONTACT_ENQUIRY_TYPE,
+  const audienceRole = useOptionalAudience()?.role ?? null;
+  // Route follows the stored audience until the visitor picks one themselves.
+  const [pickedType, setEnquiryType] = useState<ContactEnquiryType | null>(
+    null,
   );
+  const enquiryType: ContactEnquiryType =
+    pickedType ??
+    (audienceRole === "founder"
+      ? "founder"
+      : audienceRole === "investor"
+        ? "partner"
+        : DEFAULT_CONTACT_ENQUIRY_TYPE);
 
   const {
     register,

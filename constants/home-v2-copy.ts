@@ -28,9 +28,6 @@ export type HomeV2Copy = {
     statusOpen: string;
     founderCta: Cta;
     investorCta: Cta;
-    /** Short practical signals shown in the data panel. */
-    signals: { id: string; label: string; detail: string }[];
-    panelLabel: string;
   };
   /**
    * Module 03 proof strip (Text Pack v2 / Telecel ASIP Story 4). Values are
@@ -43,7 +40,6 @@ export type HomeV2Copy = {
     title: string;
     description: string;
     cta: Cta;
-    steps: string[];
   };
   investor: {
     eyebrow: string;
@@ -84,7 +80,6 @@ export type HomeV2Copy = {
     title: string;
     description: string;
     cta: Cta;
-    values: { id: string; title: string; description: string }[];
   };
   latest: {
     eyebrow: string;
@@ -130,13 +125,6 @@ const en: HomeV2Copy = {
       "Applications are open. If you are building a technology-led solution for African markets and the published cohort criteria fit your company, we want to hear from you.",
     founderCta: { slug: "programme", label: "Explore the AI Next Cohort" },
     investorCta: { slug: "insights", label: "See 2026 activity" },
-    // Panel repeats only the pack's own words (Module 02 + Programme title).
-    panelLabel: "AI that earns its place",
-    signals: [
-      { id: "products", label: "Better products", detail: "" },
-      { id: "productivity", label: "Improved productivity", detail: "" },
-      { id: "advantage", label: "Measurable advantage", detail: "" },
-    ],
   },
   proof: {
     label: "ASIP in numbers",
@@ -153,7 +141,6 @@ const en: HomeV2Copy = {
     description:
       "See what ASIP offers, how the founder journey works, what the 2026 AI direction means and how to register for the next cohort.",
     cta: { slug: "programme", label: "Explore the founder journey" },
-    steps: ["Discover", "Build", "Test", "Accelerate", "Scale"],
   },
   investor: {
     eyebrow: "For investors",
@@ -204,13 +191,6 @@ const en: HomeV2Copy = {
     description:
       "Technology, capital, market access, mentorship and commercial pathways, brought together around founder progress.",
     cta: { slug: "partners", label: "See the ecosystem" },
-    values: [
-      { id: "technology", title: "Technology", description: "Technical expertise, tools and platforms where available." },
-      { id: "capital", title: "Capital", description: "Portfolio discovery and investment-readiness dialogue." },
-      { id: "markets", title: "Markets", description: "Sharper understanding of customers, sectors and regulation." },
-      { id: "mentorship", title: "Mentorship", description: "Operating experience founders can apply immediately." },
-      { id: "commercial", title: "Commercial access", description: "Pilots, customers and partnerships where there is genuine fit." },
-    ],
   },
   latest: {
     eyebrow: "Insights",
@@ -256,12 +236,6 @@ const fr: HomeV2Copy = {
       "Les candidatures sont ouvertes. Si vous développez une solution technologique pour les marchés africains et que les critères publiés de la cohorte correspondent à votre entreprise, nous voulons vous entendre.",
     founderCta: { slug: "programme", label: "Découvrir la cohorte IA" },
     investorCta: { slug: "insights", label: "Voir l’activité 2026" },
-    panelLabel: "Une IA qui fait ses preuves",
-    signals: [
-      { id: "products", label: "De meilleurs produits", detail: "" },
-      { id: "productivity", label: "Une productivité améliorée", detail: "" },
-      { id: "advantage", label: "Un avantage mesurable", detail: "" },
-    ],
   },
   proof: {
     label: "ASIP en chiffres",
@@ -278,7 +252,6 @@ const fr: HomeV2Copy = {
     description:
       "Découvrez ce qu’offre ASIP, le parcours fondateur, l’orientation IA 2026 et comment vous inscrire pour la prochaine cohorte.",
     cta: { slug: "programme", label: "Découvrir le parcours fondateur" },
-    steps: ["Découvrir", "Construire", "Tester", "Accélérer", "Grandir"],
   },
   investor: {
     eyebrow: "Pour les investisseurs",
@@ -328,13 +301,6 @@ const fr: HomeV2Copy = {
     description:
       "Technologie, capital, accès aux marchés, mentorat et voies commerciales, réunis autour de la progression des fondateurs.",
     cta: { slug: "partners", label: "Voir l’écosystème" },
-    values: [
-      { id: "technology", title: "Technologie", description: "Expertise technique, outils et plateformes selon disponibilité." },
-      { id: "capital", title: "Capital", description: "Découverte du portefeuille et préparation à l’investissement." },
-      { id: "markets", title: "Marchés", description: "Meilleure compréhension des clients, secteurs et réglementations." },
-      { id: "mentorship", title: "Mentorat", description: "Une expérience opérationnelle applicable immédiatement." },
-      { id: "commercial", title: "Accès commercial", description: "Pilotes, clients et partenariats quand l’adéquation est réelle." },
-    ],
   },
   latest: {
     eyebrow: "Actualités",

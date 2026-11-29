@@ -32,6 +32,8 @@ export type SiteNavLabels = {
   /** Founders dropdown label for the directory. The trigger still uses the Founders item label. */
   foundersDirectory: string;
   apply: NavItem;
+  /** Header CTA shown to visitors who chose "I'm an Investor". */
+  investorApply?: NavItem;
   /** Desktop settings / account menu trigger. Staff sign in at `/login` directly — no public link. */
   settingsMenuLabel: string;
 };

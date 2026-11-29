@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import type { ReactNode } from "react";
 
 import {
   TreeGlyph,
@@ -27,6 +28,8 @@ type TreeCenteredHeroProps = {
   headingId?: string;
   primaryCta?: TreeCenteredHeroCta;
   secondaryCta?: TreeCenteredHeroCta;
+  /** Replaces the default CTA pair (e.g. audience-aware buttons). */
+  actions?: ReactNode;
   className?: string;
   /**
    * Density of the hero stack.
@@ -49,11 +52,12 @@ export function TreeCenteredHero({
   headingId,
   primaryCta,
   secondaryCta,
+  actions,
   className,
   density = "tall",
 }: TreeCenteredHeroProps) {
   const isLight = tone === "light";
-  const hasCtas = Boolean(primaryCta || secondaryCta);
+  const hasCtas = Boolean(actions || primaryCta || secondaryCta);
 
   return (
     <section
@@ -108,7 +112,11 @@ export function TreeCenteredHero({
             {description}
           </p>
 
-          {hasCtas ? (
+          {actions ? (
+            <div className="mt-8 flex w-full justify-center sm:mt-10 sm:w-auto">
+              {actions}
+            </div>
+          ) : hasCtas ? (
             <div className="mt-8 flex w-full flex-col items-stretch justify-center gap-3 sm:mt-10 sm:w-auto sm:flex-row sm:items-center">
               {primaryCta ? (
                 <Link

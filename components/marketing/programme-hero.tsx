@@ -1,3 +1,4 @@
+import { RoleCtaRow } from "@/components/marketing/audience/role-cta-row";
 import { TreeCenteredHero } from "@/components/marketing/tree-centered-hero";
 import type { Locale } from "@/constants/locales";
 import { publicPath } from "@/constants/routes";
@@ -22,11 +23,16 @@ export function ProgrammeHero({ locale, copy, intake }: ProgrammeHeroProps) {
       eyebrow={copy.eyebrow}
       title={copy.title}
       description={copy.description}
-      primaryCta={{ href: intake.href, label: intake.label }}
-      secondaryCta={{
-        href: publicPath(locale, copy.secondaryCta.slug),
-        label: copy.secondaryCta.label,
-      }}
+      actions={
+        <RoleCtaRow
+          className="justify-center"
+          founder={{ href: intake.href, label: intake.label }}
+          investor={{
+            href: publicPath(locale, copy.secondaryCta.slug),
+            label: copy.secondaryCta.label,
+          }}
+        />
+      }
     />
   );
 }
