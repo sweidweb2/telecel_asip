@@ -38,7 +38,7 @@ export function InsightsPageContent({
             </OutlineCtaLink>
           ) : null}
         </div>
-        {status ? <div className="mb-12 sm:mb-14">{status}</div> : null}
+        {status ? <div className="pb-12 sm:pb-14">{status}</div> : null}
         <div id="articles" className="scroll-mt-24" />
         <BlogSection
           locale={locale}
