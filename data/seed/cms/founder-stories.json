@@ -42,7 +42,7 @@
       "startup_slug": "10mg-pharma",
       "the_problem": "Managing chronic pain in Africa is made harder by high medication costs, minimal insurance coverage and little investment in healthcare providers' ability to distribute medicines, especially in rural areas.",
       "what_they_built": "10mg Pharma runs an AI-driven supply chain for chronic pain medication. By cutting out intermediaries and partnering directly with manufacturers through advance financing, it lowers costs. Its code tree model pairs healthcare providers with suitable financing partners, and it is building a database infrastructure for low-interest, collateral-free cross-border lending.",
-      "the_asip_connection": "Part of the ASIP 2024 cohort.",
+      "the_asip_connection": "Completed ASIP Accelerator Cohort 4 (13 November 2023–7 February 2024) and presented at Demo Day.",
       "where_they_are_now": "10mg Pharma works with healthcare providers in underserved African communities from its base in Nigeria.",
       "quote_permission_status": null,
       "publish_status": "published"
@@ -51,7 +51,7 @@
       "startup_slug": "agrix-tech",
       "the_problem": "Many small-scale farmers in Africa are self-taught and have little access to farming knowledge, so crop diseases and poor practices stop them from making a profit.",
       "what_they_built": "Agrix Tech's AI-based platform gives farmers an accessible, professional advisory service. It helps them choose crops for their soil type, monitor crop growth and control crop diseases and pests.",
-      "the_asip_connection": "Part of the ASIP 2021 cohort.",
+      "the_asip_connection": "Completed ASIP Accelerator Cohort 1 (5 July–30 September 2021), the programme's first fully virtual three-month accelerator powered by Startupbootcamp AfriTech, and presented at Demo Day.",
       "where_they_are_now": "Agrix Tech delivers digital crop advice to farmers from its base in Cameroon.",
       "quote_permission_status": null,
       "publish_status": "published"
@@ -60,7 +60,7 @@
       "startup_slug": "agrodata",
       "the_problem": "Smallholder farmers struggle to raise yields on fruit and vegetable farms, and have little data on how their crops and soil are performing.",
       "what_they_built": "Agrodata's iSmartHive is an IoT beehive placed on farmland. It offers pollination as a service while collecting agro-ecological data to improve the crop-soil ecosystem. Agrodata has also mapped honey bees with Earth Observation technology to create the Community Bee-Agrifood Network (CoBAN), and installs hives free on smallholder farms.",
-      "the_asip_connection": "Part of the ASIP 2021 and ASIP 2022 cohorts.",
+      "the_asip_connection": "Completed ASIP Accelerator Cohort 1 (2021) and Cohort 2 (2022), and presented at Demo Day in both years.",
       "where_they_are_now": "Agrodata delivers pollination as a service to farmers in Nigeria through its iSmartHive devices.",
       "quote_permission_status": null,
       "publish_status": "published"
@@ -69,7 +69,7 @@
       "startup_slug": "ags-tribe-herconomy",
       "the_problem": "Many women in Nigeria struggle to reach grants, loans, jobs and savings products that fit their day-to-day lives. Opportunities are scattered, and financial services are rarely designed around how women earn, save and spend.",
       "what_they_built": "AGS Tribe is a community platform that links women to grants, loans, jobs and scholarships, with capacity building, networking and member discounts from partner brands. Herconomy extends it into financial services: a digital bank for women, with savings that grow as members spend on everyday products and services.",
-      "the_asip_connection": "Part of the ASIP 2021 cohort.",
+      "the_asip_connection": "Completed ASIP Accelerator Cohort 1 (5 July–30 September 2021), the programme's first fully virtual three-month accelerator powered by Startupbootcamp AfriTech, and presented at Demo Day.",
       "where_they_are_now": "Herconomy is the women-focused FinTech arm of AGS Tribe, building a digital bank for its member community.",
       "quote_permission_status": null,
       "publish_status": "published"
@@ -78,7 +78,7 @@
       "startup_slug": "babimo",
       "the_problem": "As e-commerce grows in Côte d'Ivoire, businesses increasingly need dependable ways to accept digital payments, and small businesses often lack them.",
       "what_they_built": "Babimo is a payments fintech that helps SMEs in Côte d'Ivoire receive digital payments and grow their turnover through value-added services.",
-      "the_asip_connection": "Part of the ASIP 2024 cohort.",
+      "the_asip_connection": "Completed ASIP Accelerator Cohort 4 (13 November 2023–7 February 2024) and presented at Demo Day.",
       "where_they_are_now": "Babimo serves merchants across Côte d'Ivoire as online payments become more common.",
       "quote_permission_status": null,
       "publish_status": "published"
@@ -87,7 +87,7 @@
       "startup_slug": "bd-waste",
       "the_problem": "Plastic waste ends up in landfills and water bodies, and people without bank accounts, particularly in slum and low- and middle-income communities, struggle to start saving.",
       "what_they_built": "BD Waste's Digicycle product lets customers deposit plastic waste into a digital wallet and receive credit for it. They can spend that credit on goods and services such as data, airtime, food, stationery and health insurance.",
-      "the_asip_connection": "Part of the ASIP 2023 cohort.",
+      "the_asip_connection": "Completed ASIP Accelerator Cohort 3 (20 February–25 May 2023) and presented at Demo Day at the Museum of Black Civilisations.",
       "where_they_are_now": "BD Waste recovers and processes plastic waste from communities in Ghana, combining fintech and sustainability.",
       "quote_permission_status": null,
       "publish_status": "published"
@@ -96,7 +96,7 @@
       "startup_slug": "cargoplug",
       "the_problem": "Merchants shipping to and within Africa face uncertain transit times and complicated customs and logistics procedures.",
       "what_they_built": "Cargoplug, a spin-off of Jand2Gidi, offers a simple shipping API that integrates into the checkout process. It handles customs and logistics procedures, and provides dashboards and secure plug-ins compatible with business platforms for full visibility of deliveries.",
-      "the_asip_connection": "Part of the ASIP 2023 cohort.",
+      "the_asip_connection": "Completed ASIP Accelerator Cohort 3 (20 February–25 May 2023) and presented at Demo Day at the Museum of Black Civilisations.",
       "where_they_are_now": "Cargoplug specialises in cross-border shipments to the African continent for local vendors and global brands.",
       "quote_permission_status": null,
       "publish_status": "published"
@@ -105,7 +105,7 @@
       "startup_slug": "chekkit-technologies",
       "the_problem": "Counterfeit products put consumers' lives at risk, particularly in consumer goods and pharmaceuticals, and producers struggle to guarantee the integrity of what they sell.",
       "what_they_built": "Chekkit provides product authentication technology deployed on a blockchain network for security and transparency. For producers it covers anti-counterfeiting, consumer rewards, consumer engagement and market data and insights.",
-      "the_asip_connection": "Part of the ASIP 2021 cohort.",
+      "the_asip_connection": "Completed ASIP Accelerator Cohort 1 (5 July–30 September 2021), the programme's first fully virtual three-month accelerator powered by Startupbootcamp AfriTech, and presented at Demo Day.",
       "where_they_are_now": "Chekkit is based in Lagos, with incorporation in the United States, and serves the consumer goods and pharmaceutical industries.",
       "quote_permission_status": null,
       "publish_status": "published"
@@ -114,7 +114,7 @@
       "startup_slug": "chestify-ai",
       "the_problem": "There is a shortage of radiologists, so chest x-rays can take a long time to be read.",
       "what_they_built": "Chestify is a platform that remotely matches radiologists with hospital patients by availability and specialism. Its AI-powered DICOM reader uses convolutional neural networks to flag abnormal patterns on uploaded chest x-rays and boost radiologists' productivity.",
-      "the_asip_connection": "Part of the ASIP 2023 cohort.",
+      "the_asip_connection": "Completed ASIP Accelerator Cohort 3 (20 February–25 May 2023) and presented at Demo Day at the Museum of Black Civilisations.",
       "where_they_are_now": "Chestify serves hospitals, lab test centres and private radiologists in Ghana and Kenya.",
       "quote_permission_status": null,
       "publish_status": "published"
@@ -123,7 +123,7 @@
       "startup_slug": "crowdyvest",
       "the_problem": "Many people and organisations in Africa lack accessible ways to save and invest, and to put money into projects that deliver both returns and impact.",
       "what_they_built": "Crowdyvest is an impact-driven fintech platform. Its mobile app and web platform offer savings, investments, deals and offers, and vending and bill payments, as well as funding for impact projects. Its VestEngine API suite extends these services to partners.",
-      "the_asip_connection": "Part of the ASIP 2022 cohort.",
+      "the_asip_connection": "Completed ASIP Accelerator Cohort 2 (11 April–6 July 2022), which combined the Accelerator Squared platform with in-person delivery in Dakar, and presented at Demo Day.",
       "where_they_are_now": "Crowdyvest has built savings and investment products for communities and organisations in Nigeria since 2020.",
       "quote_permission_status": null,
       "publish_status": "published"
@@ -132,7 +132,7 @@
       "startup_slug": "dawa-health",
       "the_problem": "Many expectant mothers have little access to timely maternal care, which makes it harder to spot pathological changes in pregnancy early enough.",
       "what_they_built": "Dawa Health's DawaMom is a multilingual, AI-powered platform reached through a smartphone app, SMS, a web portal and a text or audio chatbot. It gives expectant mothers tailored weekly advice and gives women using Sayana Press self-injectable kits 24/7 support. A network of safe motherhood action group agents visits mothers and uses DawaMom kits, and qualified health professionals interpret the data remotely.",
-      "the_asip_connection": "Part of the ASIP 2021 cohort.",
+      "the_asip_connection": "Completed ASIP Accelerator Cohort 1 (5 July–30 September 2021), the programme's first fully virtual three-month accelerator powered by Startupbootcamp AfriTech, and presented at Demo Day.",
       "where_they_are_now": "Dawa Health delivers remote maternal health support in Zimbabwe through the DawaMom platform and a network of community agents.",
       "quote_permission_status": null,
       "publish_status": "published"
@@ -141,7 +141,7 @@
       "startup_slug": "ecampus-llc",
       "the_problem": "Regulators and supervisors need timely insight into how schools and students are performing to improve learning, and students need better tools to plan for exams and compliance.",
       "what_they_built": "eCampus is a digital platform that monitors educational performance. Its AI and machine-learning tools generate real-time reports on students' progress in different subjects, and offer planning tools for exams, job interviews and educational compliance, with solutions for every stakeholder.",
-      "the_asip_connection": "Part of the ASIP 2022 cohort.",
+      "the_asip_connection": "Completed ASIP Accelerator Cohort 2 (11 April–6 July 2022), which combined the Accelerator Squared platform with in-person delivery in Dakar, and presented at Demo Day.",
       "where_they_are_now": "eCampus serves education regulators, supervisors and learners from its base in Ghana.",
       "quote_permission_status": null,
       "publish_status": "published"
@@ -150,7 +150,7 @@
       "startup_slug": "ecomak-recyclers",
       "the_problem": "Plastic waste pollutes communities, while low-income households struggle to afford durable building materials and to manage uneven incomes.",
       "what_they_built": "Ecomak makes eco-friendly housing materials, including bricks, from recycled plastic at a lower price than conventional materials. Its micro-waste insurance programme helps low-income households smooth their consumption and reinvest additional income.",
-      "the_asip_connection": "Part of the ASIP 2022 cohort.",
+      "the_asip_connection": "Completed ASIP Accelerator Cohort 2 (11 April–6 July 2022), which combined the Accelerator Squared platform with in-person delivery in Dakar, and presented at Demo Day.",
       "where_they_are_now": "Ecomak supports jobs in plastic waste collection in Uganda.",
       "quote_permission_status": null,
       "publish_status": "published"
@@ -159,7 +159,7 @@
       "startup_slug": "edusko",
       "the_problem": "Poor learning outcomes in public schools leave many African parents looking to private education, but the better private schools are often unaffordable.",
       "what_they_built": "Edusko matches children with suitable private K-12 schools and finances their education affordably.",
-      "the_asip_connection": "Part of the ASIP 2024 cohort.",
+      "the_asip_connection": "Completed ASIP Accelerator Cohort 4 (13 November 2023–7 February 2024) and presented at Demo Day.",
       "where_they_are_now": "Edusko lists top-rated private K-12 schools across Nigeria.",
       "quote_permission_status": null,
       "publish_status": "published"
@@ -168,7 +168,7 @@
       "startup_slug": "koritech",
       "the_problem": "Cash-heavy sectors such as transport and small retail lose time to change and queues, and smartphone or internet requirements keep many people out of digital payments in francophone countries.",
       "what_they_built": "KoriPass uses NFC technology to speed up transactions, handle change and cut waiting times. It needs neither a smartphone nor internet access.",
-      "the_asip_connection": "Part of the ASIP 2024 cohort.",
+      "the_asip_connection": "Completed ASIP Accelerator Cohort 4 (13 November 2023–7 February 2024) and presented at Demo Day.",
       "where_they_are_now": "KoriTech serves cash-heavy sectors such as transport and small retail from Senegal.",
       "quote_permission_status": null,
       "publish_status": "published"
@@ -177,7 +177,7 @@
       "startup_slug": "kyanda",
       "the_problem": "Individuals and businesses across Africa need to send, receive and pay money digitally without being tied to a single provider or channel.",
       "what_they_built": "Kyanda offers an interoperable wallet as a service. A network of agents, an API gateway and channels such as USSD, a mobile app and WhatsApp chatbots let customers send and receive money, pay bills and make payments, with services that also include insurance and utility bill payments.",
-      "the_asip_connection": "Part of the ASIP 2023 cohort.",
+      "the_asip_connection": "Completed ASIP Accelerator Cohort 3 (20 February–25 May 2023) and presented at Demo Day at the Museum of Black Civilisations.",
       "where_they_are_now": "Kyanda serves individuals and businesses in Kenya and South Africa, including through APIs for utility bill payments, payment collections and disbursements.",
       "quote_permission_status": null,
       "publish_status": "published"
@@ -186,7 +186,7 @@
       "startup_slug": "limawa",
       "the_problem": "Conventional refrigeration depends on compressors powered by electricity or fuel, which is costly and polluting, and food spoils on its way to consumers.",
       "what_they_built": "Limawa designs and manufactures solar or hybrid-powered refrigeration units suited to different kinds of infrastructure, as an economical and ecological alternative to conventional compressors.",
-      "the_asip_connection": "Part of the ASIP 2023 cohort.",
+      "the_asip_connection": "Completed ASIP Accelerator Cohort 3 (20 February–25 May 2023) and presented at Demo Day at the Museum of Black Civilisations.",
       "where_they_are_now": "Limawa builds its refrigeration units locally in Côte d'Ivoire to help products arrive fresh and reduce waste.",
       "quote_permission_status": null,
       "publish_status": "published"
@@ -195,7 +195,7 @@
       "startup_slug": "lyfplus",
       "the_problem": "Patients in Tanzania often travel long distances and wait days for specialist appointments. People with chronic conditions face these costs on every visit, and delays in care let disease progress.",
       "what_they_built": "LyfPlus is a telemedicine platform on web and mobile. Patients find doctors by specialty, distance and price, book tests, and consult by call or video. Doctors order tests and write e-prescriptions, with partner health facilities handling the testing.",
-      "the_asip_connection": "Part of the ASIP 2024 cohort.",
+      "the_asip_connection": "Completed ASIP Accelerator Cohort 4 (13 November 2023–7 February 2024) and presented at Demo Day.",
       "where_they_are_now": "LyfPlus works with specialist doctors and partner health facilities to deliver care remotely in Tanzania.",
       "quote_permission_status": null,
       "publish_status": "published"
@@ -204,7 +204,7 @@
       "startup_slug": "moja-ride",
       "the_problem": "Taxi and minibus drivers in African cities often earn without any formal record of their income. Unbanked, they struggle to qualify for vehicle financing, repairs or loans.",
       "what_they_built": "Moja Ride gives drivers and transport operators a simple ticketing and digital fare-payment system that tracks their earnings. It uses that revenue data to qualify top-performing drivers for a drive-to-own programme, with no down payment or collateral.",
-      "the_asip_connection": "Part of the ASIP 2023 cohort.",
+      "the_asip_connection": "Completed ASIP Accelerator Cohort 3 (20 February–25 May 2023) and presented at Demo Day at the Museum of Black Civilisations.",
       "where_they_are_now": "Moja Ride digitises fare payments for transport operators in Côte d'Ivoire and uses driver revenue data to open access to vehicle financing.",
       "quote_permission_status": null,
       "publish_status": "published"
@@ -213,7 +213,7 @@
       "startup_slug": "motito",
       "the_problem": "Africa is largely a cash-based economy where credit cards are rarely effective. Banks lend mainly to corporate clients because they lack the credit-history data needed for consumer finance, which leaves many people without access to credit.",
       "what_they_built": "Motito is a buy-now-pay-later platform that lets small businesses offer an interest-free instalment option to their existing customers at the point of sale, much like a credit card.",
-      "the_asip_connection": "Part of the ASIP 2021 cohort.",
+      "the_asip_connection": "Completed ASIP Accelerator Cohort 1 (5 July–30 September 2021), the programme's first fully virtual three-month accelerator powered by Startupbootcamp AfriTech, and presented at Demo Day.",
       "where_they_are_now": "Motito works from Ghana to give shoppers an instalment option at the checkout counter of partner merchants.",
       "quote_permission_status": null,
       "publish_status": "published"
@@ -222,7 +222,7 @@
       "startup_slug": "munakyalo-agrofresh",
       "the_problem": "Smallholder farmers in Uganda lose much of their perishable produce before it reaches a buyer, and have little time to look for better prices.",
       "what_they_built": "Munakyalo Agrofresh provides solar-powered cold stations that extend the shelf life of perishable produce, giving farmers more time to find buyers. It also aggregates and offtakes fresh fruit and vegetables so farmers can reach markets and raise their incomes.",
-      "the_asip_connection": "Part of the ASIP 2024 cohort.",
+      "the_asip_connection": "Completed ASIP Accelerator Cohort 4 (13 November 2023–7 February 2024) and presented at Demo Day.",
       "where_they_are_now": "Munakyalo Agrofresh works with smallholder farmers in Uganda, who use its cold stations and sell through its aggregation.",
       "quote_permission_status": null,
       "publish_status": "published"
@@ -231,7 +231,7 @@
       "startup_slug": "neural-labs-africa",
       "the_problem": "Hospitals across Africa carry a heavy disease burden and medical workload, and diagnosis from medical imaging can be slow.",
       "what_they_built": "Neural Labs Africa's NeuralSight uses deep learning and computer vision to read medical images in real time and to highlight respiratory, heart and breast diseases and pathologies.",
-      "the_asip_connection": "Part of the ASIP 2022 cohort.",
+      "the_asip_connection": "Completed ASIP Accelerator Cohort 2 (11 April–6 July 2022), which combined the Accelerator Squared platform with in-person delivery in Dakar, and presented at Demo Day.",
       "where_they_are_now": "NeuralSight has gained traction with radiologists and hospitals in Africa.",
       "quote_permission_status": null,
       "publish_status": "published"
@@ -240,7 +240,7 @@
       "startup_slug": "nucleus-is",
       "the_problem": "Health insurance is one of the few ways lower- and middle-income households can afford quality care, but adoption stays low across Africa. Identity fraud, weak data, high costs and limited technology hold the industry back.",
       "what_they_built": "Nucleus IS builds technology that curbs fraud, cuts costs and improves efficiency in health insurance, with distribution channels for sales. Its single aggregated platform brings care providers and other insurance stakeholders together so they can work as one system.",
-      "the_asip_connection": "Part of the ASIP 2021 cohort.",
+      "the_asip_connection": "Completed ASIP Accelerator Cohort 1 (5 July–30 September 2021), the programme's first fully virtual three-month accelerator powered by Startupbootcamp AfriTech, and presented at Demo Day.",
       "where_they_are_now": "Nucleus IS runs a health insurance platform in Nigeria that puts care and distribution in one place.",
       "quote_permission_status": null,
       "publish_status": "published"
@@ -249,7 +249,7 @@
       "startup_slug": "parcsmart",
       "the_problem": "In congested cities, drivers spend a long time looking for somewhere to park.",
       "what_they_built": "ParcSmart is a crowdsourcing platform for parking. Users reserve spaces by smartphone near their destination and post their own spaces when not in use, with solutions tailored to each city's needs.",
-      "the_asip_connection": "Part of the ASIP 2022 cohort.",
+      "the_asip_connection": "Completed ASIP Accelerator Cohort 2 (11 April–6 July 2022), which combined the Accelerator Squared platform with in-person delivery in Dakar, and presented at Demo Day.",
       "where_they_are_now": "ParcSmart is building shared parking for fast-growing cities from Senegal.",
       "quote_permission_status": null,
       "publish_status": "published"
@@ -258,7 +258,7 @@
       "startup_slug": "parkwell",
       "the_problem": "Drivers lose time finding safe parking, while car parks suffer from low patronage, revenue leakage and under-used space.",
       "what_they_built": "Parkwell is a mobile and web platform that matches drivers with available, safe parking spaces and helps property owners list their spaces for better use. It brings parking facilities and mobility stakeholders onto one platform.",
-      "the_asip_connection": "Part of the ASIP 2023 cohort.",
+      "the_asip_connection": "Completed ASIP Accelerator Cohort 3 (20 February–25 May 2023) and presented at Demo Day at the Museum of Black Civilisations.",
       "where_they_are_now": "Parkwell digitises parking in Nigeria for both drivers and property owners.",
       "quote_permission_status": null,
       "publish_status": "published"
@@ -267,7 +267,7 @@
       "startup_slug": "pharmaserv",
       "the_problem": "Across Sub-Saharan Africa, healthcare sales orders are often taken by phone and tracked by hand. This causes order errors, late deliveries, heavy paperwork and room for fraud.",
       "what_they_built": "PharmaServ is offline-capable software that runs sales and medical detailing, plus front- and back-office work, for sales teams in low-resource settings. Its dynamic discounting feature lets managers reward customers who pay immediately.",
-      "the_asip_connection": "Part of the ASIP 2023 cohort.",
+      "the_asip_connection": "Completed ASIP Accelerator Cohort 3 (20 February–25 May 2023) and presented at Demo Day at the Museum of Black Civilisations.",
       "where_they_are_now": "PharmaServ serves pharmaceutical, healthcare consumer, diagnostic and surgical equipment brands and their field sales teams.",
       "quote_permission_status": null,
       "publish_status": "published"
@@ -276,7 +276,7 @@
       "startup_slug": "powerstove-energy",
       "the_problem": "Households rely on costly, polluting cooking energy, and carbon-offsetting projects often lack transparency and credibility.",
       "what_they_built": "Powerstove is a patented, IoT-enabled smokeless stove that reduces energy costs and greenhouse gas emissions. Together with upcycled wood pellets it provides self-generated electricity, and its IoT system sends data to a server that can generate CO2 credits.",
-      "the_asip_connection": "Part of the ASIP 2022 cohort.",
+      "the_asip_connection": "Completed ASIP Accelerator Cohort 2 (11 April–6 July 2022), which combined the Accelerator Squared platform with in-person delivery in Dakar, and presented at Demo Day.",
       "where_they_are_now": "Powerstove is based in Nigeria, producing smokeless stoves and upcycled wood pellets and tracking their use remotely to support carbon-offset reporting.",
       "quote_permission_status": null,
       "publish_status": "published"
@@ -285,7 +285,7 @@
       "startup_slug": "primed-e-health",
       "the_problem": "Many hospitals in Nigeria still rely on paper records and cash payments. That makes patient data hard to trust, lets revenue leak, and leaves patients queuing to pay.",
       "what_they_built": "Primed provides hospital management software that digitises patient records, billing and clinic workflows for hospitals, clinics and specialist practices. Its SmartCard gives patients an integrated wallet to pay for care, and its mobile app lets them book appointments.",
-      "the_asip_connection": "Part of the ASIP 2024 cohort.",
+      "the_asip_connection": "Completed ASIP Accelerator Cohort 4 (13 November 2023–7 February 2024) and presented at Demo Day.",
       "where_they_are_now": "Primed is digitising hospital systems in Nigeria through its SmartCard and SmartPay infrastructure.",
       "quote_permission_status": null,
       "publish_status": "published"
@@ -294,7 +294,7 @@
       "startup_slug": "proxalys",
       "the_problem": "Informal retailers across francophone Africa run on fragmented supply chains and paper-based systems. Most have little access to credit, which limits how well they can stock, sell and grow.",
       "what_they_built": "Proxalys gives informal retailers digital tools to manage their supply chain and operations, and a B2B platform that links them with food producers and distributors. It adds credit solutions such as buy-now-pay-later and factoring.",
-      "the_asip_connection": "Part of the ASIP 2022 cohort.",
+      "the_asip_connection": "Completed ASIP Accelerator Cohort 2 (11 April–6 July 2022), which combined the Accelerator Squared platform with in-person delivery in Dakar, and presented at Demo Day.",
       "where_they_are_now": "Proxalys is a FinTech serving informal retailers in Senegal with digital credit and supply-chain tools.",
       "quote_permission_status": null,
       "publish_status": "published"
@@ -303,7 +303,7 @@
       "startup_slug": "qataloog",
       "the_problem": "Textbook prices keep rising, and many students cannot afford the materials they need. Without them, students find it harder to complete their education and move into work.",
       "what_they_built": "Qataloog is a marketplace for academic content serving colleges and universities. Students discover, share, acquire and manage learning resources, while a content algorithm and data analytics bring them the latest work from publishers, authors and aggregators.",
-      "the_asip_connection": "Part of the ASIP 2022 cohort.",
+      "the_asip_connection": "Completed ASIP Accelerator Cohort 2 (11 April–6 July 2022), which combined the Accelerator Squared platform with in-person delivery in Dakar, and presented at Demo Day.",
       "where_they_are_now": "Qataloog is digitising access to academic content for students and institutions across Africa.",
       "quote_permission_status": null,
       "publish_status": "published"
@@ -312,7 +312,7 @@
       "startup_slug": "rural-farmers-hub",
       "the_problem": "Smallholder farmers often lack precise information on crop health and soil nutrients, and have limited access to inputs and finance, which holds back productivity.",
       "what_they_built": "Rural Farmers Hub uses web and mobile technology to manage crop health and soil nutrients. Its Capture platform builds maps to plan precise fixes, and a proprietary algorithm processes satellite images and climate data into real-time advice delivered by SMS, voice, apps and in person. It also supplies inputs through third parties, to raise yields and open access to finance.",
-      "the_asip_connection": "Part of the ASIP 2022 cohort.",
+      "the_asip_connection": "Completed ASIP Accelerator Cohort 2 (11 April–6 July 2022), which combined the Accelerator Squared platform with in-person delivery in Dakar, and presented at Demo Day.",
       "where_they_are_now": "Rural Farmers Hub serves farmers in Nigeria with advice delivered by SMS, voice, app and in person.",
       "quote_permission_status": null,
       "publish_status": "published"
@@ -321,7 +321,7 @@
       "startup_slug": "safetrack-cognx",
       "the_problem": "African farmers face water scarcity and soil depletion, and few can afford the monitoring tools that would help them irrigate and protect crops efficiently.",
       "what_they_built": "SafeTrack provides affordable IoT tools. Its smart datalogger collects and analyses sensor data without internet, and runs on refurbished smartphones, sensors and an in-house cloud platform. It helps farmers cut water and energy use, test soil and prevent crop diseases.",
-      "the_asip_connection": "Part of the ASIP 2023 cohort.",
+      "the_asip_connection": "Completed ASIP Accelerator Cohort 3 (20 February–25 May 2023) and presented at Demo Day at the Museum of Black Civilisations.",
       "where_they_are_now": "SafeTrack serves farmers from Morocco and Senegal, with monitoring that needs no IT infrastructure.",
       "quote_permission_status": null,
       "publish_status": "published"
@@ -330,7 +330,7 @@
       "startup_slug": "sodishop",
       "the_problem": "Buying and selling online across West Africa is hard: delivery can be slow, and local brands and retailers struggle to find suppliers in other countries without travelling.",
       "what_they_built": "Sodishop is a B2C and B2B marketplace that makes online buying and selling easier. It offers fast delivery within cities, lets customers buy in one country and receive in another, and helps local brands sell their products in Africa and worldwide.",
-      "the_asip_connection": "Part of the ASIP 2023 cohort.",
+      "the_asip_connection": "Completed ASIP Accelerator Cohort 3 (20 February–25 May 2023) and presented at Demo Day at the Museum of Black Civilisations.",
       "where_they_are_now": "Sodishop operates in Mali, Senegal, Guinea and Côte d'Ivoire.",
       "quote_permission_status": null,
       "publish_status": "published"
@@ -339,7 +339,7 @@
       "startup_slug": "thumeza",
       "the_problem": "Small-scale transporters lack collateral and credible operating data, so formal lenders turn them down and they cannot find the working capital to service loads while they wait to be paid.",
       "what_they_built": "Thumeza is an online platform that gives transporters immediately accessible working capital based on their activity on and off the platform. It taps into the back end of large enterprises' third-party transporter networks, so it works with transporters who already have shipper relationships, which helps ensure payment.",
-      "the_asip_connection": "Part of the ASIP 2021 cohort.",
+      "the_asip_connection": "Completed ASIP Accelerator Cohort 1 (5 July–30 September 2021), the programme's first fully virtual three-month accelerator powered by Startupbootcamp AfriTech, and presented at Demo Day.",
       "where_they_are_now": "Thumeza serves small transporters from Zimbabwe, funding the gap while they wait to be paid.",
       "quote_permission_status": null,
       "publish_status": "published"
@@ -348,7 +348,7 @@
       "startup_slug": "ustacky",
       "the_problem": "Africans who want to work in technology often lack industry-relevant skills training that is practical and designed with them in mind.",
       "what_they_built": "Ustacky teaches industry-relevant technology skills through video content, quizzes and projects, with illustrations made for African learners. Assignments, code reviews and dedicated mentors guide students through the programme.",
-      "the_asip_connection": "Part of the ASIP 2021 cohort.",
+      "the_asip_connection": "Completed ASIP Accelerator Cohort 1 (5 July–30 September 2021), the programme's first fully virtual three-month accelerator powered by Startupbootcamp AfriTech, and presented at Demo Day.",
       "where_they_are_now": "Ustacky trains learners from Nigeria for technology roles that are open to them anywhere in the world.",
       "quote_permission_status": null,
       "publish_status": "published"
@@ -357,7 +357,7 @@
       "startup_slug": "vooli-mobile-insurance",
       "the_problem": "Insurance often relies on slow manual registration, servicing and claims, which allows fraud and human error and keeps premiums high.",
       "what_they_built": "Vooli's app uses valuation API technology to price premiums for insurers, and automates registration, servicing and claim settlement. It offers flexible on-demand cover with lower premiums, and a simplified signing process that removes the need for sales agents.",
-      "the_asip_connection": "Part of the ASIP 2022 cohort.",
+      "the_asip_connection": "Completed ASIP Accelerator Cohort 2 (11 April–6 July 2022), which combined the Accelerator Squared platform with in-person delivery in Dakar, and presented at Demo Day.",
       "where_they_are_now": "Vooli works with underwriting companies in Kenya to deliver mobile insurance.",
       "quote_permission_status": null,
       "publish_status": "published"
@@ -366,7 +366,7 @@
       "startup_slug": "weza-ventures",
       "the_problem": "Many people in Africa cannot get credit because lenders score risk only from traditional banking data. People working in the informal sector often have no such record, even when their phones show a reliable pattern of activity.",
       "what_they_built": "Weza builds credit-scoring and fraud-prevention tools that use machine learning on mobile phone data to estimate creditworthiness. Financiers and retail merchants use them to offer goods and services on credit to people in the informal sector.",
-      "the_asip_connection": "Part of the ASIP 2021 cohort.",
+      "the_asip_connection": "Completed ASIP Accelerator Cohort 1 (5 July–30 September 2021), the programme's first fully virtual three-month accelerator powered by Startupbootcamp AfriTech, and presented at Demo Day.",
       "where_they_are_now": "Weza supplies the underlying credit-scoring technology that lets financiers and merchants serve customers in the informal sector.",
       "quote_permission_status": null,
       "publish_status": "published"
@@ -375,7 +375,7 @@
       "startup_slug": "worldbay-technologies-grocedy",
       "the_problem": "Low-income households struggle to buy staple foods in affordable quantities, paying more for small volumes than wholesale buyers do.",
       "what_they_built": "Grocedy applies crowdfunding and thrift to food. Subscribers pay what they can over a monthly period toward a bundle of staple foods. Pooled payments buy from vendors and farmers at lower prices, and the goods are repackaged, moved to delivery hubs and delivered monthly through a last-mile pick-up and delivery app.",
-      "the_asip_connection": "Part of the ASIP 2021 cohort.",
+      "the_asip_connection": "Completed ASIP Accelerator Cohort 1 (5 July–30 September 2021), the programme's first fully virtual three-month accelerator powered by Startupbootcamp AfriTech, and presented at Demo Day.",
       "where_they_are_now": "Worldbay Technologies runs Grocedy, a monthly food subscription for low-income households in Nigeria.",
       "quote_permission_status": null,
       "publish_status": "published"
@@ -384,7 +384,7 @@
       "startup_slug": "yoonema",
       "the_problem": "Social sellers in the ECOWAS region need a simple, reliable place to sell, and buyers want quality, curated products.",
       "what_they_built": "Yoonema is an SEO-ready digital marketplace that supports social commerce in the ECOWAS region. It gives social sellers advanced features and offers buyers (B2C) and social e-commerce players (B2B) a curated selection with a simple experience.",
-      "the_asip_connection": "Part of the ASIP 2023 cohort.",
+      "the_asip_connection": "Completed ASIP Accelerator Cohort 3 (20 February–25 May 2023) and presented at Demo Day at the Museum of Black Civilisations.",
       "where_they_are_now": "Yoonema operates from Senegal as a marketplace for buyers and social sellers across the ECOWAS region.",
       "quote_permission_status": null,
       "publish_status": "published"

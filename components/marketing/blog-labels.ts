@@ -19,7 +19,7 @@ export type BlogLabels = {
 const EN: BlogLabels = {
   pageTitle: "From the people building.",
   pageDescription:
-    "Founder stories, portfolio milestones and programme updates from across ASIP. Keep the emphasis on what changed, what was built and what matters now.",
+    "Founder stories, portfolio milestones and programme updates from across ASIP, focused on what changed, what was built and what matters now.",
   exploreLabel: "Explore insights",
   writtenBy: "Written by",
   publishedOn: "Published on",

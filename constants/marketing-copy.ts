@@ -129,7 +129,7 @@ const en: MarketingCopy = {
     eyebrow: "Founders",
     title: "Meet the people building what comes next.",
     description:
-      "Explore ASIP founders by country, sector and cohort. Each profile should show the problem, the product, the founder insight and the progress that followed.",
+      "Explore ASIP founders by country, sector and cohort. Each profile shows the problem, the product, the founder insight and the progress that followed.",
     notice: "",
     sectionTitle: "Different markets. Different models. Real problems to solve.",
     sectionDescription:

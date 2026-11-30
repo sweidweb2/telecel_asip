@@ -12,7 +12,7 @@ const en: InsightsPageCopy = {
     eyebrow: "Insights",
     title: "From the people building.",
     description:
-      "Founder stories, portfolio milestones and programme updates from across ASIP. Keep the emphasis on what changed, what was built and what matters now.",
+      "Founder stories, portfolio milestones and programme updates from across ASIP, focused on what changed, what was built and what matters now.",
   },
   streams: {
     columns: {
