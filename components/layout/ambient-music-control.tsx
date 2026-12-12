@@ -47,12 +47,21 @@ const LABELS = {
   en: {
     mute: "Mute background music",
     unmute: "Unmute background music",
+    section: "Sound",
   },
   fr: {
     mute: "Couper la musique d’ambiance",
     unmute: "Activer la musique d’ambiance",
+    section: "Son",
   },
 } as const;
+
+/**
+ * The mounted control's toggle, so the mobile menu can call it inside the same
+ * click (browsers only allow play() during a user gesture). Null until the
+ * lazy control mounts; the menu then just saves the preference.
+ */
+let activeToggle: (() => void) | null = null;
 
 function localeFromPath(pathname: string | null): Locale {
   const segment = pathname?.split("/").filter(Boolean)[0];
@@ -254,7 +263,7 @@ export function AmbientMusicControl() {
   }, []);
 
   const toggleMuted = () => {
-    const nextMuted = !muted;
+    const nextMuted = !mutedRef.current;
     mutedRef.current = nextMuted;
     setMutedPreference(nextMuted);
 
@@ -288,8 +297,17 @@ export function AmbientMusicControl() {
     );
   };
 
+  useEffect(() => {
+    activeToggle = toggleMuted;
+    return () => {
+      if (activeToggle === toggleMuted) activeToggle = null;
+    };
+  });
+
   return (
-    <div className="pointer-events-none fixed right-4 bottom-[calc(1rem+var(--pathway-bar-offset,0px))] z-40 transition-[bottom] duration-300 sm:right-6 sm:bottom-6">
+    // Phones get the toggle in the mobile menu instead: a floating button
+    // there sits over the 16px page gutter and covers content edges.
+    <div className="pointer-events-none fixed right-4 max-sm:hidden bottom-[calc(1rem+var(--pathway-bar-offset,0px))] z-40 transition-[bottom] duration-300 sm:right-6 sm:bottom-6">
       <Button
         type="button"
         variant="outline"
@@ -307,6 +325,42 @@ export function AmbientMusicControl() {
         ) : (
           <Volume2Icon className="size-5" aria-hidden />
         )}
+      </Button>
+    </div>
+  );
+}
+
+/** Sound toggle for the mobile menu (the floating button is hidden on phones). */
+export function AmbientMusicMenuToggle({ className }: { className?: string }) {
+  const pathname = usePathname();
+  const labels = LABELS[localeFromPath(pathname)];
+  const muted = useSyncExternalStore(
+    subscribeMutedPreference,
+    getMutedPreferenceSnapshot,
+    getMutedPreferenceServerSnapshot,
+  );
+
+  return (
+    <div className={className}>
+      <p className="mb-1 px-2 text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground">
+        {labels.section}
+      </p>
+      <Button
+        type="button"
+        variant="outline"
+        aria-pressed={!muted}
+        onClick={() => {
+          if (activeToggle) activeToggle();
+          else setMutedPreference(!muted);
+        }}
+        className="min-h-11 w-full justify-start gap-2 rounded-full"
+      >
+        {muted ? (
+          <VolumeXIcon className="size-4" aria-hidden />
+        ) : (
+          <Volume2Icon className="size-4" aria-hidden />
+        )}
+        {muted ? labels.unmute : labels.mute}
       </Button>
     </div>
   );

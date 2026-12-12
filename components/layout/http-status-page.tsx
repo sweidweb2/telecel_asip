@@ -30,6 +30,7 @@ export function httpStatusMetadata(
   const copy = httpErrorCopyFor(kind, locale);
   return {
     title: copy.documentTitle,
+    description: copy.description,
     robots: { index: false, follow: false },
   };
 }

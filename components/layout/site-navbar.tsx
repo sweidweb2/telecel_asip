@@ -37,6 +37,7 @@ import {
 import type { Locale } from "@/constants/locales";
 import { publicPath } from "@/constants/routes";
 import { cn } from "@/lib/utils";
+import { AmbientMusicMenuToggle } from "@/components/layout/ambient-music-control";
 
 type SiteNavbarProps = {
   locale: Locale;
@@ -299,6 +300,7 @@ export function SiteNavbar({
                   groupLabel={labels.languageGroupLabel}
                   onLinkClick={() => setOpen(false)}
                 />
+                <AmbientMusicMenuToggle className="mt-4 shrink-0" />
                 {isSignedIn && accountEmail ? (
                   <>
                     <div className="my-3 shrink-0 border-t border-asip-ink/10" />

@@ -6,7 +6,6 @@ import {
   CardContent,
   CardDescription,
   CardHeader,
-  CardTitle,
 } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 
@@ -51,7 +50,13 @@ export function ErrorScreen({
               {code}
             </p>
           ) : null}
-          <CardTitle>{title}</CardTitle>
+          {/* The page's only heading, so it is the h1. */}
+          <h1
+            data-slot="card-title"
+            className="font-heading text-base leading-snug font-medium"
+          >
+            {title}
+          </h1>
           <CardDescription>{description}</CardDescription>
         </CardHeader>
         <CardContent className="flex flex-col gap-2">{children}</CardContent>
