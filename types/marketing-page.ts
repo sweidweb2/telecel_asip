@@ -329,7 +329,8 @@ export type PartnersPageCopy = {
     markets: {
       title: string;
       description: string;
-      companiesLabel: string;
+      /** Approved portfolio figures: companies and scale-ups stay separate (never summed). */
+      stats: { id: string; value: string; label: string }[];
       marketsLabel: string;
       sectorsLabel: string;
       cta: string;

@@ -49,7 +49,8 @@ export type HomeV2Copy = {
     secondaryCta: Cta;
     /** Investor questions; each opens the matching block on Partners #investors. */
     questions: { label: string; hash: string }[];
-    statLabels: { companies: string; markets: string; sectors: string };
+    /** Approved portfolio figures: companies and scale-ups stay separate (never summed). */
+    stats: { id: string; value: string; label: string }[];
   };
   stories: {
     eyebrow: string;
@@ -156,7 +157,11 @@ const en: HomeV2Copy = {
       { label: "Current activity", hash: "investors-activity" },
       { label: "How to engage", hash: "investors-engage" },
     ],
-    statLabels: { companies: "Published portfolio companies", markets: "Portfolio markets", sectors: "Sectors" },
+    stats: [
+      { id: "companies", value: "40", label: "Portfolio companies" },
+      { id: "scale-ups", value: "2", label: "Scale-ups" },
+      { id: "markets", value: "12", label: "Markets" },
+    ],
   },
   stories: {
     eyebrow: "Founder stories",
@@ -266,7 +271,11 @@ const fr: HomeV2Copy = {
       { label: "Activité en cours", hash: "investors-activity" },
       { label: "Comment s’engager", hash: "investors-engage" },
     ],
-    statLabels: { companies: "Entreprises publiées au portefeuille", markets: "Marchés du portefeuille", sectors: "Secteurs" },
+    stats: [
+      { id: "companies", value: "40", label: "Entreprises du portefeuille" },
+      { id: "scale-ups", value: "2", label: "Scale-ups" },
+      { id: "markets", value: "12", label: "Marchés" },
+    ],
   },
   stories: {
     eyebrow: "Histoires de fondateurs",

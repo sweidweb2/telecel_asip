@@ -32,7 +32,11 @@ const en: PartnersPageCopy = {
     markets: {
       title: "Sectors and markets",
       description: "Where portfolio companies are based. Application reach is wider and is not shown as portfolio presence.",
-      companiesLabel: "Published portfolio companies",
+      stats: [
+        { id: "companies", value: "40", label: "Portfolio companies" },
+        { id: "scale-ups", value: "2", label: "Scale-ups" },
+        { id: "markets", value: "12", label: "Markets" },
+      ],
       marketsLabel: "Portfolio markets",
       sectorsLabel: "Sectors",
       cta: "Filter the portfolio",
@@ -111,7 +115,11 @@ const fr: PartnersPageCopy = {
     markets: {
       title: "Secteurs et marchés",
       description: "Là où sont basées les entreprises du portefeuille. La portée des candidatures est plus large et n’est pas présentée comme une présence du portefeuille.",
-      companiesLabel: "Entreprises publiées du portefeuille",
+      stats: [
+        { id: "companies", value: "40", label: "Entreprises du portefeuille" },
+        { id: "scale-ups", value: "2", label: "Scale-ups" },
+        { id: "markets", value: "12", label: "Marchés" },
+      ],
       marketsLabel: "Marchés du portefeuille",
       sectorsLabel: "Secteurs",
       cta: "Filtrer le portefeuille",

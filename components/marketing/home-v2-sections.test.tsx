@@ -108,35 +108,18 @@ describe("HomePathwaysSection", () => {
     expect(container.querySelector("#investors")).not.toBeNull();
   });
 
-  it("hides portfolio counts when they are unavailable or zero", () => {
-    const { container, rerender } = render(
-      <HomePathwaysSection locale="en" founder={copy.founder} investor={copy.investor} stats={null} />,
+  it("shows the approved figures: 40 companies, 2 scale-ups, 12 markets", () => {
+    const { container } = render(
+      <HomePathwaysSection locale="en" founder={copy.founder} investor={copy.investor} />,
     );
-    expect(container.querySelector("#investors dl")).toBeNull();
-
-    rerender(
-      <HomePathwaysSection
-        locale="en"
-        founder={copy.founder}
-        investor={copy.investor}
-        stats={{ companies: 0, markets: 0, sectors: 0 }}
-      />,
-    );
-    expect(container.querySelector("#investors dl")).toBeNull();
-  });
-
-  it("shows company and market counts, not sectors", () => {
-    render(
-      <HomePathwaysSection
-        locale="en"
-        founder={copy.founder}
-        investor={copy.investor}
-        stats={{ companies: 42, markets: 12, sectors: 26 }}
-      />,
-    );
-    expect(screen.getByText(copy.investor.statLabels.companies)).toBeInTheDocument();
-    expect(screen.getByText(copy.investor.statLabels.markets)).toBeInTheDocument();
-    expect(screen.queryByText(copy.investor.statLabels.sectors)).not.toBeInTheDocument();
+    const dl = container.querySelector("#investors dl");
+    expect(dl).not.toBeNull();
+    const text = dl?.textContent ?? "";
+    expect(text).toContain("40Portfolio companies");
+    expect(text).toContain("2Scale-ups");
+    expect(text).toContain("12Markets");
+    // Companies and scale-ups are never presented as a combined 42.
+    expect(text).not.toContain("42");
   });
 });
 

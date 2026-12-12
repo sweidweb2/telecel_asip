@@ -59,15 +59,6 @@ export default async function Page({ params }: PageProps) {
   const featuredStartups = [...(firstPage?.items ?? [])].sort(
     (a, b) => Number(b.featured) - Number(a.featured),
   );
-  // Live counts of the published portfolio (not cleared impact claims).
-  const portfolioStats =
-    firstPage && filterOptions
-      ? {
-          companies: firstPage.total,
-          markets: filterOptions.countries.length,
-          sectors: filterOptions.sectors.length,
-        }
-      : null;
 
   return (
     <HomePageContent
@@ -76,7 +67,6 @@ export default async function Page({ params }: PageProps) {
       intake={intake}
       portfolioCountries={portfolioCountries}
       featuredStartups={featuredStartups}
-      portfolioStats={portfolioStats}
       latestInsights={
         <Suspense fallback={<HomeLatestInsightsFallback locale={locale} />}>
           <HomeLatestInsightsLoader locale={locale} intake={intake} />

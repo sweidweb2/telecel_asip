@@ -65,10 +65,7 @@ export function PartnersInvestorSection({
   const featured = (portfolio?.featured ?? []).slice(0, MAX_FEATURED);
   const sectors = investorSectorChips(portfolio?.sectors ?? []);
   const countries = portfolio?.countries ?? [];
-  const stats = [
-    { label: copy.markets.companiesLabel, value: portfolio?.companies ?? 0 },
-    { label: copy.markets.marketsLabel, value: countries.length },
-  ].filter((stat) => stat.value > 0);
+  const stats = copy.markets.stats;
 
   return (
     <section
@@ -128,7 +125,7 @@ export function PartnersInvestorSection({
               {stats.length > 0 ? (
                 <dl className="mt-6 grid grid-cols-2 gap-4">
                   {stats.map((stat) => (
-                    <div key={stat.label} className="flex flex-col-reverse gap-1">
+                    <div key={stat.id} className="flex flex-col-reverse gap-1">
                       <dt className="text-sm text-muted-foreground">{stat.label}</dt>
                       {/* Plain server-rendered figure: never animates from 0. */}
                       <dd className="font-heading text-4xl font-semibold tracking-[-0.03em] text-foreground">
