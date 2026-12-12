@@ -56,7 +56,8 @@ export function ProgrammeAudienceSection({
           fill
           className="object-cover"
           style={{ objectPosition: media.position }}
-          sizes="(max-width: 768px) 100vw, 48vw"
+          // The photo layer spans the full section width (clip-path crops it).
+          sizes="100vw"
         />
         <div
           className="absolute inset-0 bg-asip-ink/35 md:bg-asip-ink/20"

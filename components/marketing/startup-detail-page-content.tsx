@@ -3,6 +3,7 @@ import Image from "next/image";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 
 import { StartupCard } from "@/components/marketing/startup-card";
+import { StartupLogo } from "@/components/marketing/startup-logo";
 import { buttonVariants } from "@/components/ui/button";
 import type { Locale } from "@/constants/locales";
 import { publicPath } from "@/constants/routes";
@@ -173,17 +174,27 @@ export function StartupDetailPageContent({
         </div>
 
         <div className="mx-auto mt-6 w-full max-w-7xl px-5 sm:mt-8 sm:px-8 lg:px-10">
-          <div className="relative aspect-[16/10] w-full overflow-hidden rounded-lg bg-white md:aspect-[2/1]">
-            {heroImage ? (
+          <div
+            className={cn(
+              "relative w-full overflow-hidden rounded-lg bg-white",
+              // Logo-only: a compact band, since the logo is never enlarged.
+              isLogoHero ? "h-48 sm:h-60" : "aspect-[16/10] md:aspect-[2/1]",
+            )}
+          >
+            {isLogoHero && startup.logo_url ? (
+              <StartupLogo
+                src={startup.logo_url}
+                priority
+                className="p-10 sm:p-16"
+              />
+            ) : heroImage ? (
               <>
                 <Image
                   src={heroImage}
                   alt=""
                   fill
                   priority
-                  className={
-                    isLogoHero ? "object-contain p-10 sm:p-16" : "object-cover"
-                  }
+                  className="object-cover"
                   style={
                     cover
                       ? {
