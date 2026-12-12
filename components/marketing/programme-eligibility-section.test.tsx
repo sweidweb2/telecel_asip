@@ -5,7 +5,7 @@ import { ProgrammeEligibilitySection } from "@/components/marketing/programme-el
 import { programmeCopyFor } from "@/constants/programme-copy";
 
 describe("ProgrammeEligibilitySection", () => {
-  it("renders the checklist title and all eligibility items", () => {
+  it("renders the title and “Details coming soon.” with no checklist", () => {
     const copy = programmeCopyFor("en").eligibility;
 
     render(<ProgrammeEligibilitySection copy={copy} />);
@@ -14,11 +14,9 @@ describe("ProgrammeEligibilitySection", () => {
       screen.getByRole("heading", { level: 2, name: copy.title }),
     ).toBeInTheDocument();
 
-    for (const item of copy.items) {
-      expect(screen.getByText(item)).toBeInTheDocument();
-    }
-
-    expect(copy.items).toHaveLength(6);
+    expect(screen.getByText("Details coming soon.")).toBeInTheDocument();
+    expect(screen.queryAllByRole("listitem")).toHaveLength(0);
+    expect(copy.items).toHaveLength(0);
   });
 
   it("does not render the cohort notice on the public page", () => {

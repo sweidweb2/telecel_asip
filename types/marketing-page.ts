@@ -269,7 +269,10 @@ export type ProgrammePageCopy = {
   };
   eligibility: {
     title: string;
+    /** Checklist; empty while cohort eligibility is unconfirmed. */
     items: string[];
+    /** Shown instead of the checklist ("Details coming soon."). */
+    status?: string;
     imageAlt: string;
     /**
      * Kept for future cohort-criteria swap; not rendered on the public page.

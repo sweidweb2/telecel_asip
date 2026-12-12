@@ -8,7 +8,7 @@ type ProgrammeEligibilitySectionProps = {
 };
 
 /**
- * Programme “General eligibility” — checklist with a right-side photo of
+ * Programme “Eligibility” — “Details coming soon.” until the cohort is confirmed (checklist when set), with a right-side photo of
  * ASIP founders in a working session (real programme photography).
  * Cohort-swap notice stays out of the public render (internal implementation only).
  */
@@ -30,6 +30,12 @@ export function ProgrammeEligibilitySection({
             >
               {copy.title}
             </h2>
+
+            {copy.status ? (
+              <p className="mt-8 text-base leading-7 text-foreground sm:mt-10 sm:text-lg sm:leading-8">
+                {copy.status}
+              </p>
+            ) : null}
 
             <ul className="mt-8 space-y-3.5 sm:mt-10 sm:space-y-4">
               {copy.items.map((item) => (

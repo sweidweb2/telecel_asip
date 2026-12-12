@@ -111,18 +111,13 @@ const en: ProgrammePageCopy = {
     ],
   },
   eligibility: {
-    title: "General eligibility",
+    title: "Eligibility",
     imageAlt: "ASIP founders working on laptops during a programme session",
-    items: [
-      // Text Pack v2 §07 "General eligibility", verbatim. Cohort-specific
-      // criteria replace this only once formally confirmed.
-      "African-founded, Africa-focused or solving a material challenge in African markets.",
-      "Technology-led product, platform or business model with credible potential to scale.",
-      "Committed founding team with relevant insight and the ability to execute.",
-      "Evidence of a real market need. Traction requirements may vary by cohort.",
-      "Clear potential for commercial, social or economic value.",
-      "Ability to participate fully in the published programme format and timetable.",
-    ],
+    // Cohort eligibility, timing and dates are unconfirmed: nothing provisional
+    // is published (client direction). Restore the Text Pack v2 §07 checklist
+    // only once the cohort details are formally confirmed.
+    items: [],
+    status: "Details coming soon.",
     notice: "",
   },
   ctaSection: {
@@ -181,16 +176,10 @@ const fr: ProgrammePageCopy = {
     ],
   },
   eligibility: {
-    title: "Éligibilité générale",
+    title: "Éligibilité",
     imageAlt: "Fondateurs ASIP travaillant sur ordinateur lors d’une session du programme",
-    items: [
-      "Fondée en Afrique, centrée sur l’Afrique ou répondant à un défi important sur les marchés africains.",
-      "Produit, plateforme ou modèle économique fondé sur la technologie, avec un potentiel crédible de passage à l’échelle.",
-      "Équipe fondatrice engagée, dotée d’une compréhension pertinente du marché et de la capacité d’exécuter.",
-      "Preuve d’un besoin réel du marché. Les exigences de traction peuvent varier selon la cohorte.",
-      "Potentiel clair de valeur commerciale, sociale ou économique.",
-      "Capacité à participer pleinement au format et au calendrier publiés du programme.",
-    ],
+    items: [],
+    status: "Détails à venir.",
     notice: "",
   },
   ctaSection: {

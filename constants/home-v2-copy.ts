@@ -121,7 +121,7 @@ const en: HomeV2Copy = {
     description:
       "The next ASIP chapter focuses on founders applying AI to real business problems, using it to build better products, improve productivity and create measurable advantage in African markets.",
     statusClosed:
-      "Applications are not currently open. Register your interest to receive confirmed eligibility, dates and application details when announced.",
+      "Details coming soon. Applications are not currently open: register your interest to be told when they are announced.",
     statusOpen:
       "Applications are open. If you are building a technology-led solution for African markets and the published cohort criteria fit your company, we want to hear from you.",
     founderCta: { slug: "programme", label: "Explore the AI Next Cohort" },
@@ -236,7 +236,7 @@ const fr: HomeV2Copy = {
     description:
       "Le prochain chapitre d’ASIP se concentre sur les fondateurs qui appliquent l’IA à de vrais problèmes business, pour créer de meilleurs produits, améliorer la productivité et bâtir un avantage mesurable sur les marchés africains.",
     statusClosed:
-      "Les candidatures ne sont pas ouvertes. Manifestez votre intérêt pour recevoir l’éligibilité, les dates et les modalités confirmées dès leur annonce.",
+      "Détails à venir. Les candidatures ne sont pas ouvertes : manifestez votre intérêt pour être informé dès leur annonce.",
     statusOpen:
       "Les candidatures sont ouvertes. Si vous développez une solution technologique pour les marchés africains et que les critères publiés de la cohorte correspondent à votre entreprise, nous voulons vous entendre.",
     founderCta: { slug: "programme", label: "Découvrir la cohorte IA" },
