@@ -298,7 +298,7 @@ export function HomePathwaysSection({
               {statItems.length > 0 ? (
                 <dl
                   className={cn(
-                    "grid grid-cols-2 gap-4 border-t border-white/15 pt-6",
+                    "grid grid-cols-3 gap-4 border-t border-white/15 pt-6",
                     columns === 1 && "lg:border-t-0 lg:pt-0",
                   )}
                 >

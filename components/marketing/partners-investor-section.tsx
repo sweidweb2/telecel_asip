@@ -123,7 +123,7 @@ export function PartnersInvestorSection({
                 {copy.markets.description}
               </p>
               {stats.length > 0 ? (
-                <dl className="mt-6 grid grid-cols-2 gap-4">
+                <dl className="mt-6 grid grid-cols-3 gap-4">
                   {stats.map((stat) => (
                     <div key={stat.id} className="flex flex-col-reverse gap-1">
                       <dt className="text-sm text-muted-foreground">{stat.label}</dt>
