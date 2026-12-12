@@ -107,6 +107,7 @@ export function ProgrammeAudienceSection({
           </Link>
         </div>
 
+        {copy.highlights.length > 0 ? (
         <ul className="mt-12 flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:gap-x-8 sm:gap-y-3">
           {copy.highlights.map((item) => {
             const Icon = HIGHLIGHT_ICONS[item.id];
@@ -123,6 +124,7 @@ export function ProgrammeAudienceSection({
             );
           })}
         </ul>
+        ) : null}
       </div>
     </section>
   );

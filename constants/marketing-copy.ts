@@ -10,7 +10,7 @@ type MarketingCopy = Record<MarketingContentSlug, MarketingPageCopy>;
 const FAQ_EN = {
   what: "ASIP is Telecel Group’s Africa Startup Initiative Program, launched in 2019 to help ambitious technology founders build stronger companies through structured development, market access and an ecosystem of mentors, investors and partners.",
   ai: "It is the 2026 programme direction, focused on founders applying AI to practical business challenges and measurable growth. Cohort details are published only when formally confirmed.",
-  who: "Eligibility varies by cohort. ASIP generally looks for committed founders, a technology-led solution, evidence of a real market need and credible potential to scale in African markets.",
+  who: "Details coming soon.",
   open: "Not unless the website explicitly shows an open application state. If applications are closed, register your interest to receive confirmed dates, criteria and application details.",
   invest: "No. Participation in ASIP does not guarantee investment. Any investment discussion is subject to separate evaluation, terms and decision-making.",
   format: "Format varies by cohort. The confirmed delivery format, locations and timetable are published with the cohort details.",
@@ -147,7 +147,7 @@ const en: MarketingCopy = {
     eyebrow: "AI Next Cohort",
     title: "Your next build could start here.",
     description:
-      "Applications are not currently open. Register your interest in the AI Next Cohort to receive confirmed dates, eligibility criteria and application details when announced.",
+      "Applications are not currently open. Details coming soon. Register your interest in the AI Next Cohort to be told when they are announced.",
     notice: "",
     sectionTitle: "",
     sectionDescription: "",
@@ -250,7 +250,7 @@ const en: MarketingCopy = {
 const FAQ_FR = {
   what: "ASIP est l’Africa Startup Initiative Program du Groupe Telecel, lancé en 2019 pour aider des fondateurs technologiques ambitieux à bâtir des entreprises plus solides grâce à un accompagnement structuré, à l’accès aux marchés et à un écosystème de mentors, d’investisseurs et de partenaires.",
   ai: "C’est l’orientation 2026 du programme, centrée sur les fondateurs qui appliquent l’IA à des défis métier concrets et à une croissance mesurable. Les détails de la cohorte ne sont publiés qu’une fois officiellement confirmés.",
-  who: "L’éligibilité varie selon la cohorte. ASIP recherche généralement des fondateurs engagés, une solution technologique, la preuve d’un besoin réel du marché et un potentiel crédible de croissance sur les marchés africains.",
+  who: "Détails à venir.",
   open: "Non, sauf si le site affiche explicitement que les candidatures sont ouvertes. Si elles sont fermées, manifestez votre intérêt pour recevoir les dates, critères et modalités confirmés.",
   invest: "Non. La participation à ASIP ne garantit pas un investissement. Toute discussion d’investissement fait l’objet d’une évaluation, de conditions et d’une décision distinctes.",
   format: "Le format varie selon la cohorte. Le format, les lieux et le calendrier confirmés sont publiés avec les détails de la cohorte.",
@@ -358,7 +358,7 @@ const fr: MarketingCopy = {
     eyebrow: "Cohorte IA",
     title: "Votre prochaine étape pourrait commencer ici.",
     description:
-      "Les candidatures ne sont pas ouvertes. Manifestez votre intérêt pour la cohorte IA afin de recevoir les dates, les critères d’éligibilité et les modalités confirmés dès leur annonce.",
+      "Les candidatures ne sont pas ouvertes. Détails à venir. Manifestez votre intérêt pour la cohorte IA afin d’être informé dès leur annonce.",
     notice: "",
     sectionTitle: "",
     sectionDescription: "",

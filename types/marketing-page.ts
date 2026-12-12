@@ -273,6 +273,8 @@ export type ProgrammePageCopy = {
     items: string[];
     /** Shown instead of the checklist ("Details coming soon."). */
     status?: string;
+    /** Optional supporting line under the status. */
+    statusNote?: string;
     imageAlt: string;
     /**
      * Kept for future cohort-criteria swap; not rendered on the public page.

@@ -26,13 +26,10 @@ const en: ProgrammePageCopy = {
   audience: {
     eyebrow: "Who it is for",
     title: "Built for ambitious technology ventures solving real market problems.",
-    description:
-      "Exact stage, sector, geography and selection criteria are confirmed for each cohort. At a minimum, ASIP looks for strong founder insight, a credible technology-led solution, evidence of market need and the ambition to scale.",
-    highlights: [
-      { id: "team", label: "Founder insight" },
-      { id: "product", label: "Technology-led solution" },
-      { id: "market", label: "Evidence of market need" },
-    ],
+    // Stage, sector, geography and selection criteria are unconfirmed: nothing
+    // provisional is published (client direction).
+    description: "Details coming soon.",
+    highlights: [],
   },
   journey: {
     title: "Founder journey",
@@ -118,6 +115,7 @@ const en: ProgrammePageCopy = {
     // only once the cohort details are formally confirmed.
     items: [],
     status: "Details coming soon.",
+    statusNote: "Register your interest to be told when cohort details are announced.",
     notice: "",
   },
   ctaSection: {
@@ -146,13 +144,8 @@ const fr: ProgrammePageCopy = {
   audience: {
     eyebrow: "Pour qui",
     title: "Conçu pour des entreprises technologiques ambitieuses qui résolvent de vrais problèmes de marché.",
-    description:
-      "Le stade, le secteur, la géographie et les critères de sélection sont confirmés pour chaque cohorte. Au minimum, ASIP recherche une solide connaissance du problème, une solution technologique crédible, des preuves d’un besoin réel et l’ambition de grandir.",
-    highlights: [
-      { id: "team", label: "Connaissance du problème" },
-      { id: "product", label: "Solution technologique" },
-      { id: "market", label: "Besoin de marché prouvé" },
-    ],
+    description: "Détails à venir.",
+    highlights: [],
   },
   journey: {
     title: "Parcours fondateur",
@@ -180,6 +173,7 @@ const fr: ProgrammePageCopy = {
     imageAlt: "Fondateurs ASIP travaillant sur ordinateur lors d’une session du programme",
     items: [],
     status: "Détails à venir.",
+    statusNote: "Manifestez votre intérêt pour être informé dès que les détails de la cohorte seront annoncés.",
     notice: "",
   },
   ctaSection: {

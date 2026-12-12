@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 
 import { ProgrammeEligibilitySection } from "@/components/marketing/programme-eligibility-section";
 import { programmeCopyFor } from "@/constants/programme-copy";
+import { intakeCtaFor } from "@/lib/marketing/intake-cta";
 
 describe("ProgrammeEligibilitySection", () => {
   it("renders the title and “Details coming soon.” with no checklist", () => {
@@ -17,6 +18,17 @@ describe("ProgrammeEligibilitySection", () => {
     expect(screen.getByText("Details coming soon.")).toBeInTheDocument();
     expect(screen.queryAllByRole("listitem")).toHaveLength(0);
     expect(copy.items).toHaveLength(0);
+  });
+
+  it("links to the intake CTA under the status card", () => {
+    const copy = programmeCopyFor("en").eligibility;
+    const intake = intakeCtaFor("en", false);
+    render(<ProgrammeEligibilitySection copy={copy} intake={intake} />);
+
+    expect(screen.getByRole("link", { name: intake.label })).toHaveAttribute(
+      "href",
+      intake.href,
+    );
   });
 
   it("does not render the cohort notice on the public page", () => {

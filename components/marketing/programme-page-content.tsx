@@ -59,7 +59,7 @@ export function ProgrammePageContent({
 
       <ProgrammeValueSection copy={copy.value} />
 
-      <ProgrammeEligibilitySection copy={copy.eligibility} />
+      <ProgrammeEligibilitySection copy={copy.eligibility} intake={intake} />
 
       <ProgrammePastChaptersSection locale={locale} cohorts={cohorts} />
 
