@@ -1,4 +1,4 @@
-import { MailIcon, MapPinIcon, PhoneIcon } from "lucide-react";
+import { BriefcaseIcon, MailIcon, MapPinIcon, NewspaperIcon, PhoneIcon } from "lucide-react";
 import type { ReactNode } from "react";
 
 import type { ContactLabels } from "@/components/marketing/contact-labels";
@@ -9,7 +9,12 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { EnquiryContactList } from "@/components/marketing/enquiry-contact-list";
 import { CONTACT } from "@/constants/contact";
+import {
+  INVESTOR_ENQUIRY_CONTACTS,
+  MEDIA_ENQUIRY_CONTACTS,
+} from "@/constants/enquiry-routes";
 
 type ContactInfoCardProps = {
   labels: ContactLabels;
@@ -63,6 +68,18 @@ export function ContactInfoCard({ labels }: ContactInfoCardProps) {
           >
             {CONTACT.email}
           </a>
+        </InfoRow>
+        <InfoRow icon={<NewspaperIcon className="size-4" />} label={labels.mediaContactLabel}>
+          <EnquiryContactList
+            contacts={MEDIA_ENQUIRY_CONTACTS}
+            linkClassName="text-foreground"
+          />
+        </InfoRow>
+        <InfoRow icon={<BriefcaseIcon className="size-4" />} label={labels.investorContactLabel}>
+          <EnquiryContactList
+            contacts={INVESTOR_ENQUIRY_CONTACTS}
+            linkClassName="text-foreground"
+          />
         </InfoRow>
         <InfoRow icon={<PhoneIcon className="size-4" />} label={labels.phoneLabel}>
           <a

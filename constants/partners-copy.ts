@@ -51,6 +51,7 @@ const en: PartnersPageCopy = {
       title: "How to engage",
       description: "Tell us your focus and the ASIP team will follow up where there is a relevant fit.",
       cta: "Register investor interest",
+      contactLabel: "Investor enquiries",
     },
     guardrail:
       "Not every ASIP company is fundraising, and ASIP does not offer direct investment access. Investment conversations are case-specific and subject to founder consent and applicable terms.",
@@ -134,6 +135,7 @@ const fr: PartnersPageCopy = {
       title: "Comment s’engager",
       description: "Indiquez-nous votre focus et l’équipe ASIP reviendra vers vous lorsqu’une adéquation pertinente existe.",
       cta: "Manifester un intérêt investisseur",
+      contactLabel: "Demandes investisseurs",
     },
     guardrail:
       "Toutes les entreprises ASIP ne lèvent pas de fonds, et ASIP n’offre pas d’accès direct à l’investissement. Les échanges d’investissement se font au cas par cas, sous réserve du consentement des fondateurs et des conditions applicables.",

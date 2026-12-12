@@ -6,6 +6,8 @@ import {
   MarketingCtaRow,
   OutlineCtaLink,
 } from "@/components/marketing/page-elements";
+import { EnquiryContactList } from "@/components/marketing/enquiry-contact-list";
+import { INVESTOR_ENQUIRY_CONTACTS } from "@/constants/enquiry-routes";
 import { StartupCard } from "@/components/marketing/startup-card";
 import type { Locale } from "@/constants/locales";
 import { publicPath } from "@/constants/routes";
@@ -203,6 +205,16 @@ export function PartnersInvestorSection({
                   {copy.engage.cta}
                 </CoralCtaLink>
               </MarketingCtaRow>
+              <div className="mt-6 border-t border-white/15 pt-5">
+                <p className="text-xs font-medium tracking-wide text-white/60 uppercase">
+                  {copy.engage.contactLabel}
+                </p>
+                <EnquiryContactList
+                  contacts={INVESTOR_ENQUIRY_CONTACTS}
+                  className="mt-2 text-sm leading-6 text-white/85"
+                  linkClassName="text-white"
+                />
+              </div>
               <p className="mt-5 text-xs leading-5 text-white/60">
                 {copy.guardrail}
               </p>

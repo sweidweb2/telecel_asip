@@ -341,7 +341,7 @@ export type PartnersPageCopy = {
       cta: string;
     };
     activity: { title: string; description: string; aiCta: string; insightsCta: string };
-    engage: { title: string; description: string; cta: string };
+    engage: { title: string; description: string; cta: string; contactLabel: string };
     guardrail: string;
   };
   types: {
