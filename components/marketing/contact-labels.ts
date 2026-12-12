@@ -18,6 +18,9 @@ export type ContactLabels = {
   infoDescription: string;
   addressLabel: string;
   emailLabel: string;
+  directContactsTitle: string;
+  mediaContactLabel: string;
+  investorContactLabel: string;
   phoneLabel: string;
   formTitle: string;
   formDescription: string;
@@ -74,6 +77,9 @@ const EN: ContactLabels = {
   infoDescription: "Reach the ASIP team by post, email or phone.",
   addressLabel: "Address",
   emailLabel: "Email",
+  directContactsTitle: "Direct enquiries",
+  mediaContactLabel: "Media enquiries",
+  investorContactLabel: "Investor enquiries",
   phoneLabel: "Phone number",
   formTitle: "Send a message",
   formDescription: "Tell us how we can help. We will get back to you shortly.",
@@ -132,6 +138,9 @@ const FR: ContactLabels = {
     "Contactez l’équipe ASIP par courrier, e-mail ou téléphone.",
   addressLabel: "Adresse",
   emailLabel: "E-mail",
+  directContactsTitle: "Demandes directes",
+  mediaContactLabel: "Demandes presse",
+  investorContactLabel: "Demandes investisseurs",
   phoneLabel: "Numéro de téléphone",
   formTitle: "Envoyer un message",
   formDescription:

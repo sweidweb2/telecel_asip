@@ -56,7 +56,8 @@ export function ProgrammeAudienceSection({
           fill
           className="object-cover"
           style={{ objectPosition: media.position }}
-          sizes="(max-width: 768px) 100vw, 48vw"
+          // The photo layer spans the full section width (clip-path crops it).
+          sizes="100vw"
         />
         <div
           className="absolute inset-0 bg-asip-ink/35 md:bg-asip-ink/20"
@@ -107,6 +108,7 @@ export function ProgrammeAudienceSection({
           </Link>
         </div>
 
+        {copy.highlights.length > 0 ? (
         <ul className="mt-12 flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:gap-x-8 sm:gap-y-3">
           {copy.highlights.map((item) => {
             const Icon = HIGHLIGHT_ICONS[item.id];
@@ -123,6 +125,7 @@ export function ProgrammeAudienceSection({
             );
           })}
         </ul>
+        ) : null}
       </div>
     </section>
   );

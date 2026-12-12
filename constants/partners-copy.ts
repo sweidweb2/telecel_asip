@@ -32,7 +32,11 @@ const en: PartnersPageCopy = {
     markets: {
       title: "Sectors and markets",
       description: "Where portfolio companies are based. Application reach is wider and is not shown as portfolio presence.",
-      companiesLabel: "Published portfolio companies",
+      stats: [
+        { id: "companies", value: "40", label: "Portfolio companies" },
+        { id: "scale-ups", value: "2", label: "Scale-ups" },
+        { id: "markets", value: "12", label: "Markets" },
+      ],
       marketsLabel: "Portfolio markets",
       sectorsLabel: "Sectors",
       cta: "Filter the portfolio",
@@ -47,6 +51,7 @@ const en: PartnersPageCopy = {
       title: "How to engage",
       description: "Tell us your focus and the ASIP team will follow up where there is a relevant fit.",
       cta: "Register investor interest",
+      contactLabel: "Investor enquiries",
     },
     guardrail:
       "Not every ASIP company is fundraising, and ASIP does not offer direct investment access. Investment conversations are case-specific and subject to founder consent and applicable terms.",
@@ -111,7 +116,11 @@ const fr: PartnersPageCopy = {
     markets: {
       title: "Secteurs et marchés",
       description: "Là où sont basées les entreprises du portefeuille. La portée des candidatures est plus large et n’est pas présentée comme une présence du portefeuille.",
-      companiesLabel: "Entreprises publiées du portefeuille",
+      stats: [
+        { id: "companies", value: "40", label: "Entreprises du portefeuille" },
+        { id: "scale-ups", value: "2", label: "Scale-ups" },
+        { id: "markets", value: "12", label: "Marchés" },
+      ],
       marketsLabel: "Marchés du portefeuille",
       sectorsLabel: "Secteurs",
       cta: "Filtrer le portefeuille",
@@ -126,6 +135,7 @@ const fr: PartnersPageCopy = {
       title: "Comment s’engager",
       description: "Indiquez-nous votre focus et l’équipe ASIP reviendra vers vous lorsqu’une adéquation pertinente existe.",
       cta: "Manifester un intérêt investisseur",
+      contactLabel: "Demandes investisseurs",
     },
     guardrail:
       "Toutes les entreprises ASIP ne lèvent pas de fonds, et ASIP n’offre pas d’accès direct à l’investissement. Les échanges d’investissement se font au cas par cas, sous réserve du consentement des fondateurs et des conditions applicables.",

@@ -173,29 +173,18 @@ export function HomeProofStrip({ copy }: { copy: HomeV2Copy["proof"] }) {
 /* 04 + 05 · Founder / Investor pathways (split screen, anchored)             */
 /* -------------------------------------------------------------------------- */
 
-export type PortfolioStats = { companies: number; markets: number; sectors: number };
-
 export function HomePathwaysSection({
   locale,
   founder,
   investor,
-  stats = null,
 }: {
   locale: Locale;
   founder: HomeV2Copy["founder"] | null;
   investor: HomeV2Copy["investor"] | null;
-  /** Live counts from the published portfolio; hidden when unavailable. */
-  stats?: PortfolioStats | null;
 }) {
   const journeySteps = programmeCopyFor(locale).journey.steps.map((step) => step.title);
-  const statItems =
-    stats && investor
-      ? [
-          { value: stats.companies, label: investor.statLabels.companies },
-          { value: stats.markets, label: investor.statLabels.markets },
-          // Sectors are not counted: CMS sector values mix combined tags.
-        ].filter((item) => item.value > 0)
-      : [];
+  // Approved static figures; companies and scale-ups are never summed.
+  const statItems = investor?.stats ?? [];
 
   const columns = Number(Boolean(founder)) + Number(Boolean(investor));
 
@@ -309,12 +298,12 @@ export function HomePathwaysSection({
               {statItems.length > 0 ? (
                 <dl
                   className={cn(
-                    "grid grid-cols-2 gap-4 border-t border-white/15 pt-6",
+                    "grid grid-cols-3 gap-4 border-t border-white/15 pt-6",
                     columns === 1 && "lg:border-t-0 lg:pt-0",
                   )}
                 >
                   {statItems.map((item) => (
-                    <div key={item.label} className="flex flex-col-reverse gap-1">
+                    <div key={item.id} className="flex flex-col-reverse gap-1">
                       <dt className="text-xs leading-5 text-white/60 sm:text-sm">
                         {item.label}
                       </dt>

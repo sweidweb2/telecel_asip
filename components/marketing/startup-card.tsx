@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowUpRight, MapPin, TrendingUp } from "lucide-react";
 
+import { StartupLogo } from "@/components/marketing/startup-logo";
 import type { Locale } from "@/constants/locales";
 import { startupCoverFor } from "@/constants/startup-cover-review";
 import { founderStartupPath } from "@/constants/routes";
@@ -51,14 +52,19 @@ export function StartupCard({
       )}
     >
       <div className="relative aspect-[2/1] w-full shrink-0 overflow-hidden bg-white">
-        {heroImage ? (
+        {isLogoHero && startup.logo_url ? (
+          <StartupLogo
+            src={startup.logo_url}
+            className="p-4 transition-transform duration-500 group-hover:scale-[1.04] sm:p-5"
+          />
+        ) : heroImage ? (
           <Image
             src={heroImage}
             alt=""
             fill
             className={cn(
               "transition-transform duration-500 group-hover:scale-[1.04]",
-              isLogoHero ? "object-contain p-4 sm:p-5" : "object-cover",
+              "object-cover",
             )}
             style={
               cover

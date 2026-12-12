@@ -9,8 +9,8 @@ import { footerLabelsFor } from "@/components/layout/site-footer-labels";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { navLabelsFor } from "@/components/layout/site-nav-labels";
 import { SiteNavbar } from "@/components/layout/site-navbar";
+import { intakeHrefFor } from "@/lib/marketing/intake-cta";
 import { partnersCopyFor } from "@/constants/partners-copy";
-import { publicPath } from "@/constants/routes";
 import { getCurrentUserProfile } from "@/data/users";
 import { getOpenApplications } from "@/data/settings";
 import { localeFromParams } from "@/lib/i18n/locale-params";
@@ -46,9 +46,10 @@ export default async function MarketingLayout({
   navLabels.apply = primaryCta;
   // Investors get the Partners route label instead of founder registration.
   if (!portalCta) {
+    // "Discuss collaboration" opens the investor tab of the active intake page.
     const discuss = partnersCopyFor(locale).hero.cta;
     navLabels.investorApply = {
-      href: publicPath(locale, discuss.slug),
+      href: intakeHrefFor(primaryCta, "investor"),
       label: discuss.label,
     };
   }

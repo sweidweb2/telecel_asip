@@ -108,35 +108,24 @@ describe("HomePathwaysSection", () => {
     expect(container.querySelector("#investors")).not.toBeNull();
   });
 
-  it("hides portfolio counts when they are unavailable or zero", () => {
-    const { container, rerender } = render(
-      <HomePathwaysSection locale="en" founder={copy.founder} investor={copy.investor} stats={null} />,
+  it("shows the approved figures: 40 companies, 2 scale-ups, 12 markets", () => {
+    const { container } = render(
+      <HomePathwaysSection locale="en" founder={copy.founder} investor={copy.investor} />,
     );
-    expect(container.querySelector("#investors dl")).toBeNull();
-
-    rerender(
-      <HomePathwaysSection
-        locale="en"
-        founder={copy.founder}
-        investor={copy.investor}
-        stats={{ companies: 0, markets: 0, sectors: 0 }}
-      />,
-    );
-    expect(container.querySelector("#investors dl")).toBeNull();
-  });
-
-  it("shows company and market counts, not sectors", () => {
-    render(
-      <HomePathwaysSection
-        locale="en"
-        founder={copy.founder}
-        investor={copy.investor}
-        stats={{ companies: 42, markets: 12, sectors: 26 }}
-      />,
-    );
-    expect(screen.getByText(copy.investor.statLabels.companies)).toBeInTheDocument();
-    expect(screen.getByText(copy.investor.statLabels.markets)).toBeInTheDocument();
-    expect(screen.queryByText(copy.investor.statLabels.sectors)).not.toBeInTheDocument();
+    const dl = container.querySelector("#investors dl");
+    expect(dl).not.toBeNull();
+    // Each stat pairs its label (dt) with its value (dd).
+    const pairs = [...(dl?.querySelectorAll("dt") ?? [])].map((dt) => [
+      dt.textContent,
+      dt.nextElementSibling?.textContent,
+    ]);
+    expect(pairs).toEqual([
+      ["Portfolio companies", "40"],
+      ["Scale-ups", "2"],
+      ["Markets", "12"],
+    ]);
+    // Companies and scale-ups are never presented as a combined 42.
+    expect(dl?.textContent).not.toContain("42");
   });
 });
 

@@ -23,14 +23,14 @@ export async function generateMetadata({
           path: "/programme",
           title: "Programme ASIP | Construire l’avantage IA",
           description:
-            "Découvrez le fonctionnement d’ASIP, ce que les fondateurs y gagnent, l’orientation IA 2026, l’éligibilité et le statut actuel des candidatures.",
+            "Découvrez le fonctionnement d’ASIP, ce que les fondateurs y gagnent, l’orientation IA 2026 et le statut actuel des candidatures. Détails de la cohorte à venir.",
         }
       : {
           locale,
           path: "/programme",
           title: "ASIP Programme | Building the AI Advantage",
           description:
-            "See how ASIP works, what founders gain, the 2026 AI direction, eligibility guidance and current application status.",
+            "See how ASIP works, what founders gain, the 2026 AI direction and current application status. Cohort details coming soon.",
         },
   );
 }

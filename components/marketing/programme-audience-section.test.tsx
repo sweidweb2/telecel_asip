@@ -32,9 +32,10 @@ describe("ProgrammeAudienceSection", () => {
       screen.getByRole("link", { name: intake.label }),
     ).toHaveAttribute("href", intake.href);
 
-    for (const item of copy.highlights) {
-      expect(screen.getByText(item.label)).toBeInTheDocument();
-    }
+    // Cohort criteria are unconfirmed: no highlight list, only "Details coming soon."
+    expect(copy.description).toBe("Details coming soon.");
+    expect(copy.highlights).toHaveLength(0);
+    expect(screen.queryAllByRole("listitem")).toHaveLength(0);
   });
 
   it("promotes Apply when applications are open", () => {

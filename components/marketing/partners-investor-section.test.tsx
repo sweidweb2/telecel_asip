@@ -59,8 +59,11 @@ describe("PartnersInvestorSection", () => {
     // Featured companies capped at four.
     expect(screen.getAllByText(/^Startup \d$/)).toHaveLength(4);
     // Final counts in the HTML, never an animated 0.
-    expect(screen.getByText("42")).toBeInTheDocument();
+    // Approved figures: 40 companies and 2 scale-ups stay separate, never 42.
+    expect(screen.getByText("40")).toBeInTheDocument();
     expect(screen.getByText("2")).toBeInTheDocument();
+    expect(screen.getByText("12")).toBeInTheDocument();
+    expect(screen.queryByText("42")).not.toBeInTheDocument();
   });
 
   it("links markets and sectors to the filtered portfolio", () => {

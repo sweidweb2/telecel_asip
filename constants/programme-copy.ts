@@ -26,13 +26,10 @@ const en: ProgrammePageCopy = {
   audience: {
     eyebrow: "Who it is for",
     title: "Built for ambitious technology ventures solving real market problems.",
-    description:
-      "Exact stage, sector, geography and selection criteria are confirmed for each cohort. At a minimum, ASIP looks for strong founder insight, a credible technology-led solution, evidence of market need and the ambition to scale.",
-    highlights: [
-      { id: "team", label: "Founder insight" },
-      { id: "product", label: "Technology-led solution" },
-      { id: "market", label: "Evidence of market need" },
-    ],
+    // Stage, sector, geography and selection criteria are unconfirmed: nothing
+    // provisional is published (client direction).
+    description: "Details coming soon.",
+    highlights: [],
   },
   journey: {
     title: "Founder journey",
@@ -111,18 +108,14 @@ const en: ProgrammePageCopy = {
     ],
   },
   eligibility: {
-    title: "General eligibility",
+    title: "Eligibility",
     imageAlt: "ASIP founders working on laptops during a programme session",
-    items: [
-      // Text Pack v2 §07 "General eligibility", verbatim. Cohort-specific
-      // criteria replace this only once formally confirmed.
-      "African-founded, Africa-focused or solving a material challenge in African markets.",
-      "Technology-led product, platform or business model with credible potential to scale.",
-      "Committed founding team with relevant insight and the ability to execute.",
-      "Evidence of a real market need. Traction requirements may vary by cohort.",
-      "Clear potential for commercial, social or economic value.",
-      "Ability to participate fully in the published programme format and timetable.",
-    ],
+    // Cohort eligibility, timing and dates are unconfirmed: nothing provisional
+    // is published (client direction). Restore the Text Pack v2 §07 checklist
+    // only once the cohort details are formally confirmed.
+    items: [],
+    status: "Details coming soon.",
+    statusNote: "Register your interest to be told when cohort details are announced.",
     notice: "",
   },
   ctaSection: {
@@ -151,13 +144,8 @@ const fr: ProgrammePageCopy = {
   audience: {
     eyebrow: "Pour qui",
     title: "Conçu pour des entreprises technologiques ambitieuses qui résolvent de vrais problèmes de marché.",
-    description:
-      "Le stade, le secteur, la géographie et les critères de sélection sont confirmés pour chaque cohorte. Au minimum, ASIP recherche une solide connaissance du problème, une solution technologique crédible, des preuves d’un besoin réel et l’ambition de grandir.",
-    highlights: [
-      { id: "team", label: "Connaissance du problème" },
-      { id: "product", label: "Solution technologique" },
-      { id: "market", label: "Besoin de marché prouvé" },
-    ],
+    description: "Détails à venir.",
+    highlights: [],
   },
   journey: {
     title: "Parcours fondateur",
@@ -181,16 +169,11 @@ const fr: ProgrammePageCopy = {
     ],
   },
   eligibility: {
-    title: "Éligibilité générale",
+    title: "Éligibilité",
     imageAlt: "Fondateurs ASIP travaillant sur ordinateur lors d’une session du programme",
-    items: [
-      "Fondée en Afrique, centrée sur l’Afrique ou répondant à un défi important sur les marchés africains.",
-      "Produit, plateforme ou modèle économique fondé sur la technologie, avec un potentiel crédible de passage à l’échelle.",
-      "Équipe fondatrice engagée, dotée d’une compréhension pertinente du marché et de la capacité d’exécuter.",
-      "Preuve d’un besoin réel du marché. Les exigences de traction peuvent varier selon la cohorte.",
-      "Potentiel clair de valeur commerciale, sociale ou économique.",
-      "Capacité à participer pleinement au format et au calendrier publiés du programme.",
-    ],
+    items: [],
+    status: "Détails à venir.",
+    statusNote: "Manifestez votre intérêt pour être informé dès que les détails de la cohorte seront annoncés.",
     notice: "",
   },
   ctaSection: {

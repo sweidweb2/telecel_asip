@@ -61,15 +61,10 @@ describe("pack wording", () => {
     expect(homeV2CopyFor("fr").hero.founder.label).not.toMatch(/^Startup$/i);
   });
 
-  it("uses the pack's six general eligibility bullets verbatim", () => {
-    expect(programmeCopyFor("en").eligibility.items).toEqual([
-      "African-founded, Africa-focused or solving a material challenge in African markets.",
-      "Technology-led product, platform or business model with credible potential to scale.",
-      "Committed founding team with relevant insight and the ability to execute.",
-      "Evidence of a real market need. Traction requirements may vary by cohort.",
-      "Clear potential for commercial, social or economic value.",
-      "Ability to participate fully in the published programme format and timetable.",
-    ]);
-    expect(programmeCopyFor("fr").eligibility.items).toHaveLength(6);
+  it("publishes no provisional eligibility, only “Details coming soon.”", () => {
+    expect(programmeCopyFor("en").eligibility.items).toEqual([]);
+    expect(programmeCopyFor("en").eligibility.status).toBe("Details coming soon.");
+    expect(programmeCopyFor("fr").eligibility.items).toEqual([]);
+    expect(programmeCopyFor("fr").eligibility.status).toBe("Détails à venir.");
   });
 });

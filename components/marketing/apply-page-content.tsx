@@ -7,6 +7,12 @@ import { InstitutionalHero } from "@/components/marketing/institutional-hero";
 import { PageCtaSection } from "@/components/marketing/page-cta-section";
 import { Section, SectionHeading } from "@/components/marketing/page-elements";
 import { Card, CardContent } from "@/components/ui/card";
+import { contactLabelsFor } from "@/components/marketing/contact-labels";
+import { EnquiryContactList } from "@/components/marketing/enquiry-contact-list";
+import {
+  INVESTOR_ENQUIRY_CONTACTS,
+  MEDIA_ENQUIRY_CONTACTS,
+} from "@/constants/enquiry-routes";
 import type { Locale } from "@/constants/locales";
 import { publicPath } from "@/constants/routes";
 import type { AudienceRole } from "@/lib/audience/audience-storage";
@@ -38,6 +44,7 @@ export function ApplyPageContent({
   openApplications,
   initialRole,
 }: ApplyPageContentProps) {
+  const contactLabels = contactLabelsFor(locale);
   const keepTab = initialRole
     ? `?${INTAKE_AUDIENCE_PARAM}=${initialRole}`
     : "";
@@ -63,17 +70,56 @@ export function ApplyPageContent({
       />
 
       <Section className="bg-white">
-        <Card className="bg-white text-asip-ink">
-          <CardContent>
-            <IntakeAudienceForms
-              locale={locale}
-              mode={mode}
-              founderLabels={applyLabelsFor(locale, mode)}
-              investorLabels={investorIntakeLabelsFor(locale, mode)}
-              initialRole={initialRole}
-            />
-          </CardContent>
-        </Card>
+        <div
+          className={
+            mode === "register"
+              ? "grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_17rem] xl:grid-cols-[minmax(0,1fr)_18rem]"
+              : undefined
+          }
+        >
+          <Card className="min-w-0 bg-white text-asip-ink">
+            <CardContent>
+              <IntakeAudienceForms
+                locale={locale}
+                mode={mode}
+                founderLabels={applyLabelsFor(locale, mode)}
+                investorLabels={investorIntakeLabelsFor(locale, mode)}
+                initialRole={initialRole}
+              />
+            </CardContent>
+          </Card>
+
+          {mode === "register" ? (
+            <aside
+              aria-label={contactLabels.directContactsTitle}
+              className="grid gap-4 sm:grid-cols-2 lg:sticky lg:top-28 lg:grid-cols-1"
+            >
+              {[
+                {
+                  label: contactLabels.mediaContactLabel,
+                  contacts: MEDIA_ENQUIRY_CONTACTS,
+                },
+                {
+                  label: contactLabels.investorContactLabel,
+                  contacts: INVESTOR_ENQUIRY_CONTACTS,
+                },
+              ].map((group) => (
+                <Card key={group.label} size="sm" className="bg-white text-asip-ink">
+                  <CardContent>
+                    <h2 className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
+                      {group.label}
+                    </h2>
+                    <EnquiryContactList
+                      contacts={group.contacts}
+                      className="mt-3 space-y-3 text-sm leading-6 [&_a]:block [&_span[aria-hidden]]:hidden"
+                      linkClassName="text-asip-ink"
+                    />
+                  </CardContent>
+                </Card>
+              ))}
+            </aside>
+          ) : null}
+        </div>
 
         {mode === "apply" ? (
           <div className="mt-10">

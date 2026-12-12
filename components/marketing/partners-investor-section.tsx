@@ -6,6 +6,8 @@ import {
   MarketingCtaRow,
   OutlineCtaLink,
 } from "@/components/marketing/page-elements";
+import { EnquiryContactList } from "@/components/marketing/enquiry-contact-list";
+import { INVESTOR_ENQUIRY_CONTACTS } from "@/constants/enquiry-routes";
 import { StartupCard } from "@/components/marketing/startup-card";
 import type { Locale } from "@/constants/locales";
 import { publicPath } from "@/constants/routes";
@@ -65,10 +67,7 @@ export function PartnersInvestorSection({
   const featured = (portfolio?.featured ?? []).slice(0, MAX_FEATURED);
   const sectors = investorSectorChips(portfolio?.sectors ?? []);
   const countries = portfolio?.countries ?? [];
-  const stats = [
-    { label: copy.markets.companiesLabel, value: portfolio?.companies ?? 0 },
-    { label: copy.markets.marketsLabel, value: countries.length },
-  ].filter((stat) => stat.value > 0);
+  const stats = copy.markets.stats;
 
   return (
     <section
@@ -126,9 +125,9 @@ export function PartnersInvestorSection({
                 {copy.markets.description}
               </p>
               {stats.length > 0 ? (
-                <dl className="mt-6 grid grid-cols-2 gap-4">
+                <dl className="mt-6 grid grid-cols-3 gap-4">
                   {stats.map((stat) => (
-                    <div key={stat.label} className="flex flex-col-reverse gap-1">
+                    <div key={stat.id} className="flex flex-col-reverse gap-1">
                       <dt className="text-sm text-muted-foreground">{stat.label}</dt>
                       {/* Plain server-rendered figure: never animates from 0. */}
                       <dd className="font-heading text-4xl font-semibold tracking-[-0.03em] text-foreground">
@@ -206,6 +205,16 @@ export function PartnersInvestorSection({
                   {copy.engage.cta}
                 </CoralCtaLink>
               </MarketingCtaRow>
+              <div className="mt-6 border-t border-white/15 pt-5">
+                <p className="text-xs font-medium tracking-wide text-white/60 uppercase">
+                  {copy.engage.contactLabel}
+                </p>
+                <EnquiryContactList
+                  contacts={INVESTOR_ENQUIRY_CONTACTS}
+                  className="mt-2 text-sm leading-6 text-white/85"
+                  linkClassName="text-white"
+                />
+              </div>
               <p className="mt-5 text-xs leading-5 text-white/60">
                 {copy.guardrail}
               </p>

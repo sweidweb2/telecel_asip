@@ -11,7 +11,6 @@ import {
   HomeFounderStoriesSection,
   HomePathwaysSection,
   HomeProofStrip,
-  type PortfolioStats,
 } from "@/components/marketing/home-v2-sections";
 import { MobilePathwayBar } from "@/components/marketing/mobile-pathway-bar";
 import { JsonLd } from "@/components/seo/json-ld";
@@ -39,7 +38,6 @@ type HomePageContentProps = {
   /** Featured, published portfolio companies for founder stories. */
   featuredStartups: StartupPublicListItem[];
   /** Live counts of the published portfolio for the investor pathway. */
-  portfolioStats: PortfolioStats | null;
   /** Below-fold insights — owned by the home route so `data/` stays out of components. */
   latestInsights: ReactNode;
 };
@@ -56,7 +54,6 @@ export function HomePageContent({
   intake,
   portfolioCountries,
   featuredStartups,
-  portfolioStats,
   latestInsights,
 }: HomePageContentProps) {
   const copy = homeV2CopyFor(locale);
@@ -90,7 +87,6 @@ export function HomePageContent({
         locale={locale}
         founder={copy.founder}
         investor={copy.investor}
-        stats={portfolioStats}
       />
 
       <HomeFounderStoriesSection

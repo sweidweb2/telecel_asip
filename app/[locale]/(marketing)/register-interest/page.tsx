@@ -25,7 +25,7 @@ export async function generateMetadata({
           path: "/register-interest",
           title: "Manifester votre intérêt | Cohorte IA ASIP",
           description:
-            "Manifestez votre intérêt pour la prochaine cohorte ASIP et recevez l’éligibilité, les dates et les modalités confirmées dès leur annonce.",
+            "Manifestez votre intérêt pour la prochaine cohorte ASIP. Détails à venir.",
           // Index only while applications are closed; redirects to Apply when open.
           noIndex: openApplications,
         }
@@ -34,7 +34,7 @@ export async function generateMetadata({
           path: "/register-interest",
           title: "Register Interest | ASIP AI Next Cohort",
           description:
-            "Register interest in the next ASIP cohort and receive confirmed eligibility, dates and application information when announced.",
+            "Register interest in the next ASIP cohort. Details coming soon.",
           noIndex: openApplications,
         },
   );

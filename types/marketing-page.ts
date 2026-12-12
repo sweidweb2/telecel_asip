@@ -269,7 +269,12 @@ export type ProgrammePageCopy = {
   };
   eligibility: {
     title: string;
+    /** Checklist; empty while cohort eligibility is unconfirmed. */
     items: string[];
+    /** Shown instead of the checklist ("Details coming soon."). */
+    status?: string;
+    /** Optional supporting line under the status. */
+    statusNote?: string;
     imageAlt: string;
     /**
      * Kept for future cohort-criteria swap; not rendered on the public page.
@@ -329,13 +334,14 @@ export type PartnersPageCopy = {
     markets: {
       title: string;
       description: string;
-      companiesLabel: string;
+      /** Approved portfolio figures: companies and scale-ups stay separate (never summed). */
+      stats: { id: string; value: string; label: string }[];
       marketsLabel: string;
       sectorsLabel: string;
       cta: string;
     };
     activity: { title: string; description: string; aiCta: string; insightsCta: string };
-    engage: { title: string; description: string; cta: string };
+    engage: { title: string; description: string; cta: string; contactLabel: string };
     guardrail: string;
   };
   types: {

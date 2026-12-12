@@ -315,7 +315,6 @@ export function getPublishedFounderStoryByStartupId(startupId: string) {
 }
 
 const IMPACT_CASE_STUDY_LIMIT = 9;
-const IMPACT_CASE_STUDY_MIN_SLOTS = 3;
 
 const CASE_STORY_COLUMNS =
   "id, startup_id, story_title, cover_image_url, headline_stat, the_problem, the_asip_connection, where_they_are_now" as const;
@@ -378,27 +377,6 @@ function identityFields(startup: CaseStartupRow) {
   };
 }
 
-function anonymousPendingSeat(index: number): ImpactCaseStudyPublic {
-  return {
-    id: `pending-slot-${index}`,
-    startupId: null,
-    title: "",
-    name: "",
-    slug: "",
-    founderNames: [],
-    sector: null,
-    country: null,
-    coverImageUrl: null,
-    imageFocalX: 50,
-    imageFocalY: 50,
-    barrier: null,
-    support: null,
-    outcome: null,
-    stat: null,
-    status: "pending",
-  };
-}
-
 function toCaseStudy(
   story: CaseStoryRow,
   startup: CaseStartupRow,
@@ -423,20 +401,6 @@ function toCaseStudy(
     stat: publicStat(story.headline_stat),
     status: "live",
   };
-}
-
-function padPendingSeats(
-  live: ImpactCaseStudyPublic[],
-): ImpactCaseStudyPublic[] {
-  const slots = [...live];
-
-  let index = 0;
-  while (slots.length < IMPACT_CASE_STUDY_MIN_SLOTS) {
-    slots.push(anonymousPendingSeat(index));
-    index += 1;
-  }
-
-  return slots.slice(0, IMPACT_CASE_STUDY_LIMIT);
 }
 
 async function fetchPublishedImpactCaseStudies(): Promise<
@@ -494,7 +458,9 @@ async function fetchPublishedImpactCaseStudies(): Promise<
     return item ? [item] : [];
   });
 
-  return padPendingSeats(fromStories);
+  // Text Pack v2: no placeholder stories. Only complete, published stories
+  // show; with none, the Impact case-study section is hidden entirely.
+  return fromStories.slice(0, IMPACT_CASE_STUDY_LIMIT);
 }
 
 /** Published founder stories for the Impact case-study module. */
