@@ -7,6 +7,12 @@ import { InstitutionalHero } from "@/components/marketing/institutional-hero";
 import { PageCtaSection } from "@/components/marketing/page-cta-section";
 import { Section, SectionHeading } from "@/components/marketing/page-elements";
 import { Card, CardContent } from "@/components/ui/card";
+import { contactLabelsFor } from "@/components/marketing/contact-labels";
+import { EnquiryContactList } from "@/components/marketing/enquiry-contact-list";
+import {
+  INVESTOR_ENQUIRY_CONTACTS,
+  MEDIA_ENQUIRY_CONTACTS,
+} from "@/constants/enquiry-routes";
 import type { Locale } from "@/constants/locales";
 import { publicPath } from "@/constants/routes";
 import type { AudienceRole } from "@/lib/audience/audience-storage";
@@ -38,6 +44,7 @@ export function ApplyPageContent({
   openApplications,
   initialRole,
 }: ApplyPageContentProps) {
+  const contactLabels = contactLabelsFor(locale);
   const keepTab = initialRole
     ? `?${INTAKE_AUDIENCE_PARAM}=${initialRole}`
     : "";
@@ -74,6 +81,38 @@ export function ApplyPageContent({
             />
           </CardContent>
         </Card>
+
+        {mode === "register" ? (
+          <div className="mt-8">
+            <h2 className="font-heading text-lg font-semibold tracking-tight text-asip-ink">
+              {contactLabels.directContactsTitle}
+            </h2>
+            <dl className="mt-4 grid gap-6 sm:grid-cols-2">
+              <div>
+                <dt className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
+                  {contactLabels.mediaContactLabel}
+                </dt>
+                <dd className="mt-2 text-sm leading-6">
+                  <EnquiryContactList
+                    contacts={MEDIA_ENQUIRY_CONTACTS}
+                    linkClassName="text-asip-ink"
+                  />
+                </dd>
+              </div>
+              <div>
+                <dt className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
+                  {contactLabels.investorContactLabel}
+                </dt>
+                <dd className="mt-2 text-sm leading-6">
+                  <EnquiryContactList
+                    contacts={INVESTOR_ENQUIRY_CONTACTS}
+                    linkClassName="text-asip-ink"
+                  />
+                </dd>
+              </div>
+            </dl>
+          </div>
+        ) : null}
 
         {mode === "apply" ? (
           <div className="mt-10">
