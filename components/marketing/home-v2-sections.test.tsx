@@ -114,12 +114,18 @@ describe("HomePathwaysSection", () => {
     );
     const dl = container.querySelector("#investors dl");
     expect(dl).not.toBeNull();
-    const text = dl?.textContent ?? "";
-    expect(text).toContain("40Portfolio companies");
-    expect(text).toContain("2Scale-ups");
-    expect(text).toContain("12Markets");
+    // Each stat pairs its label (dt) with its value (dd).
+    const pairs = [...(dl?.querySelectorAll("dt") ?? [])].map((dt) => [
+      dt.textContent,
+      dt.nextElementSibling?.textContent,
+    ]);
+    expect(pairs).toEqual([
+      ["Portfolio companies", "40"],
+      ["Scale-ups", "2"],
+      ["Markets", "12"],
+    ]);
     // Companies and scale-ups are never presented as a combined 42.
-    expect(text).not.toContain("42");
+    expect(dl?.textContent).not.toContain("42");
   });
 });
 
