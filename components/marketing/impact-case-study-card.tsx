@@ -4,7 +4,6 @@ import { TrendingUp } from "lucide-react";
 
 import type { Locale } from "@/constants/locales";
 import { founderStartupPath } from "@/constants/routes";
-import { startupInitials } from "@/lib/startup-display";
 import { cn } from "@/lib/utils";
 import type { ImpactCaseStudyPublic } from "@/types/founder-story";
 import type { ImpactPageCopy } from "@/types/marketing-page";
@@ -74,8 +73,8 @@ export function ImpactCaseStudyCard({
             className="flex size-full items-center justify-center bg-asip-ink"
           >
             {name ? (
-              <span className="font-heading text-2xl font-semibold text-white/70 sm:text-3xl">
-                {startupInitials(name)}
+              <span className="px-6 text-center font-heading text-xl font-semibold tracking-tight text-balance text-white/80 sm:text-2xl">
+                {name}
               </span>
             ) : null}
           </div>

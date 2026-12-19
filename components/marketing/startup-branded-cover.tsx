@@ -1,6 +1,5 @@
 import Image from "next/image";
 
-import { startupInitials } from "@/lib/startup-display";
 import { cn } from "@/lib/utils";
 
 type StartupBrandedCoverProps = {
@@ -14,7 +13,7 @@ type StartupBrandedCoverProps = {
 
 /**
  * Upper image area for startups without founder photography: ink field,
- * fine dot grid, and the company logo as the main mark (or initials).
+ * fine dot grid, and the company logo as the main mark (or the company name).
  * Fills its (relative) parent.
  */
 export function StartupBrandedCover({
@@ -50,8 +49,8 @@ export function StartupBrandedCover({
           </span>
         </span>
       ) : (
-        <span className="font-heading text-4xl font-semibold tracking-tight text-white/80 sm:text-5xl">
-          {startupInitials(startup.name)}
+        <span className="px-6 text-center font-heading text-2xl font-semibold tracking-tight text-balance text-white/80 sm:text-3xl">
+          {startup.name}
         </span>
       )}
     </div>

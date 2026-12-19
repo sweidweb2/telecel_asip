@@ -8,7 +8,7 @@ import { buttonVariants } from "@/components/ui/button";
 import type { Locale } from "@/constants/locales";
 import { publicPath } from "@/constants/routes";
 import { startupCoverFor } from "@/constants/startup-cover-review";
-import { profileFacts, startupInitials } from "@/lib/startup-display";
+import { profileFacts } from "@/lib/startup-display";
 import type { FounderStoryPublic } from "@/types/founder-story";
 import type {
   StartupPublicDetail,
@@ -219,8 +219,11 @@ export function StartupDetailPageContent({
                 ) : null}
               </>
             ) : (
-              <span className="absolute inset-0 flex items-center justify-center font-heading text-5xl font-semibold tracking-tight text-muted-foreground/50 sm:text-6xl">
-                {startupInitials(startup.name)}
+              <span
+                aria-hidden
+                className="absolute inset-0 flex items-center justify-center px-6 text-center font-heading text-3xl font-semibold tracking-tight text-balance text-foreground/70 sm:text-5xl"
+              >
+                {startup.name}
               </span>
             )}
           </div>

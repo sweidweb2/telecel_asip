@@ -9,7 +9,6 @@ import { founderStartupPath } from "@/constants/routes";
 import {
   cohortAccent,
   countryDisplayName,
-  startupInitials,
 } from "@/lib/startup-display";
 import type { StartupPublicListItem } from "@/types/startup";
 import { cn } from "@/lib/utils";
@@ -76,8 +75,11 @@ export function StartupCard({
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, (max-width: 1280px) 33vw, 25vw"
           />
         ) : (
-          <span className="absolute inset-0 flex items-center justify-center font-heading text-2xl font-semibold tracking-tight text-muted-foreground/50 sm:text-3xl">
-            {startupInitials(startup.name)}
+          <span
+            aria-hidden
+            className="absolute inset-0 flex items-center justify-center px-6 text-center font-heading text-xl font-semibold tracking-tight text-balance text-foreground/70 sm:text-2xl"
+          >
+            {startup.name}
           </span>
         )}
         {!isLogoHero ? (
