@@ -10,7 +10,7 @@
  * To restore a cover: supply a real photo in the CMS, then remove the slug.
  */
 export const GENERIC_STARTUP_COVER_SLUGS: ReadonlySet<string> = new Set([
-  "10mg-pharma",
+  "10mg-health",
   "agrodata",
   "bd-waste",
   "betapawa-solutions",
@@ -18,17 +18,17 @@ export const GENERIC_STARTUP_COVER_SLUGS: ReadonlySet<string> = new Set([
   "ecampus-llc",
   "ecomak-recyclers",
   "edusko",
+  "justparkwell",
   "limawa",
   "munakyalo-agrofresh",
   "neural-labs-africa",
   "ostafandy",
   "parcsmart",
-  "parkwell",
   "pharmaserv",
   "primed-e-health",
   "proxalys",
   "rural-farmers-hub",
-  "safetrack-cognx",
+  "safetrack",
   "vooli-mobile-insurance",
   "yoonema",
 ]);

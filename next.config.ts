@@ -2,6 +2,7 @@ import type { NextConfig } from "next";
 import bundleAnalyzer from "@next/bundle-analyzer";
 
 import { legacyRedirectRules } from "./constants/legacy-redirects";
+import { startupSlugRedirectRules } from "./constants/startup-slug-redirects";
 import { DEFAULT_LOCALE, LOCALES } from "./constants/locales";
 import { PUBLIC_PAGE_SLUGS } from "./constants/public-pages";
 
@@ -118,6 +119,8 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       ...legacyRedirectRules(DEFAULT_LOCALE),
+      // Renamed startups keep their old founder-page links working.
+      ...startupSlugRedirectRules(),
       // Canonical public path is /programme (Text Pack v2). Keep /program as 301.
       {
         source: "/:locale(en|fr)/program/:path*",
